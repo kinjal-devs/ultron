@@ -3,26 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
   <title>ULTRON</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="home" aria-label="ULTRON">
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="side-menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <aside class="side-menu" id="side-menu" aria-hidden="true">
+      <button class="menu-close" type="button" aria-label="Close menu">×</button>
+      <button class="menu-action" id="new-chat" type="button">New conversation</button>
+    </aside>
+    <button class="menu-scrim" type="button" aria-label="Close menu" tabindex="-1"></button>
+
     <div class="ultron-orb" role="button" tabindex="0" aria-label="ULTRON. Tap to interact.">
       <span class="eye eye-left"></span>
       <span class="eye eye-right"></span>
     </div>
+
+    <section class="conversation" aria-label="Conversation" aria-live="polite"></section>
+
+    <form class="message-dock" id="message-form">
+      <input id="message-input" type="text" autocomplete="off" placeholder="Message ULTRON…" aria-label="Message ULTRON">
+      <button class="send-button" type="submit" aria-label="Send message">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3-7-8-1Z"/><path d="m12 13 8-9"/></svg>
+      </button>
+    </form>
   </main>
   <script>
     (() => {
       const orb = document.querySelector('.ultron-orb');
+      const menuToggle = document.querySelector('.menu-toggle');
+      const menu = document.querySelector('.side-menu');
+      const menuClose = document.querySelector('.menu-close');
+      const scrim = document.querySelector('.menu-scrim');
+      const newChat = document.querySelector('#new-chat');
+      const form = document.querySelector('#message-form');
+      const input = document.querySelector('#message-input');
+      const conversation = document.querySelector('.conversation');
       if (!orb) return;
 
       let blinkTimer;
       let tapTimer;
       let pointerFrame = 0;
+
+      function setMenu(open) {
+        document.body.classList.toggle('menu-open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        menu.setAttribute('aria-hidden', String(!open));
+      }
+      menuToggle.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+      menuClose.addEventListener('click', () => setMenu(false));
+      scrim.addEventListener('click', () => setMenu(false));
+      newChat.addEventListener('click', () => {
+        conversation.replaceChildren();
+        input.value = '';
+        setMenu(false);
+        input.focus();
+      });
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const message = input.value.trim();
+        if (!message) return;
+        const bubble = document.createElement('p');
+        bubble.className = 'message-bubble';
+        bubble.textContent = message;
+        conversation.appendChild(bubble);
+        conversation.scrollTop = conversation.scrollHeight;
+        input.value = '';
+        input.focus();
+      });
 
       function setLook(x, y) {
         const rect = orb.getBoundingClientRect();
@@ -50,12 +106,10 @@
         if (pointerFrame) cancelAnimationFrame(pointerFrame);
         pointerFrame = requestAnimationFrame(() => setLook(event.clientX, event.clientY));
       });
-
       orb.addEventListener('pointerleave', () => {
         orb.style.setProperty('--look-x', '0px');
         orb.style.setProperty('--look-y', '0px');
       });
-
       orb.addEventListener('click', react);
       orb.addEventListener('keydown', event => {
         if (event.key === 'Enter' || event.key === ' ') {
@@ -64,6 +118,9 @@
         }
       });
 
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') setMenu(false);
+      });
       blinkTimer = window.setTimeout(blink, 1800);
       window.addEventListener('pagehide', () => {
         window.clearTimeout(blinkTimer);
