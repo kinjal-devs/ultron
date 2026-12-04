@@ -11,7 +11,7 @@ body {
 
 body {
   overflow: hidden;
-  background: #fff;
+  background: #000;
 }
 
 .home {
@@ -20,7 +20,7 @@ body {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #fff;
+  background: #000;
   perspective: 900px;
 }
 
@@ -28,7 +28,7 @@ body {
   --look-x: 0px;
   --look-y: 0px;
   position: relative;
-  width: min(35vw, 440px);
+  width: min(30vw, 360px);
   min-width: 250px;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -108,7 +108,7 @@ body {
 
 @media (max-width: 600px) {
   .ultron-orb {
-    width: min(70vw, 440px);
+    width: min(58vw, 360px);
     min-width: 0;
   }
 }
