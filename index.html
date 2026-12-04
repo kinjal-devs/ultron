@@ -10,10 +10,66 @@
 </head>
 <body>
   <main class="home" aria-label="ULTRON">
-    <div class="ultron-orb" role="img" aria-label="A soft violet-blue spherical face with two white eyes and a cyan glow">
+    <div class="ultron-orb" role="button" tabindex="0" aria-label="ULTRON. Tap to interact.">
       <span class="eye eye-left"></span>
       <span class="eye eye-right"></span>
     </div>
   </main>
+  <script>
+    (() => {
+      const orb = document.querySelector('.ultron-orb');
+      if (!orb) return;
+
+      let blinkTimer;
+      let tapTimer;
+      let pointerFrame = 0;
+
+      function setLook(x, y) {
+        const rect = orb.getBoundingClientRect();
+        const dx = (x - (rect.left + rect.width / 2)) / (rect.width / 2);
+        const dy = (y - (rect.top + rect.height / 2)) / (rect.height / 2);
+        orb.style.setProperty('--look-x', (Math.max(-1, Math.min(1, dx)) * 5) + 'px');
+        orb.style.setProperty('--look-y', (Math.max(-1, Math.min(1, dy)) * 5) + 'px');
+      }
+
+      function blink() {
+        orb.classList.add('is-blinking');
+        window.setTimeout(() => orb.classList.remove('is-blinking'), 140);
+        blinkTimer = window.setTimeout(blink, 2600 + Math.random() * 2600);
+      }
+
+      function react() {
+        orb.classList.remove('is-tapped');
+        void orb.offsetWidth;
+        orb.classList.add('is-tapped');
+        window.clearTimeout(tapTimer);
+        tapTimer = window.setTimeout(() => orb.classList.remove('is-tapped'), 650);
+      }
+
+      orb.addEventListener('pointermove', event => {
+        if (pointerFrame) cancelAnimationFrame(pointerFrame);
+        pointerFrame = requestAnimationFrame(() => setLook(event.clientX, event.clientY));
+      });
+
+      orb.addEventListener('pointerleave', () => {
+        orb.style.setProperty('--look-x', '0px');
+        orb.style.setProperty('--look-y', '0px');
+      });
+
+      orb.addEventListener('click', react);
+      orb.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          react();
+        }
+      });
+
+      blinkTimer = window.setTimeout(blink, 1800);
+      window.addEventListener('pagehide', () => {
+        window.clearTimeout(blinkTimer);
+        window.clearTimeout(tapTimer);
+      });
+    })();
+  </script>
 </body>
 </html>
