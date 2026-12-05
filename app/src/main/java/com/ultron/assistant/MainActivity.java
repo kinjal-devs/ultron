@@ -8,6 +8,7 @@ import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
     private WebView webView;
+    private PiperVoiceBridge piperVoiceBridge;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -17,6 +18,8 @@ public class MainActivity extends Activity {
         webView.getSettings().setDomStorageEnabled(true);
         webView.setWebViewClient(new WebViewClient());
         webView.setWebChromeClient(new WebChromeClient());
+        piperVoiceBridge = new PiperVoiceBridge(this, webView);
+        webView.addJavascriptInterface(piperVoiceBridge, "UltronPiper");
         setContentView(webView);
         webView.loadUrl("file:///android_asset/web/index.html");
     }
@@ -32,6 +35,10 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (piperVoiceBridge != null) {
+            piperVoiceBridge.shutdown();
+            piperVoiceBridge = null;
+        }
         if (webView != null) {
             webView.destroy();
             webView = null;
