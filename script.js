@@ -18,6 +18,7 @@ const historyScreen = document.getElementById("historyScreen");
 const knowledgeScreen = document.getElementById("knowledgeScreen");
 const tasksScreen = document.getElementById("tasksScreen");
 const automationsScreen = document.getElementById("automationsScreen");
+const connectedServicesScreen = document.getElementById("connectedServicesScreen");
 
 function closeMenuPanel() {
   menuPanel?.classList.remove("open");
@@ -38,6 +39,7 @@ function showScreen(screen) {
   if (knowledgeScreen) knowledgeScreen.hidden = screen !== knowledgeScreen;
   if (tasksScreen) tasksScreen.hidden = screen !== tasksScreen;
   if (automationsScreen) automationsScreen.hidden = screen !== automationsScreen;
+  if (connectedServicesScreen) connectedServicesScreen.hidden = screen !== connectedServicesScreen;
   closeMenuPanel();
 }
 menuButton?.addEventListener("click", openMenu);
@@ -694,3 +696,21 @@ document.getElementById("clearAutomationLog")?.addEventListener("click",()=>{if(
 document.getElementById("openAutomations")?.addEventListener("click",()=>{showScreen(automationsScreen);renderAutomations()});
 document.getElementById("automationBack")?.addEventListener("click",()=>showScreen(dashboardScreen));
 renderAutomations();
+
+/* CONNECTED SERVICES MANAGER */
+const serviceDirectory=[{name:"Google Drive",permissions:"View selected files and read file metadata. ULTRON should only request access to files you explicitly choose.",category:"Productivity"},{name:"Google Calendar",permissions:"View calendars and manage events, only after you approve the requested Google authorization scopes.",category:"Productivity"},{name:"Gmail",permissions:"Read and send email only if those scopes are explicitly requested and approved. Email access is not active.",category:"Productivity"},{name:"GitHub",permissions:"Read repository information and manage selected repository content only with an authorized GitHub app or token.",category:"Development"},{name:"Pinterest",permissions:"View boards and pins, and manage selected content only after an official Pinterest authorization flow is implemented.",category:"Social"}];
+let serviceLog=[];let serviceFilter="All";
+try{const saved=JSON.parse(localStorage.getItem("ultronServiceLog")||"[]");serviceLog=Array.isArray(saved)?saved:[]}catch{serviceLog=[]}
+function saveServiceLog(){localStorage.setItem("ultronServiceLog",JSON.stringify(serviceLog.slice(0,50)))}
+function renderServiceLog(){const root=document.getElementById("serviceLog");if(!root)return;root.replaceChildren();if(!serviceLog.length){const e=document.createElement("div");e.className="service-empty";e.textContent="No connection requests recorded yet.";root.appendChild(e);return}serviceLog.forEach(item=>{const row=document.createElement("div");row.className="service-log-row";const mark=document.createElement("span");mark.textContent="•";const content=document.createElement("div");const title=document.createElement("strong");title.textContent=item.name;const detail=document.createElement("small");detail.textContent=item.message+" · "+new Date(item.at).toLocaleString();content.append(title,detail);row.append(mark,content);root.appendChild(row)})}
+function addServiceLog(name,message){serviceLog.unshift({name,message,at:new Date().toISOString()});serviceLog=serviceLog.slice(0,50);saveServiceLog();renderServiceLog();document.getElementById("serviceEvents").textContent=serviceLog.length}
+function renderServices(){const cards=[...document.querySelectorAll(".service-card")];const query=(document.getElementById("servicesSearch").value||"").trim().toLowerCase();cards.forEach(card=>{const matchesFilter=serviceFilter==="All"||card.dataset.serviceCategory===serviceFilter;const matchesQuery=(card.dataset.serviceName+" "+card.dataset.serviceCategory+" "+card.textContent).toLowerCase().includes(query);card.hidden=!(matchesFilter&&matchesQuery)});document.querySelectorAll("[data-service-filter]").forEach(b=>b.classList.toggle("active",b.dataset.serviceFilter===serviceFilter));document.getElementById("serviceTotal").textContent=serviceDirectory.length;document.getElementById("serviceConnected").textContent="0";document.getElementById("servicePending").textContent=serviceDirectory.length;document.getElementById("serviceEvents").textContent=serviceLog.length;renderServiceLog()}
+document.querySelectorAll(".service-card").forEach(card=>{const name=card.dataset.serviceName;card.querySelector(".service-connect-button")?.addEventListener("click",()=>{addServiceLog(name,"Connection setup requested — authorization is not configured");const modal=document.getElementById("serviceModal");document.getElementById("serviceModalTitle").textContent="Connect "+name;document.getElementById("serviceModalBody").textContent="ULTRON does not have an authenticated connection flow for "+name+" yet. No account access has been requested or granted. This service remains Not connected until its official OAuth integration is implemented.";modal.hidden=false});card.querySelector(".service-permission-button")?.addEventListener("click",()=>{const item=serviceDirectory.find(s=>s.name===name);document.getElementById("serviceModalTitle").textContent=name+" permissions";document.getElementById("serviceModalBody").textContent=item.permissions;document.getElementById("serviceModal").hidden=false})});
+document.getElementById("serviceModalClose")?.addEventListener("click",()=>document.getElementById("serviceModal").hidden=true);
+document.getElementById("serviceModal")?.addEventListener("click",e=>{if(e.target.id==="serviceModal")e.currentTarget.hidden=true});
+document.getElementById("servicesSearch")?.addEventListener("input",renderServices);
+document.querySelectorAll("[data-service-filter]").forEach(b=>b.addEventListener("click",()=>{serviceFilter=b.dataset.serviceFilter;renderServices()}));
+document.getElementById("clearServiceLog")?.addEventListener("click",()=>{if(!serviceLog.length)return;if(!confirm("Clear the connection activity log?"))return;serviceLog=[];saveServiceLog();renderServices()});
+document.getElementById("openConnectedServices")?.addEventListener("click",()=>{showScreen(connectedServicesScreen);renderServices()});
+document.getElementById("servicesBack")?.addEventListener("click",()=>showScreen(dashboardScreen));
+renderServices();
