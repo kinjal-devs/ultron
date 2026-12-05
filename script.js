@@ -45,6 +45,27 @@ function showScreen(screen) {
   if (deviceStatusScreen) deviceStatusScreen.hidden = screen !== deviceStatusScreen;
   if (aboutScreen) aboutScreen.hidden = screen !== aboutScreen;
   closeMenuPanel();
+
+  // Keep the shared mobile navigation in sync with the active workspace.
+  const mobileNav = document.querySelector(".mobile-nav");
+  if (mobileNav) {
+    mobileNav.hidden = screen === roboScreen;
+    const primaryDestination = new Map([
+      [dashboardScreen, "dashboard"],
+      [smartChatScreen, "smartChat"],
+      [memoryScreen, "memory"],
+      [tasksScreen, "tasks"]
+    ]).get(screen);
+    mobileNav.querySelectorAll("[data-ultron-screen]").forEach(button => {
+      const active = button.dataset.ultronScreen === primaryDestination;
+      button.classList.toggle("active", active);
+      if (active) button.setAttribute("aria-current", "page");
+      else button.removeAttribute("aria-current");
+    });
+    const moreButton = document.getElementById("mobileMoreButton");
+    moreButton?.classList.toggle("active", !primaryDestination);
+  }
+  document.body.classList.toggle("in-workspace", screen !== roboScreen);
 }
 menuButton?.addEventListener("click", openMenu);
 closeMenu?.addEventListener("click", closeMenuPanel);
