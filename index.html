@@ -45,7 +45,11 @@
 
 <section class="dashboard-screen" id="dashboardScreen" hidden>
   <header class="dashboard-header">
-    <div class="profile-area"></div>
+    <div class="profile-area">
+      <p class="dashboard-kicker">PERSONAL ASSISTANT WORKSPACE</p>
+      <h1 class="dashboard-title">Your workspace</h1>
+      <p class="dashboard-subtitle">A clear place to continue your work, manage information and review recent activity.</p>
+    </div>
     <button class="notification-button" aria-label="Notifications">♢</button>
   </header>
 
@@ -77,6 +81,29 @@
     <button id="clearHistory" type="button">Clear History</button>
   </div>
   <div class="history-list" id="historyList" aria-live="polite"></div>
+
+  <section class="dashboard-tools" aria-labelledby="dashboardToolsTitle">
+    <div class="dashboard-tools-heading">
+      <div><p class="dashboard-kicker">YOUR WORKSPACE</p><h2 id="dashboardToolsTitle">Tools &amp; information</h2></div>
+      <span>ALL MODULES</span>
+    </div>
+    <div class="dashboard-tool-grid">
+      <button type="button" class="dashboard-tool" data-ultron-screen="memory"><span>01</span><strong>Memory</strong><small>Save and revisit information</small><b>→</b></button>
+      <button type="button" class="dashboard-tool" data-ultron-screen="history"><span>02</span><strong>History</strong><small>Review your recent activity</small><b>→</b></button>
+      <button type="button" class="dashboard-tool" data-ultron-screen="knowledge"><span>03</span><strong>Knowledge</strong><small>Organize your notes</small><b>→</b></button>
+      <button type="button" class="dashboard-tool" data-ultron-screen="tasks"><span>04</span><strong>Tasks</strong><small>Plan and track your work</small><b>→</b></button>
+      <button type="button" class="dashboard-tool" data-ultron-screen="automations"><span>05</span><strong>Automations</strong><small>Manage saved workflows</small><b>→</b></button>
+      <button type="button" class="dashboard-tool" data-ultron-screen="connectedServices"><span>06</span><strong>Connected services</strong><small>Review available integrations</small><b>→</b></button>
+    </div>
+  </section>
+
+  <nav class="mobile-nav" aria-label="Primary navigation">
+    <button type="button" class="active" data-ultron-screen="dashboard"><span>⌂</span><small>Home</small></button>
+    <button type="button" data-ultron-screen="smartChat"><span>✦</span><small>Chat</small></button>
+    <button type="button" data-ultron-screen="memory"><span>⬡</span><small>Memory</small></button>
+    <button type="button" data-ultron-screen="tasks"><span>✓</span><small>Tasks</small></button>
+    <button type="button" id="mobileMoreButton"><span>☰</span><small>More</small></button>
+  </nav>
 </section>
 
 <section class="smart-chat-screen" id="smartChatScreen" hidden>
