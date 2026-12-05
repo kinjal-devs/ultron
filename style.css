@@ -1516,3 +1516,17 @@ body.in-workspace .smart-chat-screen .attachment-chip{
   body.in-workspace .smart-chat-screen .composer-tool,
   body.in-workspace .smart-chat-screen .send-button{width:36px;height:36px;flex-basis:36px}
 }
+
+
+/* Keep page headers consistent: hide the back/brand block across workspace screens. */
+.voice-back,.voice-brand,
+.memory-back,.memory-brand,
+.history-back,.history-brand,
+.knowledge-back,.knowledge-brand,
+.tasks-header > button:first-child,.tasks-header > div:first-of-type,
+.automation-header > button:first-child,.automation-header > div:first-of-type,
+.services-header > button:first-child,.services-header > div:first-of-type,
+.device-header > button:first-child,.device-header > div:first-of-type,
+.about-header > button:first-child,.about-brand{
+  display:none !important;
+}
