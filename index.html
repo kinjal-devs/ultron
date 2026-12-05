@@ -26,6 +26,7 @@
   <button id="openHistory" class="menu-option"><span>◷</span> History</button>
   <button id="openKnowledge" class="menu-option"><span>⌘</span> Knowledge</button>
   <button id="openTasks" class="menu-option"><span>✓</span> Tasks</button>
+  <button id="openAutomations" class="menu-option"><span>⟳</span> Automations</button>
 </aside>
 
 <main class="home">
@@ -237,6 +238,27 @@
 <form id="taskForm" class="task-form"><label for="taskName">Task title</label><input id="taskName" maxlength="120" placeholder="What needs to be done?" required><label for="taskDescription">Description</label><textarea id="taskDescription" rows="3" maxlength="2000" placeholder="Add details (optional)"></textarea><div class="task-fields"><div><label for="taskDue">Due date</label><input id="taskDue" type="date"></div><div><label for="taskPriority">Priority</label><select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></div></div><div class="task-form-actions"><span id="taskFormHint" aria-live="polite">Tasks are saved in this browser.</span><div><button id="taskCancel" type="button" hidden>Cancel</button><button type="submit" class="task-submit">＋ Save task</button></div></div></form></section>
 <section class="tasks-board"><div class="tasks-board-heading"><div><p class="tasks-eyebrow">YOUR WORK QUEUE</p><h2>Tasks</h2></div><span id="taskCountLabel">0 TASKS</span></div><label class="tasks-search"><span>⌕</span><input id="taskSearch" type="search" placeholder="Search tasks..." aria-label="Search tasks"></label><div class="task-filters" id="taskFilters"><button type="button" class="active" data-task-filter="All">All</button><button type="button" data-task-filter="Today">Today</button><button type="button" data-task-filter="Upcoming">Upcoming</button><button type="button" data-task-filter="Completed">Completed</button></div><div id="taskList" class="task-list" aria-live="polite"></div></section>
 <p class="tasks-note">TASKS ARE STORED LOCALLY IN THIS BROWSER · NO AUTOMATIC TASK EXECUTION IS ENABLED.</p>
+</main></section>
+<section class="automations-screen" id="automationsScreen" hidden>
+<header class="automation-header"><button id="automationBack" type="button" aria-label="Back to dashboard">←</button><div><strong>ULTRON</strong><small>AUTOMATION CENTER</small></div><span><i></i> LOCAL WORKSPACE</span></header>
+<main class="automation-workspace">
+<div class="automation-overline"><span>INTELLIGENCE SYSTEM / WORKFLOW CONTROL</span><span>MODULE 07 · AUTOMATIONS</span></div>
+<section class="automation-hero"><div><p class="automation-eyebrow">DESIGN YOUR WORKFLOW</p><h1>Automation <span>Center</span></h1><p>Organize repeatable workflows, define triggers and actions, and keep track of manual test runs.</p></div><div class="automation-orbit" aria-hidden="true"><div class="automation-orbit-ring"></div><b>⟳</b></div></section>
+<section class="automation-stats"><div><strong id="automationTotal">0</strong><small>ALL WORKFLOWS</small></div><div><strong id="automationEnabled">0</strong><small>ENABLED</small></div><div><strong id="automationPaused">0</strong><small>PAUSED</small></div><div><strong id="automationRuns">0</strong><small>TEST RUNS</small></div></section>
+<section class="automation-builder"><div class="automation-section-heading"><div><p class="automation-eyebrow">WORKFLOW BUILDER</p><h2 id="automationFormHeading">Create automation</h2></div><span>NEW WORKFLOW</span></div>
+<form id="automationForm" class="automation-form">
+<label for="automationName">Automation name</label><input id="automationName" maxlength="100" placeholder="e.g. Daily study reminder" required>
+<div class="automation-fields"><div><label for="automationTrigger">When should it start?</label><select id="automationTrigger"><option value="Manual">Manual trigger</option><option value="Date and time">Date and time</option><option value="On a chosen date">On a chosen date</option></select></div><div><label for="automationSchedule">Date / time (optional)</label><input id="automationSchedule" type="datetime-local"></div></div>
+<label for="automationAction">What should happen?</label><select id="automationAction"><option value="Show a reminder">Show a reminder</option><option value="Add an activity note">Add an activity note</option><option value="Open a workspace page">Open a workspace page</option></select>
+<label for="automationDetails">Action details</label><textarea id="automationDetails" rows="2" maxlength="600" placeholder="Describe the reminder or action..."></textarea>
+<div class="automation-form-footer"><span id="automationFormHint" aria-live="polite">Saved in this browser. Background execution is not connected.</span><div><button id="automationCancel" type="button" hidden>Cancel</button><button class="automation-save" type="submit">＋ Save workflow</button></div></div>
+</form></section>
+<section class="automation-library"><div class="automation-section-heading"><div><p class="automation-eyebrow">YOUR WORKFLOWS</p><h2>Automation list</h2></div><span id="automationCount">0 WORKFLOWS</span></div>
+<label class="automation-search"><span>⌕</span><input id="automationSearch" type="search" placeholder="Search automations..." aria-label="Search automations"></label>
+<div class="automation-filters" id="automationFilters"><button type="button" class="active" data-automation-filter="All">All</button><button type="button" data-automation-filter="Enabled">Enabled</button><button type="button" data-automation-filter="Paused">Paused</button></div>
+<div id="automationList" class="automation-list" aria-live="polite"></div></section>
+<section class="automation-activity"><div class="automation-section-heading"><div><p class="automation-eyebrow">RECENT EXECUTION RECORDS</p><h2>Activity log</h2></div><button id="clearAutomationLog" type="button">Clear log</button></div><div id="automationLog" class="automation-log" aria-live="polite"></div></section>
+<p class="automation-note">LOCAL WORKFLOW PLANNER · ENABLED WORKFLOWS DO NOT RUN IN THE BACKGROUND YET. TEST RUNS ARE MANUAL ONLY.</p>
 </main></section>
 <script src="script.js"></script>
 </body>
