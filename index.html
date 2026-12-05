@@ -28,6 +28,7 @@
   <button id="openTasks" class="menu-option"><span>✓</span> Tasks</button>
   <button id="openAutomations" class="menu-option"><span>⟳</span> Automations</button>
   <button id="openConnectedServices" class="menu-option"><span>⌘</span> Connected Services</button>
+  <button id="openDeviceStatus" class="menu-option"><span>◉</span> Device Status</button>
 </aside>
 
 <main class="home">
@@ -282,6 +283,30 @@
 </main>
 <div class="service-modal" id="serviceModal" hidden role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle"><div class="service-modal-card"><button id="serviceModalClose" type="button" aria-label="Close">×</button><p class="services-eyebrow">PERMISSION DETAILS</p><h2 id="serviceModalTitle">Service permissions</h2><p id="serviceModalBody"></p><small>These are proposed permission scopes, not permissions currently granted to ULTRON.</small></div></div>
 </section>
+<section class="device-status-screen" id="deviceStatusScreen" hidden>
+<header class="device-header"><button id="deviceStatusBack" type="button" aria-label="Back to dashboard">←</button><div><strong>ULTRON</strong><small>DEVICE STATUS</small></div><button id="refreshDeviceStatus" class="device-refresh" type="button">↻ <span>Refresh checks</span></button></header>
+<main class="device-workspace">
+<div class="device-overline"><span>SYSTEM MONITOR / LOCAL DIAGNOSTICS</span><span>MODULE 09 · DEVICE</span></div>
+<section class="device-hero"><div><p class="device-eyebrow">LOCAL ENVIRONMENT</p><h1>Device <span>Status</span></h1><p>Review the browser environment and capabilities currently exposed to ULTRON. Checks run only when this page is open.</p></div><div class="device-core" aria-hidden="true"><div class="device-core-ring"></div><div class="device-core-center">U</div><span class="device-core-dot"></span></div></section>
+<section class="device-summary" aria-live="polite"><div><small>LAST CHECK</small><strong id="deviceLastCheck">Not checked</strong></div><div><small>CHECK RESULTS</small><strong id="deviceCheckCount">0 checks</strong></div><div><small>MONITOR MODE</small><strong>On demand</strong></div></section>
+<section class="device-section"><div class="device-section-heading"><div><p class="device-eyebrow">CAPABILITY MONITOR</p><h2>Browser capabilities</h2></div><span id="deviceOverallState">WAITING FOR CHECK</span></div>
+<div class="device-capability-grid">
+<article class="device-capability-card"><div class="device-capability-top"><span class="device-capability-icon">◎</span><span class="device-state-pill" id="deviceBrowserState">Checking</span></div><h3>Browser</h3><p id="deviceBrowserDetail">Detecting browser information…</p></article>
+<article class="device-capability-card"><div class="device-capability-top"><span class="device-capability-icon">◉</span><span class="device-state-pill" id="deviceMicState">Checking</span></div><h3>Microphone permission</h3><p id="deviceMicDetail">Checking permission status where supported. No microphone request will be made.</p></article>
+<article class="device-capability-card"><div class="device-capability-top"><span class="device-capability-icon">▤</span><span class="device-state-pill" id="deviceStorageState">Checking</span></div><h3>Local storage</h3><p id="deviceStorageDetail">Checking browser storage access…</p></article>
+<article class="device-capability-card"><div class="device-capability-top"><span class="device-capability-icon">⌁</span><span class="device-state-pill" id="deviceNetworkState">Checking</span></div><h3>Network</h3><p id="deviceNetworkDetail">Checking browser connectivity…</p></article>
+</div></section>
+<section class="device-section"><div class="device-section-heading"><div><p class="device-eyebrow">ENVIRONMENT DETAILS</p><h2>System information</h2></div></div><div class="device-info-grid">
+<div class="device-info-row"><span>Operating system / platform</span><strong id="devicePlatform">—</strong></div>
+<div class="device-info-row"><span>Browser language</span><strong id="deviceLanguage">—</strong></div>
+<div class="device-info-row"><span>Screen dimensions</span><strong id="deviceScreen">—</strong></div>
+<div class="device-info-row"><span>Browser window</span><strong id="deviceViewport">—</strong></div>
+<div class="device-info-row"><span>Logical CPU cores</span><strong id="deviceCores">—</strong></div>
+<div class="device-info-row"><span>Estimated storage usage</span><strong id="deviceStorageEstimate">Not available</strong></div>
+</div><p class="device-disclaimer">Some values are hidden or unavailable depending on browser privacy settings. These details describe the browser session, not a full hardware diagnostic.</p></section>
+<section class="device-section"><div class="device-section-heading"><div><p class="device-eyebrow">DIAGNOSTIC HISTORY</p><h2>Recent checks</h2></div><button id="clearDeviceLog" type="button">Clear log</button></div><div id="deviceDiagnosticLog" class="device-diagnostic-log" aria-live="polite"><div class="device-log-empty">No checks recorded yet.</div></div></section>
+<p class="device-footer-note">ULTRON DOES NOT SCAN YOUR DEVICE OR ACCESS HARDWARE WITHOUT A BROWSER-PROVIDED API AND YOUR PERMISSION.</p>
+</main></section>
 <script src="script.js"></script>
 </body>
 </html>
