@@ -29,6 +29,7 @@
   <button id="openAutomations" class="menu-option"><span>⟳</span> Automations</button>
   <button id="openConnectedServices" class="menu-option"><span>⌘</span> Connected Services</button>
   <button id="openDeviceStatus" class="menu-option"><span>◉</span> Device Status</button>
+  <button id="openAbout" class="menu-option"><span>ⓘ</span> About ULTRON</button>
 </aside>
 
 <main class="home">
@@ -307,6 +308,46 @@
 <section class="device-section"><div class="device-section-heading"><div><p class="device-eyebrow">DIAGNOSTIC HISTORY</p><h2>Recent checks</h2></div><button id="clearDeviceLog" type="button">Clear log</button></div><div id="deviceDiagnosticLog" class="device-diagnostic-log" aria-live="polite"><div class="device-log-empty">No checks recorded yet.</div></div></section>
 <p class="device-footer-note">ULTRON DOES NOT SCAN YOUR DEVICE OR ACCESS HARDWARE WITHOUT A BROWSER-PROVIDED API AND YOUR PERMISSION.</p>
 </main></section>
+<section class="about-screen" id="aboutScreen" hidden>
+  <header class="about-header"><button id="aboutBack" type="button" aria-label="Back to dashboard">←</button><div class="about-brand"><span class="about-brand-mark">U</span><div><strong>ULTRON</strong><small>PROJECT PROFILE</small></div></div><span class="about-header-state"><i></i> SYSTEM PROFILE</span></header>
+  <main class="about-workspace">
+    <div class="about-overline"><span>ULTRON / PROJECT INFORMATION</span><span>MODULE 11 · ABOUT</span></div>
+    <section class="about-hero">
+      <div class="about-emblem" aria-hidden="true"><span>U</span><i></i></div>
+      <p class="about-eyebrow">PERSONAL ASSISTANT PROJECT</p>
+      <h1>Meet <span>ULTRON</span></h1>
+      <p class="about-lead">A personal assistant workspace designed to bring conversations, voice tools, saved knowledge and everyday workflows together.</p>
+      <div class="about-version"><span>PROJECT</span><strong>ULTRON</strong><span class="about-version-divider"></span><span>BUILD</span><strong>IN DEVELOPMENT</strong></div>
+    </section>
+    <section class="about-section">
+      <div class="about-section-heading"><div><p class="about-eyebrow">WHAT'S INSIDE</p><h2>Workspace modules</h2></div><span>01 / MODULES</span></div>
+      <div class="about-module-grid">
+        <article><b>✦</b><strong>Smart Chat</strong><p>A dedicated space for conversations. AI response engine integration is still pending.</p></article>
+        <article><b>◉</b><strong>Voice Interface</strong><p>Browser-based speech transcription with microphone permission controls.</p></article>
+        <article><b>⬡</b><strong>Memory</strong><p>Save, search, edit and pin entries stored in this browser.</p></article>
+        <article><b>◷</b><strong>History</strong><p>Review locally recorded activity and chat session references.</p></article>
+        <article><b>⌘</b><strong>Knowledge</strong><p>Organize your own notes and information in a searchable archive.</p></article>
+        <article><b>✓</b><strong>Tasks</strong><p>Create and manage tasks, priorities, due dates and progress.</p></article>
+        <article><b>⟳</b><strong>Automations</strong><p>Build and test workflow records; background execution is not connected.</p></article>
+        <article><b>⌘</b><strong>Connected Services</strong><p>Review service permissions and connection setup requirements.</p></article>
+        <article><b>◉</b><strong>Device Status</strong><p>View browser-accessible device and session information.</p></article>
+      </div>
+    </section>
+    <section class="about-section about-roadmap">
+      <div class="about-section-heading"><div><p class="about-eyebrow">DEVELOPMENT PLAN</p><h2>Project roadmap</h2></div><span>02 / ROADMAP</span></div>
+      <div class="about-roadmap-list">
+        <article><span class="about-phase">01</span><div><strong>Core interface</strong><p>Home, navigation, chat, voice, memory and settings foundation.</p></div><em class="about-phase-state">INTERFACE BUILT</em></article>
+        <article><span class="about-phase">02</span><div><strong>Workspace modules</strong><p>History, knowledge, tasks and project information pages.</p></div><em class="about-phase-state">PAGES BUILT</em></article>
+        <article><span class="about-phase">03</span><div><strong>System modules</strong><p>Automations, connected services and device status interfaces.</p></div><em class="about-phase-state">PAGES BUILT</em></article>
+        <article><span class="about-phase">04</span><div><strong>AI engine</strong><p>Connect the assistant to a secure AI service and real response handling.</p></div><em class="about-phase-state pending">PLANNED</em></article>
+        <article><span class="about-phase">05</span><div><strong>Voice and memory integration</strong><p>Connect voice interactions and contextual memory to the assistant engine.</p></div><em class="about-phase-state pending">PLANNED</em></article>
+        <article><span class="about-phase">06</span><div><strong>Android integration</strong><p>Explore native device features, permissions and mobile integration.</p></div><em class="about-phase-state pending">PLANNED</em></article>
+      </div>
+    </section>
+    <section class="about-note"><span>U</span><div><strong>Built step by step.</strong><p>ULTRON is under active development. Interface availability does not mean every planned AI, account or device integration is active.</p></div></section>
+    <footer class="about-footer">ULTRON · PERSONAL ASSISTANT PROJECT · IN DEVELOPMENT</footer>
+  </main>
+</section>
 <script src="script.js"></script>
 </body>
 </html>
