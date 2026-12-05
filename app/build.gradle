@@ -18,4 +18,6 @@ android {
 
 dependencies {
     implementation 'com.github.msnilsen:openwakeword-android:0.1.2'
+    implementation 'dev.ihorshevchuk.piper:piper-engine'
+    implementation 'dev.ihorshevchuk.piper:piper-player'
 }
