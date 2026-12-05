@@ -25,6 +25,7 @@
   <button id="openMemory" class="menu-option"><span>⬡</span> Memory</button>
   <button id="openHistory" class="menu-option"><span>◷</span> History</button>
   <button id="openKnowledge" class="menu-option"><span>⌘</span> Knowledge</button>
+  <button id="openTasks" class="menu-option"><span>✓</span> Tasks</button>
 </aside>
 
 <main class="home">
@@ -226,6 +227,17 @@
     <p class="knowledge-note">LOCAL KNOWLEDGE ONLY · NO AUTOMATIC WEB IMPORT OR AI LEARNING IS CONNECTED YET.</p>
   </main>
 </section>
+<section class="tasks-screen" id="tasksScreen" hidden>
+<header class="tasks-header"><button id="tasksBack" type="button" aria-label="Back to dashboard">←</button><div><strong>ULTRON</strong><small>TASK COMMAND CENTER</small></div><span>LOCAL TASK SYSTEM</span></header>
+<main class="tasks-workspace">
+<div class="tasks-overline"><span>INTELLIGENCE SYSTEM / PERSONAL WORKSPACE</span><span>MODULE 06 · TASKS</span></div>
+<section class="tasks-hero"><div><p class="tasks-eyebrow">PLAN · PRIORITIZE · COMPLETE</p><h1>Task <span>Command Center</span></h1><p>Keep track of what needs to be done, what is in progress and what you have completed.</p></div><div class="tasks-orb" aria-hidden="true"><i></i><b>✓</b></div></section>
+<section class="tasks-stats"><div><strong id="tasksTotal">0</strong><small>TOTAL TASKS</small></div><div><strong id="tasksActive">0</strong><small>ACTIVE</small></div><div><strong id="tasksDone">0</strong><small>COMPLETED</small></div><div><strong id="tasksProgress">0%</strong><small>PROGRESS</small></div></section>
+<section class="tasks-panel"><div class="tasks-panel-title"><div><p class="tasks-eyebrow">TASK INPUT</p><h2 id="taskFormTitle">Create a task</h2></div><span>NEW ENTRY</span></div>
+<form id="taskForm" class="task-form"><label for="taskName">Task title</label><input id="taskName" maxlength="120" placeholder="What needs to be done?" required><label for="taskDescription">Description</label><textarea id="taskDescription" rows="3" maxlength="2000" placeholder="Add details (optional)"></textarea><div class="task-fields"><div><label for="taskDue">Due date</label><input id="taskDue" type="date"></div><div><label for="taskPriority">Priority</label><select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></div></div><div class="task-form-actions"><span id="taskFormHint" aria-live="polite">Tasks are saved in this browser.</span><div><button id="taskCancel" type="button" hidden>Cancel</button><button type="submit" class="task-submit">＋ Save task</button></div></div></form></section>
+<section class="tasks-board"><div class="tasks-board-heading"><div><p class="tasks-eyebrow">YOUR WORK QUEUE</p><h2>Tasks</h2></div><span id="taskCountLabel">0 TASKS</span></div><label class="tasks-search"><span>⌕</span><input id="taskSearch" type="search" placeholder="Search tasks..." aria-label="Search tasks"></label><div class="task-filters" id="taskFilters"><button type="button" class="active" data-task-filter="All">All</button><button type="button" data-task-filter="Today">Today</button><button type="button" data-task-filter="Upcoming">Upcoming</button><button type="button" data-task-filter="Completed">Completed</button></div><div id="taskList" class="task-list" aria-live="polite"></div></section>
+<p class="tasks-note">TASKS ARE STORED LOCALLY IN THIS BROWSER · NO AUTOMATIC TASK EXECUTION IS ENABLED.</p>
+</main></section>
 <script src="script.js"></script>
 </body>
 </html>
