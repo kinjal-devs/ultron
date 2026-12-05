@@ -744,3 +744,38 @@ window.addEventListener("resize",()=>{if(deviceStatusScreen&&!deviceStatusScreen
 /* ABOUT ULTRON PAGE */
 document.getElementById("openAbout")?.addEventListener("click",()=>showScreen(aboutScreen));
 document.getElementById("aboutBack")?.addEventListener("click",()=>showScreen(dashboardScreen));
+
+
+/* Piper offline voice test — Android native bridge. */
+const ryanTestButton = document.getElementById("ryanTestButton");
+const ryanStopButton = document.getElementById("ryanStopButton");
+const ryanTestText = document.getElementById("ryanTestText");
+const ryanTestStatus = document.getElementById("ryanTestStatus");
+
+window.onPiperVoiceStatus = message => {
+  if (ryanTestStatus) ryanTestStatus.textContent = message;
+};
+
+ryanTestButton?.addEventListener("click", () => {
+  const text = ryanTestText?.value.trim() || "";
+  if (!text) {
+    if (ryanTestStatus) ryanTestStatus.textContent = "Enter a sentence to test Ryan's voice.";
+    return;
+  }
+  if (!window.UltronPiper || typeof window.UltronPiper.testRyanVoice !== "function") {
+    if (ryanTestStatus) ryanTestStatus.textContent = "Ryan voice playback is available in the ULTRON Android APK, not the browser preview.";
+    return;
+  }
+  ryanTestButton.disabled = true;
+  if (ryanTestStatus) ryanTestStatus.textContent = "Starting Ryan voice test...";
+  window.UltronPiper.testRyanVoice(text);
+  window.setTimeout(() => { ryanTestButton.disabled = false; }, 1800);
+});
+
+ryanStopButton?.addEventListener("click", () => {
+  if (window.UltronPiper && typeof window.UltronPiper.stopRyanVoice === "function") {
+    window.UltronPiper.stopRyanVoice();
+  } else if (ryanTestStatus) {
+    ryanTestStatus.textContent = "Playback controls are available in the Android APK.";
+  }
+});
