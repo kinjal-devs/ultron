@@ -20,6 +20,7 @@ const tasksScreen = document.getElementById("tasksScreen");
 const automationsScreen = document.getElementById("automationsScreen");
 const connectedServicesScreen = document.getElementById("connectedServicesScreen");
 const deviceStatusScreen = document.getElementById("deviceStatusScreen");
+const aboutScreen = document.getElementById("aboutScreen");
 
 function closeMenuPanel() {
   menuPanel?.classList.remove("open");
@@ -42,6 +43,7 @@ function showScreen(screen) {
   if (automationsScreen) automationsScreen.hidden = screen !== automationsScreen;
   if (connectedServicesScreen) connectedServicesScreen.hidden = screen !== connectedServicesScreen;
   if (deviceStatusScreen) deviceStatusScreen.hidden = screen !== deviceStatusScreen;
+  if (aboutScreen) aboutScreen.hidden = screen !== aboutScreen;
   closeMenuPanel();
 }
 menuButton?.addEventListener("click", openMenu);
@@ -738,3 +740,7 @@ document.getElementById("clearDeviceLog")?.addEventListener("click",()=>{deviceL
 window.addEventListener("online",()=>{if(deviceStatusScreen&&!deviceStatusScreen.hidden)refreshDeviceStatus()});
 window.addEventListener("offline",()=>{if(deviceStatusScreen&&!deviceStatusScreen.hidden)refreshDeviceStatus()});
 window.addEventListener("resize",()=>{if(deviceStatusScreen&&!deviceStatusScreen.hidden){document.getElementById("deviceViewport").textContent=window.innerWidth+" × "+window.innerHeight+" px"}});
+
+/* ABOUT ULTRON PAGE */
+document.getElementById("openAbout")?.addEventListener("click",()=>showScreen(aboutScreen));
+document.getElementById("aboutBack")?.addEventListener("click",()=>showScreen(dashboardScreen));
