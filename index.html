@@ -3,121 +3,140 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#071321">
   <meta name="color-scheme" content="dark">
-  <title>ULTRON</title>
+  <meta name="description" content="ULTRON — personal assistant interface preview.">
+  <title>ULTRON — Personal Assistant</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="app">
     <header class="topbar">
-      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
-      <span class="topbar-title">ULTRON</span>
+      <button class="menu-toggle glass-control" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      <a class="brand" href="#" data-go="home"><span class="brand-symbol"><i></i><i></i><i></i></span><span>ULTRON</span></a>
       <span class="topbar-spacer"></span>
+      <span class="preview-label"><i></i> PREVIEW</span>
     </header>
 
     <aside class="side-menu" aria-hidden="true">
-      <button class="menu-close" aria-label="Close menu">×</button>
-      <button class="menu-link active" data-go="home">Home</button>
-      <button class="menu-link" data-go="voice">Voice Analysis</button>
-      <button class="menu-link" data-go="chat">Smart Chat</button>
+      <div class="menu-brand"><span class="brand-symbol"><i></i><i></i><i></i></span> ULTRON</div>
+      <button class="menu-close glass-control" aria-label="Close menu">×</button>
+      <p class="menu-caption">WORKSPACE</p>
+      <button class="menu-link active" data-go="home">⌂ <span>Home</span></button>
+      <button class="menu-link" data-go="voice">⌁ <span>Voice interface</span></button>
+      <button class="menu-link" data-go="chat">▤ <span>Smart chat</span></button>
+      <div class="menu-divider"></div>
+      <p class="menu-caption">SYSTEM</p>
+      <div class="menu-status"><i></i><span><b>Interface preview</b><small>Assistant engine not connected</small></span></div>
     </aside>
     <button class="scrim" aria-label="Close menu" tabindex="-1"></button>
 
     <section class="slide active" id="home" aria-label="Home">
-      <div class="welcome">
-        <div class="avatar">U</div>
-        <div><span class="eyebrow">YOUR ASSISTANT</span><h1>Welcome back.</h1></div>
+      <div class="home-intro">
+        <div class="eyebrow"><span class="eyebrow-line"></span> PERSONAL ASSISTANT / V1</div>
+        <h1>A new way<br>to <span>get things done.</span></h1>
+        <p class="intro-copy">Your personal digital space, designed around you.</p>
       </div>
-      <h2 class="home-question">What would you like<br>to do today?</h2>
+
+      <div class="orb-banner glass-panel">
+        <div class="orb-copy"><span class="tiny-label">ULTRON CORE</span><h2>Standing by.</h2><p>The interface is ready for its next step.</p><button class="text-action" data-go="chat">Open workspace <span>↗</span></button></div>
+        <div class="mini-orb" aria-hidden="true"><div class="mini-orb-core"><b>U</b></div><i class="orbit orbit-one"></i><i class="orbit orbit-two"></i><i class="orb-dot"></i></div>
+      </div>
+
+      <div class="section-heading"><div><span class="tiny-label">YOUR WORKSPACE</span><h2>Explore ULTRON</h2></div><span class="section-count">03 MODULES</span></div>
       <div class="feature-grid">
-        <button class="feature-card feature-main" data-go="chat">
-          <span class="feature-icon">✦</span><strong>Talk to ULTRON</strong>
-          <small>Start a conversation</small><span class="card-arrow">↗</span>
-        </button>
-        <button class="feature-card" data-go="voice">
-          <span class="feature-icon">◖</span><strong>Voice Analysis</strong>
-          <small>Speak naturally</small><span class="card-arrow">↗</span>
-        </button>
-        <button class="feature-card" data-go="chat">
-          <span class="feature-icon">⌁</span><strong>Smart Chat</strong>
-          <small>Ask anything</small><span class="card-arrow">↗</span>
-        </button>
+        <button class="feature-card feature-chat glass-panel" data-go="chat"><span class="feature-icon">▤</span><span class="feature-title">Smart chat</span><small>Conversation space</small><span class="feature-arrow">↗</span></button>
+        <button class="feature-card glass-panel" data-go="voice"><span class="feature-icon">⌁</span><span class="feature-title">Voice interface</span><small>Voice preview</small><span class="feature-arrow">↗</span></button>
+        <button class="feature-card glass-panel" data-go="status"><span class="feature-icon">◈</span><span class="feature-title">System status</span><small>Build information</small><span class="feature-arrow">↗</span></button>
       </div>
-      <div class="section-heading"><span>Explore</span><span class="muted">03 MODES</span></div>
-      <div class="quick-list">
-        <button data-go="chat"><span>01</span><b>Conversation</b><i>→</i></button>
-        <button data-go="voice"><span>02</span><b>Voice interface</b><i>→</i></button>
-        <button data-go="chat"><span>03</span><b>Smart assistant</b><i>→</i></button>
-      </div>
+      <div class="footer-note"><span class="status-dot"></span> INTERFACE ONLY <span class="footer-separator">·</span> NO DEVICE ACTIONS ENABLED</div>
     </section>
 
-    <section class="slide voice-slide" id="voice" aria-label="Voice Analysis">
-      <div class="slide-heading"><button class="back-button" data-go="home">←</button><h1>Voice Analysis</h1><span class="heading-menu">•••</span></div>
-      <p class="listening-status" id="voice-status">READY WHEN YOU ARE</p>
-      <div class="orb-stage">
-        <div class="ultron-orb" aria-label="ULTRON orb"><span class="eye eye-left"></span><span class="eye eye-right"></span></div>
+    <section class="slide voice-slide" id="voice" aria-label="Voice interface">
+      <div class="slide-heading"><button class="back-button glass-control" data-go="home" aria-label="Back">←</button><div><span class="tiny-label">ULTRON / INPUT</span><h1>Voice interface</h1></div><span class="preview-chip">PREVIEW</span></div>
+      <div class="voice-stage">
+        <div class="voice-orb" aria-hidden="true"><div class="voice-orb-inner"><span>U</span></div><i class="voice-ring ring-a"></i><i class="voice-ring ring-b"></i><i class="voice-ring ring-c"></i><i class="voice-star star-a"></i><i class="voice-star star-b"></i></div>
+        <p class="voice-status">VOICE ENGINE <b>NOT CONNECTED</b></p>
+        <h2>Ready when you are.</h2>
+        <p class="voice-description">The voice interface will be activated in a later build. Microphone access is intentionally disabled in this preview.</p>
       </div>
-      <p class="voice-prompt" id="voice-transcript">Tap the microphone<br><strong>and speak to ULTRON.</strong></p>
-      <div class="voice-controls">
-        <button class="round-control" id="voice-clear" aria-label="Clear transcript">↺</button>
-        <button class="mic-control" id="voice-start" aria-label="Start voice input">⌁</button>
-        <button class="round-control" data-go="chat" aria-label="Open chat">×</button>
-      </div>
+      <button class="disabled-mic" type="button" disabled aria-label="Microphone not available">⌁</button>
+      <p class="disabled-caption">MICROPHONE UNAVAILABLE IN PREVIEW</p>
     </section>
 
-    <section class="slide chat-slide" id="chat" aria-label="Smart Chat">
-      <div class="slide-heading"><button class="back-button" data-go="home">←</button><h1>Smart Chat</h1><span class="heading-menu">•••</span></div>
+    <section class="slide chat-slide" id="chat" aria-label="Smart chat">
+      <div class="slide-heading"><button class="back-button glass-control" data-go="home" aria-label="Back">←</button><div><span class="tiny-label">ULTRON / WORKSPACE</span><h1>Smart chat</h1></div><span class="preview-chip">LOCAL</span></div>
+      <div class="chat-intro"><div class="chat-emblem">U</div><div><h2>Start a conversation.</h2><p>This is a visual chat preview. ULTRON's AI engine is not connected yet.</p></div></div>
       <div class="chat-thread" id="chat-thread" aria-live="polite">
-        <div class="chat-row assistant-row"><span class="assistant-mark">✦</span><div class="bubble assistant-bubble">Hey. I'm ULTRON. What would you like to explore?</div></div>
+        <div class="date-divider">NEW SESSION</div>
+        <div class="chat-row assistant-row"><span class="assistant-mark">U</span><div class="message-wrap"><span class="message-label">ULTRON <i>JUST NOW</i></span><div class="bubble assistant-bubble">Hello. Your ULTRON workspace is ready. You can test the chat layout here.</div></div></div>
       </div>
       <form class="composer" id="chat-form">
-        <input id="chat-input" type="text" placeholder="Type a message…" autocomplete="off" aria-label="Type a message">
-        <button type="submit" aria-label="Send message">↑</button>
+        <input id="chat-input" type="text" placeholder="Write a message…" autocomplete="off" aria-label="Write a message">
+        <button type="submit" aria-label="Add preview message">↑</button>
       </form>
+      <p class="composer-note">PREVIEW ONLY <span>·</span> No AI response will be generated</p>
+    </section>
+
+    <section class="slide status-slide" id="status" aria-label="System status">
+      <div class="slide-heading"><button class="back-button glass-control" data-go="home" aria-label="Back">←</button><div><span class="tiny-label">ULTRON / SYSTEM</span><h1>System status</h1></div><span class="preview-chip">V1</span></div>
+      <div class="status-hero glass-panel"><span class="tiny-label">CURRENT BUILD</span><h2>Interface preview</h2><p>The first visual layer of ULTRON. No external services or phone permissions are active.</p><div class="status-line"><span>Frontend</span><b><i class="good-dot"></i> READY</b></div><div class="status-line"><span>AI engine</span><b class="pending">NOT CONNECTED</b></div><div class="status-line"><span>Voice input</span><b class="pending">DISABLED</b></div><div class="status-line"><span>Android controls</span><b class="pending">NOT ENABLED</b></div></div>
+      <div class="next-card glass-panel"><span class="tiny-label">NEXT MILESTONE</span><h3>Bring ULTRON to life.</h3><p>Voice, intelligence, memory and Android integration will be developed after the interface is approved.</p></div>
     </section>
 
     <nav class="bottom-nav" aria-label="Main navigation">
-      <button class="nav-item active" data-go="home" aria-label="Home">⌂</button>
-      <button class="nav-item" data-go="voice" aria-label="Voice Analysis">⌁</button>
-      <button class="nav-item" data-go="chat" aria-label="Smart Chat">▢</button>
+      <button class="nav-item active" data-go="home" aria-label="Home"><span>⌂</span><small>Home</small></button>
+      <button class="nav-item" data-go="chat" aria-label="Chat"><span>▤</span><small>Chat</small></button>
+      <button class="nav-item" data-go="voice" aria-label="Voice"><span>⌁</span><small>Voice</small></button>
+      <button class="nav-item" data-go="status" aria-label="Status"><span>◈</span><small>Status</small></button>
     </nav>
   </main>
 
   <script>
     (() => {
       const slides = [...document.querySelectorAll('.slide')];
-      const navItems = [...document.querySelectorAll('[data-go]')];
       const menu = document.querySelector('.side-menu');
       const toggle = document.querySelector('.menu-toggle');
       const scrim = document.querySelector('.scrim');
-      function showSlide(id) {
-        slides.forEach(s => s.classList.toggle('active', s.id === id));
-        document.querySelectorAll('.nav-item,.menu-link').forEach(b => b.classList.toggle('active', b.dataset.go === id));
-        closeMenu();
-      }
+
       function closeMenu() {
         document.body.classList.remove('menu-open');
-        menu.setAttribute('aria-hidden','true');
-        toggle.setAttribute('aria-expanded','false');
+        menu.setAttribute('aria-hidden', 'true');
+        toggle.setAttribute('aria-expanded', 'false');
       }
-      navItems.forEach(b => b.addEventListener('click', () => showSlide(b.dataset.go)));
+
+      function showSlide(id) {
+        slides.forEach((slide) => slide.classList.toggle('active', slide.id === id));
+        document.querySelectorAll('.nav-item,.menu-link').forEach((button) => {
+          button.classList.toggle('active', button.dataset.go === id);
+        });
+        closeMenu();
+      }
+
+      document.querySelectorAll('[data-go]').forEach((button) => {
+        button.addEventListener('click', () => showSlide(button.dataset.go));
+      });
+
       toggle.addEventListener('click', () => {
         const open = !document.body.classList.contains('menu-open');
         document.body.classList.toggle('menu-open', open);
         menu.setAttribute('aria-hidden', String(!open));
         toggle.setAttribute('aria-expanded', String(open));
       });
+
       document.querySelector('.menu-close').addEventListener('click', closeMenu);
       scrim.addEventListener('click', closeMenu);
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeMenu();
+      });
 
       const thread = document.querySelector('#chat-thread');
-      document.querySelector('#chat-form').addEventListener('submit', e => {
-        e.preventDefault();
+      document.querySelector('#chat-form').addEventListener('submit', (event) => {
+        event.preventDefault();
         const input = document.querySelector('#chat-input');
         const value = input.value.trim();
         if (!value) return;
+
         const row = document.createElement('div');
         row.className = 'chat-row user-row';
         const bubble = document.createElement('div');
@@ -125,46 +144,15 @@
         bubble.textContent = value;
         row.appendChild(bubble);
         thread.appendChild(row);
+
+        const notice = document.createElement('p');
+        notice.className = 'preview-notice';
+        notice.textContent = 'Preview only — AI responses are not connected in this build.';
+        thread.appendChild(notice);
+
         input.value = '';
         thread.scrollTop = thread.scrollHeight;
       });
-
-      const status = document.querySelector('#voice-status');
-      const transcript = document.querySelector('#voice-transcript');
-      const mic = document.querySelector('#voice-start');
-      let recognition = null;
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (SpeechRecognition) {
-        recognition = new SpeechRecognition();
-        recognition.lang = navigator.language || 'en-US';
-        recognition.interimResults = true;
-        recognition.onstart = () => { status.textContent = 'LISTENING…'; mic.classList.add('recording'); };
-        recognition.onend = () => { status.textContent = 'READY WHEN YOU ARE'; mic.classList.remove('recording'); };
-        recognition.onresult = event => {
-          transcript.textContent = [...event.results].map(r => r[0].transcript).join('');
-        };
-        recognition.onerror = () => { status.textContent = 'VOICE INPUT UNAVAILABLE'; };
-        mic.addEventListener('click', () => {
-          try { recognition.start(); } catch (_) { recognition.stop(); }
-        });
-      } else {
-        mic.addEventListener('click', () => {
-          status.textContent = 'VOICE INPUT NOT SUPPORTED IN THIS BROWSER';
-        });
-      }
-      document.querySelector('#voice-clear').addEventListener('click', () => {
-        transcript.innerHTML = 'Tap the microphone<br><strong>and speak to ULTRON.</strong>';
-      });
-
-      let startX = 0;
-      document.querySelector('.app').addEventListener('touchstart', e => { startX = e.changedTouches[0].clientX; }, {passive:true});
-      document.querySelector('.app').addEventListener('touchend', e => {
-        const dx = e.changedTouches[0].clientX - startX;
-        if (Math.abs(dx) < 75 || document.body.classList.contains('menu-open')) return;
-        const current = slides.findIndex(s => s.classList.contains('active'));
-        const next = Math.max(0, Math.min(slides.length - 1, current + (dx < 0 ? 1 : -1)));
-        showSlide(slides[next].id);
-      }, {passive:true});
     })();
   </script>
 </body>
