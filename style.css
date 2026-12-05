@@ -984,3 +984,352 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent)}
   .smart-chat-screen .chat-workspace{height:calc(100dvh - 142px);min-height:0}
   .smart-chat-screen .chat-composer-wrap{padding-bottom:2px}
 }
+
+
+/* ULTRON VISUAL SYSTEM — cinematic blue glass / translucent workspace.
+   Scoped to the application workspace so the original Robo home is untouched. */
+body.in-workspace{
+  --bg:#071426;
+  --surface:rgba(12,31,54,.78);
+  --surface-raised:rgba(18,47,76,.82);
+  --surface-soft:rgba(9,27,49,.72);
+  --line:rgba(104,180,224,.25);
+  --line-strong:rgba(93,198,245,.48);
+  --text:#edf7ff;
+  --muted:#a8c1d5;
+  --dim:#7896af;
+  --accent:#39c9f2;
+  --accent-soft:rgba(34,154,218,.18);
+  --good:#43dfb0;
+  --warn:#f1c56b;
+  --bad:#ff8797;
+  color:var(--text);
+  background:#071426;
+}
+body.in-workspace .dashboard-screen,
+body.in-workspace .smart-chat-screen,
+body.in-workspace .voice-screen,
+body.in-workspace .memory-screen,
+body.in-workspace .history-screen,
+body.in-workspace .knowledge-screen,
+body.in-workspace .tasks-screen,
+body.in-workspace .automations-screen,
+body.in-workspace .connected-services-screen,
+body.in-workspace .device-status-screen,
+body.in-workspace .about-screen{
+  background:
+    radial-gradient(ellipse at 83% 5%,rgba(37,137,207,.22),transparent 34%),
+    radial-gradient(ellipse at 8% 72%,rgba(35,105,161,.18),transparent 38%),
+    linear-gradient(145deg,#071426 0%,#0a1b31 48%,#071426 100%);
+  color:var(--text);
+}
+body.in-workspace .menu-panel,
+body.in-workspace .chat-history-panel{
+  background:rgba(7,22,40,.94);
+  border-color:var(--line-strong);
+  backdrop-filter:blur(24px);
+}
+body.in-workspace .menu-option{color:#d8eafa}
+body.in-workspace .menu-option:hover,
+body.in-workspace .menu-option:focus-visible{background:rgba(48,139,195,.2);border-color:var(--line-strong)}
+body.in-workspace .menu-button,
+body.in-workspace .close-menu,
+body.in-workspace .notification-button,
+body.in-workspace .device-refresh,
+body.in-workspace .icon-action,
+body.in-workspace .voice-back,
+body.in-workspace .memory-back,
+body.in-workspace .history-back,
+body.in-workspace .knowledge-back,
+body.in-workspace .tasks-header>button,
+body.in-workspace .automation-header>button,
+body.in-workspace .services-header>button,
+body.in-workspace .device-header>button:first-child,
+body.in-workspace .about-header>button{
+  background:rgba(15,39,65,.78);
+  border-color:var(--line);
+  color:#e7f6ff;
+}
+body.in-workspace .dashboard-header,
+body.in-workspace .chat-header,
+body.in-workspace .voice-header,
+body.in-workspace .memory-header,
+body.in-workspace .history-page-header,
+body.in-workspace .knowledge-header,
+body.in-workspace .tasks-header,
+body.in-workspace .automation-header,
+body.in-workspace .services-header,
+body.in-workspace .device-header,
+body.in-workspace .about-header{
+  border-color:var(--line);
+}
+body.in-workspace .dashboard-kicker,
+body.in-workspace .eyebrow,
+body.in-workspace .voice-eyebrow,
+body.in-workspace .memory-eyebrow,
+body.in-workspace .history-eyebrow,
+body.in-workspace .knowledge-eyebrow,
+body.in-workspace .tasks-eyebrow,
+body.in-workspace .automation-eyebrow,
+body.in-workspace .services-eyebrow,
+body.in-workspace .device-eyebrow,
+body.in-workspace .about-eyebrow{color:#71c9ed}
+body.in-workspace .dashboard-title,
+body.in-workspace .dashboard-tools-heading h2,
+body.in-workspace .section-heading h3,
+body.in-workspace .chat-heading h1,
+body.in-workspace .voice-intro h1,
+body.in-workspace .memory-hero h1,
+body.in-workspace .history-hero h1,
+body.in-workspace .knowledge-hero h1,
+body.in-workspace .tasks-hero h1,
+body.in-workspace .automation-hero h1,
+body.in-workspace .services-hero h1,
+body.in-workspace .device-hero h1,
+body.in-workspace .about-hero h1{color:#f0f8ff}
+body.in-workspace .chat-heading h1 span,
+body.in-workspace .voice-intro h1 span,
+body.in-workspace .memory-hero h1 span,
+body.in-workspace .history-hero h1 span,
+body.in-workspace .knowledge-hero h1 span,
+body.in-workspace .tasks-hero h1 span,
+body.in-workspace .automation-hero h1 span,
+body.in-workspace .services-hero h1 span,
+body.in-workspace .device-hero h1 span,
+body.in-workspace .about-hero h1 span{color:#52d7f4}
+body.in-workspace .dashboard-card,
+body.in-workspace .dashboard-tool,
+body.in-workspace .history-item,
+body.in-workspace .chat-empty,
+body.in-workspace .message-content,
+body.in-workspace .memory-editor,
+body.in-workspace .memory-library,
+body.in-workspace .knowledge-editor,
+body.in-workspace .knowledge-library,
+body.in-workspace .task-form,
+body.in-workspace .task-library,
+body.in-workspace .automation-builder,
+body.in-workspace .automation-library,
+body.in-workspace .automation-activity,
+body.in-workspace .services-library,
+body.in-workspace .services-activity,
+body.in-workspace .device-section,
+body.in-workspace .about-section,
+body.in-workspace .about-note,
+body.in-workspace .transcript-panel,
+body.in-workspace .voice-console,
+body.in-workspace .history-browser{
+  background:linear-gradient(145deg,rgba(17,48,77,.82),rgba(8,27,49,.78));
+  border:1px solid rgba(91,177,224,.34);
+  box-shadow:0 14px 38px rgba(0,8,22,.2),inset 0 1px rgba(225,247,255,.055);
+  backdrop-filter:blur(18px);
+}
+body.in-workspace .dashboard-card:hover,
+body.in-workspace .dashboard-tool:hover{
+  background:linear-gradient(145deg,rgba(25,72,108,.9),rgba(10,34,59,.88));
+  border-color:rgba(67,204,245,.62);
+  box-shadow:0 10px 30px rgba(0,140,210,.12);
+}
+body.in-workspace .dashboard-grid .assistant-card{
+  background:linear-gradient(125deg,rgba(30,104,151,.88),rgba(22,55,91,.9));
+  border-color:rgba(91,210,246,.6);
+}
+body.in-workspace .card-icon,
+body.in-workspace .dashboard-card strong,
+body.in-workspace .dashboard-tool>b,
+body.in-workspace .history-icon{color:#58d8f3}
+body.in-workspace .dashboard-tool>span:first-child{color:#5fc8ee}
+body.in-workspace .chat-brand-mark,
+body.in-workspace .voice-brand-mark,
+body.in-workspace .memory-brand-mark,
+body.in-workspace .history-brand-mark,
+body.in-workspace .knowledge-brand-mark,
+body.in-workspace .about-brand-mark{
+  background:linear-gradient(145deg,#123f66,#142d50);
+  border-color:rgba(87,194,237,.55);
+  color:#8ceaff;
+  box-shadow:0 0 22px rgba(39,172,224,.16);
+}
+body.in-workspace .chat-heading-orbit .heading-orbit-ring,
+body.in-workspace .heading-orbit-ring{border-color:rgba(80,201,240,.48)}
+body.in-workspace .heading-orbit-core,
+body.in-workspace .memory-orb-core,
+body.in-workspace .history-visual-core,
+body.in-workspace .knowledge-core,
+body.in-workspace .voice-core,
+body.in-workspace .device-core-center{
+  background:radial-gradient(circle at 35% 25%,#45d8f5,#1269a9 70%,#0b315b);
+  color:#f1fcff;
+  box-shadow:0 0 30px rgba(42,191,240,.28);
+}
+body.in-workspace input,
+body.in-workspace textarea,
+body.in-workspace select,
+body.in-workspace .chat-composer,
+body.in-workspace .chat-search,
+body.in-workspace .memory-search-wrap,
+body.in-workspace .history-search,
+body.in-workspace .knowledge-search,
+body.in-workspace .tasks-search,
+body.in-workspace .automation-search,
+body.in-workspace .services-search{
+  background:rgba(5,21,39,.72);
+  border-color:rgba(99,174,216,.34);
+  color:#edf8ff;
+}
+body.in-workspace input:focus,
+body.in-workspace textarea:focus,
+body.in-workspace select:focus{
+  outline:1px solid rgba(70,204,244,.65);
+  border-color:#4bc9ef;
+  box-shadow:0 0 0 3px rgba(52,180,226,.12);
+}
+body.in-workspace .chat-composer{background:rgba(7,25,45,.9);border-color:rgba(84,190,231,.5)}
+body.in-workspace .composer-tool,
+body.in-workspace .send-button,
+body.in-workspace .memory-save,
+body.in-workspace .knowledge-save,
+body.in-workspace .task-save,
+body.in-workspace .automation-save,
+body.in-workspace .voice-main-button,
+body.in-workspace .service-connect-button{
+  background:linear-gradient(135deg,#24b7e7,#1678c5);
+  border-color:#46c8ed;
+  color:#f4fcff;
+  box-shadow:0 5px 18px rgba(18,151,208,.2);
+}
+body.in-workspace .send-button{background:linear-gradient(135deg,#36d2f3,#167fc8);color:#fff}
+body.in-workspace .memory-filter.active,
+body.in-workspace .history-filter.active,
+body.in-workspace .knowledge-filters button.active,
+body.in-workspace .task-filter.active,
+body.in-workspace .automation-filters button.active,
+body.in-workspace .services-filters button.active{
+  background:rgba(39,158,211,.2);
+  border-color:rgba(80,203,240,.58);
+  color:#8ceaff;
+}
+body.in-workspace .message-avatar,
+body.in-workspace .user-message .message-content{
+  background:linear-gradient(145deg,rgba(24,89,133,.78),rgba(13,47,81,.86));
+  border-color:rgba(75,188,231,.42);
+}
+body.in-workspace .message-content{background:rgba(12,36,61,.88);border-color:rgba(96,172,213,.3)}
+body.in-workspace .history-empty,
+body.in-workspace .conversation-empty,
+body.in-workspace .chat-empty,
+body.in-workspace .memory-empty,
+body.in-workspace .knowledge-empty,
+body.in-workspace .task-empty,
+body.in-workspace .automation-empty,
+body.in-workspace .service-empty,
+body.in-workspace .device-log-empty{
+  background:rgba(8,28,49,.62);
+  border-color:rgba(92,174,217,.34);
+  color:#a9c4d8;
+}
+body.in-workspace .service-card,
+body.in-workspace .device-capability-card,
+body.in-workspace .device-info-row,
+body.in-workspace .task-card,
+body.in-workspace .automation-card,
+body.in-workspace .history-event,
+body.in-workspace .knowledge-entry,
+body.in-workspace .memory-entry{
+  background:rgba(12,37,63,.78);
+  border-color:rgba(94,176,218,.3);
+  color:var(--text);
+}
+body.in-workspace .service-status,
+body.in-workspace .device-state-pill,
+body.in-workspace .automation-state{border-color:rgba(91,187,225,.36)}
+body.in-workspace .about-module-grid article,
+body.in-workspace .about-roadmap-list article{
+  background:rgba(12,37,63,.68);
+  border-color:rgba(94,176,218,.3);
+}
+body.in-workspace .about-module-grid article>b{color:#55d6f2}
+body.in-workspace .about-phase-state{color:#55d6f2}
+body.in-workspace .about-note>span{background:#124c78;color:#a7efff}
+body.in-workspace .mobile-nav{
+  border-color:rgba(103,190,231,.42);
+  background:rgba(5,20,38,.88);
+  box-shadow:0 12px 38px rgba(0,0,0,.42),0 0 24px rgba(33,156,207,.12);
+  backdrop-filter:blur(24px);
+}
+body.in-workspace .mobile-nav button{color:#9ab9d0}
+body.in-workspace .mobile-nav button.active,
+body.in-workspace .mobile-nav button:focus-visible{
+  background:linear-gradient(135deg,rgba(29,151,204,.3),rgba(69,111,194,.24));
+  color:#8deaff;
+  box-shadow:inset 0 0 0 1px rgba(76,198,237,.24);
+}
+body.in-workspace .connection-state,
+body.in-workspace .voice-header-state,
+body.in-workspace .memory-status,
+body.in-workspace .history-local-state,
+body.in-workspace .knowledge-local{color:#9fc3dc}
+body.in-workspace .connection-state i,
+body.in-workspace .voice-header-state i,
+body.in-workspace .memory-status i,
+body.in-workspace .history-local-state i,
+body.in-workspace .knowledge-local i{background:#45dfb4;box-shadow:0 0 10px rgba(69,223,180,.55)}
+body.in-workspace .chat-history-scrim,
+body.in-workspace .menu-overlay{background:rgba(1,9,20,.72)}
+body.in-workspace .service-modal-card{
+  background:linear-gradient(145deg,#123657,#091c33);
+  border:1px solid rgba(88,190,230,.46);
+  color:#eef9ff;
+  box-shadow:0 24px 70px rgba(0,0,0,.48);
+}
+body.in-workspace .service-modal-card small{color:#a8c5d9}
+body.in-workspace .history-panel-heading h2,
+body.in-workspace .dashboard-tools-heading h2,
+body.in-workspace .memory-section-title h2,
+body.in-workspace .memory-library-heading h2,
+body.in-workspace .knowledge-section-heading h2,
+body.in-workspace .knowledge-library-heading h2,
+body.in-workspace .task-section-heading h2,
+body.in-workspace .automation-section-heading h2,
+body.in-workspace .services-section-heading h2,
+body.in-workspace .device-section-heading h2,
+body.in-workspace .transcript-heading h2{color:#eef8ff}
+body.in-workspace .dashboard-subtitle,
+body.in-workspace .chat-description,
+body.in-workspace .composer-note,
+body.in-workspace .voice-prompt,
+body.in-workspace .memory-footnote,
+body.in-workspace .history-disclaimer,
+body.in-workspace .knowledge-note,
+body.in-workspace .task-note,
+body.in-workspace .automation-note,
+body.in-workspace .services-note,
+body.in-workspace .device-footer-note,
+body.in-workspace .about-footer{color:#91aec5}
+body.in-workspace .voice-wave,
+body.in-workspace .memory-orbit,
+body.in-workspace .history-visual-ring,
+body.in-workspace .knowledge-ring,
+body.in-workspace .device-core-ring{border-color:rgba(63,197,239,.5)}
+body.in-workspace .voice-visual,
+body.in-workspace .memory-orb,
+body.in-workspace .history-hero-visual,
+body.in-workspace .knowledge-visual,
+body.in-workspace .device-core{
+  filter:drop-shadow(0 0 24px rgba(26,165,218,.18));
+}
+body.in-workspace .section-heading button,
+body.in-workspace .history-browser-heading>button,
+body.in-workspace .automation-activity button,
+body.in-workspace .services-activity button,
+body.in-workspace .device-section-heading>button,
+body.in-workspace .memory-form-actions button,
+body.in-workspace .knowledge-form-footer button,
+body.in-workspace .task-form-actions button,
+body.in-workspace .automation-form-footer button,
+body.in-workspace .transcript-actions button{
+  border-color:rgba(102,177,218,.36);
+  background:rgba(11,34,58,.72);
+  color:#c3d9e9;
+}
+body.in-workspace .mobile-nav[hidden]{display:none!important}
