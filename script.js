@@ -16,6 +16,7 @@ const memoryScreen = document.getElementById("memoryScreen");
 const openMemory = document.getElementById("openMemory");
 const historyScreen = document.getElementById("historyScreen");
 const knowledgeScreen = document.getElementById("knowledgeScreen");
+const tasksScreen = document.getElementById("tasksScreen");
 
 function closeMenuPanel() {
   menuPanel?.classList.remove("open");
@@ -34,6 +35,7 @@ function showScreen(screen) {
   if (memoryScreen) memoryScreen.hidden = screen !== memoryScreen;
   if (historyScreen) historyScreen.hidden = screen !== historyScreen;
   if (knowledgeScreen) knowledgeScreen.hidden = screen !== knowledgeScreen;
+  if (tasksScreen) tasksScreen.hidden = screen !== tasksScreen;
   closeMenuPanel();
 }
 menuButton?.addEventListener("click", openMenu);
@@ -625,3 +627,47 @@ function openKnowledgeScreen() { showScreen(knowledgeScreen); renderKnowledge();
 document.getElementById("openKnowledge")?.addEventListener("click",openKnowledgeScreen);
 document.getElementById("knowledgeBack")?.addEventListener("click",() => showScreen(dashboardScreen));
 renderKnowledge();
+
+/* TASK COMMAND CENTER */
+const taskForm = document.getElementById("taskForm");
+const taskList = document.getElementById("taskList");
+let ultronTasks = [];
+let editingTaskId = null;
+let activeTaskFilter = "All";
+try { const storedTasks = JSON.parse(localStorage.getItem("ultronTasks") || "[]"); ultronTasks = Array.isArray(storedTasks) ? storedTasks : []; } catch { ultronTasks = []; }
+function persistTasks(){ localStorage.setItem("ultronTasks",JSON.stringify(ultronTasks)); }
+function resetTaskForm(){ editingTaskId=null; taskForm.reset(); document.getElementById("taskFormTitle").textContent="Create a task"; document.querySelector(".task-submit").textContent="＋ Save task"; document.getElementById("taskCancel").hidden=true; document.getElementById("taskFormHint").textContent="Tasks are saved in this browser."; }
+function renderTasks(){
+ if(!taskList)return;
+ const today=new Date(); today.setHours(0,0,0,0);
+ const query=(document.getElementById("taskSearch").value||"").trim().toLowerCase();
+ const filtered=ultronTasks.filter(task=>{
+  const due=task.due?new Date(task.due+"T00:00:00"):null;
+  const matches=activeTaskFilter==="All"||(activeTaskFilter==="Completed"?task.status==="Completed":activeTaskFilter==="Today"?!!due&&due.getTime()===today.getTime()&&task.status!=="Completed":activeTaskFilter==="Upcoming"?!!due&&due>today&&task.status!=="Completed":true);
+  return matches&&[task.title,task.description,task.priority,task.status].join(" ").toLowerCase().includes(query);
+ });
+ const done=ultronTasks.filter(t=>t.status==="Completed").length;
+ document.getElementById("tasksTotal").textContent=ultronTasks.length;
+ document.getElementById("tasksActive").textContent=ultronTasks.length-done;
+ document.getElementById("tasksDone").textContent=done;
+ document.getElementById("tasksProgress").textContent=(ultronTasks.length?Math.round(done/ultronTasks.length*100):0)+"%";
+ document.getElementById("taskCountLabel").textContent=ultronTasks.length+" TASKS";
+ document.querySelectorAll("[data-task-filter]").forEach(b=>b.classList.toggle("active",b.dataset.taskFilter===activeTaskFilter));
+ taskList.replaceChildren();
+ if(!filtered.length){const empty=document.createElement("div");empty.className="task-empty";empty.textContent=ultronTasks.length?"No tasks match this filter or search.":"No tasks yet. Create your first task above.";taskList.appendChild(empty);return;}
+ filtered.sort((a,b)=>(a.status==="Completed")-(b.status==="Completed")||((a.due||"9999").localeCompare(b.due||"9999")));
+ filtered.forEach(task=>{
+  const card=document.createElement("article");card.className="task-card"+(task.status==="Completed"?" is-complete":"");
+  const check=document.createElement("button");check.type="button";check.className="task-check";check.textContent=task.status==="Completed"?"✓":"○";check.setAttribute("aria-label",task.status==="Completed"?"Mark pending":"Mark completed");check.addEventListener("click",()=>{task.status=task.status==="Completed"?"Pending":"Completed";task.updatedAt=new Date().toISOString();persistTasks();renderTasks();});
+  const info=document.createElement("div");info.className="task-card-info";const title=document.createElement("h3");title.textContent=task.title;const desc=document.createElement("p");desc.textContent=task.description||"No description";const meta=document.createElement("div");meta.className="task-meta";const priority=document.createElement("span");priority.className="task-priority "+task.priority.toLowerCase();priority.textContent=task.priority+" priority";const due=document.createElement("span");due.textContent=task.due?"Due "+new Date(task.due+"T00:00:00").toLocaleDateString():"No due date";meta.append(priority,due);const status=document.createElement("select");status.className="task-status";["Pending","In Progress","Completed"].forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s;o.selected=task.status===s;status.appendChild(o);});status.addEventListener("change",()=>{task.status=status.value;persistTasks();renderTasks();});info.append(title,desc,meta,status);
+  const actions=document.createElement("div");actions.className="task-actions";const edit=document.createElement("button");edit.type="button";edit.textContent="Edit";edit.addEventListener("click",()=>{editingTaskId=task.id;document.getElementById("taskName").value=task.title;document.getElementById("taskDescription").value=task.description||"";document.getElementById("taskDue").value=task.due||"";document.getElementById("taskPriority").value=task.priority;document.getElementById("taskFormTitle").textContent="Edit task";document.querySelector(".task-submit").textContent="Save changes";document.getElementById("taskCancel").hidden=false;document.querySelector(".tasks-panel").scrollIntoView({behavior:"smooth",block:"start"});});
+  const del=document.createElement("button");del.type="button";del.textContent="Delete";del.addEventListener("click",()=>{if(!confirm("Delete this task?"))return;ultronTasks=ultronTasks.filter(t=>t.id!==task.id);persistTasks();renderTasks();});actions.append(edit,del);card.append(check,info,actions);taskList.appendChild(card);
+ });
+}
+taskForm?.addEventListener("submit",e=>{e.preventDefault();const title=document.getElementById("taskName").value.trim();if(!title)return;const now=new Date().toISOString();const data={title,description:document.getElementById("taskDescription").value.trim(),due:document.getElementById("taskDue").value,priority:document.getElementById("taskPriority").value,updatedAt:now};if(editingTaskId){const t=ultronTasks.find(x=>x.id===editingTaskId);if(t)Object.assign(t,data);}else ultronTasks.unshift({id:"task-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),...data,status:"Pending",createdAt:now});persistTasks();resetTaskForm();renderTasks();});
+document.getElementById("taskCancel")?.addEventListener("click",resetTaskForm);
+document.getElementById("taskSearch")?.addEventListener("input",renderTasks);
+document.querySelectorAll("[data-task-filter]").forEach(b=>b.addEventListener("click",()=>{activeTaskFilter=b.dataset.taskFilter;renderTasks();}));
+document.getElementById("openTasks")?.addEventListener("click",()=>{showScreen(tasksScreen);renderTasks();});
+document.getElementById("tasksBack")?.addEventListener("click",()=>showScreen(dashboardScreen));
+renderTasks();
