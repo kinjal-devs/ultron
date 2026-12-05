@@ -29,14 +29,14 @@ menuButton?.addEventListener("click", openMenu);
 closeMenu?.addEventListener("click", closeMenuPanel);
 menuOverlay?.addEventListener("click", closeMenuPanel);
 openDashboard?.addEventListener("click", () => showScreen(dashboardScreen));
-openSmartChat?.addEventListener("click", () => showScreen(smartChatScreen));
-dashboardChat?.addEventListener("click", () => showScreen(smartChatScreen));
-
+openSmartChat?.addEventListener("click", () => { showScreen(smartChatScreen); renderCurrentConversation(); });
+dashboardChat?.addEventListener("click", () => { showScreen(smartChatScreen); renderCurrentConversation(); });
+document.getElementById("chatBack")?.addEventListener("click", () => showScreen(dashboardScreen));
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeMenuPanel();
+  if (event.key === "Escape") { closeMenuPanel(); closeHistoryPanel(); }
 });
 
-// Robo eye movement, blink and tap reaction
+// Robo interactions are retained.
 document.addEventListener("pointermove", event => {
   if (!robo) return;
   const rect = robo.getBoundingClientRect();
@@ -58,7 +58,7 @@ if (robo) {
   });
 }
 
-// Local activity history
+// Dashboard activity history
 const historyList = document.getElementById("historyList");
 const clearHistoryButton = document.getElementById("clearHistory");
 function getUltronHistory() {
@@ -104,8 +104,7 @@ document.querySelectorAll(".dashboard-card").forEach(card => {
   card.addEventListener("click", () => {
     const title = card.querySelector("h3")?.textContent.trim();
     if (!title || card.id === "dashboardChat") return;
-    const type = title.toLowerCase();
-    saveUltronActivity(title, type);
+    saveUltronActivity(title, title.toLowerCase());
   });
 });
 clearHistoryButton?.addEventListener("click", () => {
@@ -114,63 +113,209 @@ clearHistoryButton?.addEventListener("click", () => {
 });
 renderUltronHistory();
 
-// Smart Chat local demo interaction — not connected to a live AI engine
+// Smart Chat: local conversation workspace. No fake AI responses.
 const chatForm = document.getElementById("chatForm");
 const chatInput = document.getElementById("chatInput");
 const chatThread = document.getElementById("chatThread");
 const newChatButton = document.getElementById("newChat");
+const chatTitle = document.getElementById("chatTitle");
+const chatFiles = document.getElementById("chatFiles");
+const attachFileButton = document.getElementById("attachFile");
+const attachmentList = document.getElementById("attachmentList");
+const historyPanel = document.getElementById("chatHistoryPanel");
+const historyScrim = document.getElementById("chatHistoryScrim");
+const conversationList = document.getElementById("conversationList");
+const chatSearch = document.getElementById("chatSearch");
+let pendingFiles = [];
 
-function addMessage(text, role) {
-  const article = document.createElement("article");
-  article.className = role === "user" ? "message user-message" : "message assistant-message";
-  const avatar = document.createElement("div");
-  avatar.className = "message-avatar";
-  avatar.textContent = role === "user" ? "Y" : "U";
-  const content = document.createElement("div");
-  content.className = "message-content";
-  if (role !== "user") {
-    const author = document.createElement("span");
-    author.className = "message-author";
-    author.textContent = "ULTRON ";
-    const label = document.createElement("small");
-    label.textContent = "ASSISTANT";
-    author.appendChild(label);
-    content.appendChild(author);
-  }
-  const paragraph = document.createElement("p");
-  paragraph.textContent = text;
-  const time = document.createElement("span");
-  time.className = "message-time";
-  time.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  content.append(paragraph, time);
-  article.append(avatar, content);
-  chatThread?.appendChild(article);
-  article.scrollIntoView({ behavior: "smooth", block: "nearest" });
+function readConversations() {
+  try {
+    const value = JSON.parse(localStorage.getItem("ultronConversations") || "[]");
+    return Array.isArray(value) ? value : [];
+  } catch { return []; }
 }
-function demoReply(message) {
-  const text = message.toLowerCase();
-  if (text.includes("hello") || text.includes("hi")) return "Hello! I'm here. This chat interface is connected locally, and the live AI engine can be integrated in a later phase.";
-  if (text.includes("ultron")) return "ULTRON is your personal assistant project. I can demonstrate the chat flow here; live intelligence and connected services are not enabled yet.";
-  if (text.includes("help")) return "Tell me what you're trying to do, and I'll help you break it into clear steps. This is currently a sample response.";
-  return "I received your message. The Smart Chat interface is working in local demo mode, but it isn't connected to an AI model yet. The next integration step is the ULTRON AI engine.";
+function writeConversations(items) {
+  localStorage.setItem("ultronConversations", JSON.stringify(items));
 }
-chatForm?.addEventListener("submit", event => {
-  event.preventDefault();
-  const message = chatInput?.value.trim();
-  if (!message) return;
-  addMessage(message, "user");
-  chatInput.value = "";
-  saveUltronActivity("Smart Chat conversation", "chat");
-  setTimeout(() => addMessage(demoReply(message), "assistant"), 450);
-});
-chatInput?.addEventListener("keydown", event => {
-  if (event.key === "Enter" && !event.shiftKey) {
-    event.preventDefault();
-    chatForm?.requestSubmit();
+let conversations = readConversations();
+let activeConversationId = conversations[0]?.id || null;
+function makeId() {
+  return `chat-${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
+}
+function createConversation() {
+  const item = { id: makeId(), title: "New conversation", updatedAt: new Date().toISOString(), messages: [] };
+  conversations.unshift(item);
+  activeConversationId = item.id;
+  writeConversations(conversations);
+  renderCurrentConversation();
+  renderConversationList();
+}
+function getActiveConversation() {
+  return conversations.find(item => item.id === activeConversationId) || null;
+}
+function updateConversation(item) {
+  item.updatedAt = new Date().toISOString();
+  conversations = [item, ...conversations.filter(entry => entry.id !== item.id)]
+    .sort((a,b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+  writeConversations(conversations);
+}
+function closeHistoryPanel() {
+  historyPanel?.classList.remove("open");
+  historyScrim?.classList.remove("open");
+  historyPanel?.setAttribute("aria-hidden", "true");
+}
+function openHistoryPanel() {
+  renderConversationList();
+  historyPanel?.classList.add("open");
+  historyScrim?.classList.add("open");
+  historyPanel?.setAttribute("aria-hidden", "false");
+  chatSearch?.focus();
+}
+document.getElementById("openChatHistory")?.addEventListener("click", openHistoryPanel);
+document.getElementById("closeChatHistory")?.addEventListener("click", closeHistoryPanel);
+historyScrim?.addEventListener("click", closeHistoryPanel);
+function renderConversationList() {
+  if (!conversationList) return;
+  conversationList.replaceChildren();
+  const query = (chatSearch?.value || "").trim().toLowerCase();
+  const filtered = conversations.filter(item =>
+    item.title.toLowerCase().includes(query) ||
+    item.messages.some(message => message.text.toLowerCase().includes(query))
+  );
+  if (!filtered.length) {
+    const empty = document.createElement("p");
+    empty.className = "conversation-empty";
+    empty.textContent = conversations.length ? "No conversations match your search." : "Your conversations will appear here after you send a message.";
+    conversationList.appendChild(empty);
+    return;
   }
-});
-newChatButton?.addEventListener("click", () => {
+  filtered.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "conversation-row" + (item.id === activeConversationId ? " active" : "");
+    const open = document.createElement("button");
+    open.className = "conversation-open";
+    open.type = "button";
+    const title = document.createElement("strong");
+    title.textContent = item.title;
+    const date = document.createElement("small");
+    date.textContent = new Date(item.updatedAt).toLocaleString();
+    open.append(title, date);
+    open.addEventListener("click", () => {
+      activeConversationId = item.id;
+      renderCurrentConversation();
+      renderConversationList();
+      closeHistoryPanel();
+    });
+    const actions = document.createElement("div");
+    actions.className = "conversation-actions";
+    const rename = document.createElement("button");
+    rename.type = "button"; rename.textContent = "✎"; rename.title = "Rename conversation";
+    rename.addEventListener("click", () => {
+      const next = window.prompt("Rename conversation", item.title);
+      if (next && next.trim()) {
+        item.title = next.trim().slice(0, 70);
+        updateConversation(item);
+        renderConversationList();
+        renderCurrentConversation();
+      }
+    });
+    const remove = document.createElement("button");
+    remove.type = "button"; remove.textContent = "×"; remove.title = "Delete conversation";
+    remove.addEventListener("click", () => {
+      if (!window.confirm("Delete this conversation from this browser?")) return;
+      conversations = conversations.filter(entry => entry.id !== item.id);
+      if (activeConversationId === item.id) activeConversationId = conversations[0]?.id || null;
+      writeConversations(conversations);
+      renderConversationList();
+      renderCurrentConversation();
+    });
+    actions.append(rename, remove);
+    row.append(open, actions);
+    conversationList.appendChild(row);
+  });
+}
+chatSearch?.addEventListener("input", renderConversationList);
+
+function renderCurrentConversation() {
   if (!chatThread) return;
   chatThread.replaceChildren();
-  addMessage("New conversation started. What would you like to work on?", "assistant");
+  const item = getActiveConversation();
+  if (chatTitle) {
+    const label = item?.title || "Smart Chat";
+    chatTitle.replaceChildren(document.createTextNode(label), Object.assign(document.createElement("span"), { textContent: "." }));
+  }
+  if (!item || !item.messages.length) {
+    const empty = document.createElement("div");
+    empty.className = "chat-empty";
+    const mark = document.createElement("div"); mark.className = "chat-empty-mark"; mark.textContent = "✦";
+    const heading = document.createElement("h2"); heading.textContent = "A clear space to think.";
+    const description = document.createElement("p");
+    description.textContent = "Start a conversation by writing below. Your messages will be saved in this browser. ULTRON's AI engine will be connected in a later phase.";
+    empty.append(mark, heading, description);
+    chatThread.appendChild(empty);
+    return;
+  }
+  item.messages.forEach(message => {
+    const article = document.createElement("article");
+    article.className = message.role === "user" ? "message user-message" : "message assistant-message";
+    const avatar = document.createElement("div"); avatar.className = "message-avatar"; avatar.textContent = "Y";
+    const content = document.createElement("div"); content.className = "message-content";
+    const paragraph = document.createElement("p"); paragraph.textContent = message.text;
+    const time = document.createElement("span"); time.className = "message-time";
+    time.textContent = new Date(message.createdAt).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+    content.append(paragraph);
+    (message.files || []).forEach(fileName => {
+      const file = document.createElement("div"); file.className = "message-attachment";
+      file.textContent = "▧ " + fileName; content.appendChild(file);
+    });
+    content.append(time); article.append(avatar, content); chatThread.appendChild(article);
+  });
+  chatThread.scrollTop = chatThread.scrollHeight;
+}
+function renderPendingFiles() {
+  if (!attachmentList) return;
+  attachmentList.replaceChildren();
+  pendingFiles.forEach((file, index) => {
+    const chip = document.createElement("div"); chip.className = "attachment-chip";
+    const name = document.createElement("span"); name.textContent = file.name;
+    const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "×"; remove.setAttribute("aria-label", "Remove " + file.name);
+    remove.addEventListener("click", () => { pendingFiles.splice(index,1); renderPendingFiles(); });
+    chip.append(name, remove); attachmentList.appendChild(chip);
+  });
+}
+attachFileButton?.addEventListener("click", () => chatFiles?.click());
+chatFiles?.addEventListener("change", () => {
+  pendingFiles = [...pendingFiles, ...Array.from(chatFiles.files || [])];
+  renderPendingFiles();
+  chatFiles.value = "";
 });
+function sendMessage() {
+  const text = chatInput?.value.trim() || "";
+  if (!text && !pendingFiles.length) return;
+  if (!getActiveConversation()) createConversation();
+  const item = getActiveConversation();
+  const files = pendingFiles.map(file => file.name);
+  item.messages.push({ role:"user", text, files, createdAt:new Date().toISOString() });
+  if (item.title === "New conversation") {
+    const firstWords = text.trim().split(/\s+/).slice(0,7).join(" ");
+    item.title = firstWords || files[0] || "New conversation";
+  }
+  updateConversation(item);
+  if (chatInput) chatInput.value = "";
+  pendingFiles = [];
+  renderPendingFiles();
+  renderCurrentConversation();
+  renderConversationList();
+  saveUltronActivity("Smart Chat: " + item.title, "chat");
+}
+chatForm?.addEventListener("submit", event => { event.preventDefault(); sendMessage(); });
+chatInput?.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); chatForm?.requestSubmit(); }
+});
+chatInput?.addEventListener("input", () => {
+  chatInput.style.height = "auto";
+  chatInput.style.height = Math.min(chatInput.scrollHeight, 140) + "px";
+});
+newChatButton?.addEventListener("click", createConversation);
+renderCurrentConversation();
+renderConversationList();
