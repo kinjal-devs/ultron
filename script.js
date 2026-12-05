@@ -19,6 +19,7 @@ const knowledgeScreen = document.getElementById("knowledgeScreen");
 const tasksScreen = document.getElementById("tasksScreen");
 const automationsScreen = document.getElementById("automationsScreen");
 const connectedServicesScreen = document.getElementById("connectedServicesScreen");
+const deviceStatusScreen = document.getElementById("deviceStatusScreen");
 
 function closeMenuPanel() {
   menuPanel?.classList.remove("open");
@@ -40,6 +41,7 @@ function showScreen(screen) {
   if (tasksScreen) tasksScreen.hidden = screen !== tasksScreen;
   if (automationsScreen) automationsScreen.hidden = screen !== automationsScreen;
   if (connectedServicesScreen) connectedServicesScreen.hidden = screen !== connectedServicesScreen;
+  if (deviceStatusScreen) deviceStatusScreen.hidden = screen !== deviceStatusScreen;
   closeMenuPanel();
 }
 menuButton?.addEventListener("click", openMenu);
@@ -714,3 +716,25 @@ document.getElementById("clearServiceLog")?.addEventListener("click",()=>{if(!se
 document.getElementById("openConnectedServices")?.addEventListener("click",()=>{showScreen(connectedServicesScreen);renderServices()});
 document.getElementById("servicesBack")?.addEventListener("click",()=>showScreen(dashboardScreen));
 renderServices();
+
+/* DEVICE STATUS MONITOR */
+const deviceLog=[];
+function setDeviceCapability(id,stateId,state,detail){const stateEl=document.getElementById(stateId),detailEl=document.getElementById(id);if(stateEl){stateEl.textContent=state;stateEl.dataset.state=state.toLowerCase().replace(/[^a-z]+/g,"-")}if(detailEl)detailEl.textContent=detail}
+function addDeviceLog(label,detail){deviceLog.unshift({label,detail,at:new Date()});deviceLog.splice(12);renderDeviceLog()}
+function renderDeviceLog(){const root=document.getElementById("deviceDiagnosticLog");if(!root)return;root.replaceChildren();if(!deviceLog.length){const empty=document.createElement("div");empty.className="device-log-empty";empty.textContent="No checks recorded yet.";root.appendChild(empty);return}deviceLog.forEach(item=>{const row=document.createElement("div");row.className="device-log-row";const dot=document.createElement("i");const content=document.createElement("div");const title=document.createElement("strong");title.textContent=item.label;const detail=document.createElement("small");detail.textContent=item.detail+" · "+item.at.toLocaleTimeString();content.append(title,detail);row.append(dot,content);root.appendChild(row)})}
+async function refreshDeviceStatus(){const now=new Date();let checks=0,available=0;const mark=(id,stateId,state,detail,label)=>{setDeviceCapability(id,stateId,state,detail);checks++;if(state==="Available"||state==="Online"||state==="Granted"||state==="Supported")available++;addDeviceLog(label,state+": "+detail)};
+const ua=navigator.userAgent||"Browser";let browser="Browser";if(/Edg\//.test(ua))browser="Microsoft Edge";else if(/Chrome\//.test(ua))browser="Google Chrome";else if(/Firefox\//.test(ua))browser="Mozilla Firefox";else if(/Safari\//.test(ua)&&!/Chrome\//.test(ua))browser="Safari";
+mark("deviceBrowserDetail","deviceBrowserState","Available",browser+" · "+(navigator.userAgentData?.platform||navigator.platform||"Platform not exposed"),"Browser");
+let micState="Not supported",micDetail="This browser does not expose the Permissions API for microphone status.";try{if(navigator.permissions?.query){const permission=await navigator.permissions.query({name:"microphone"});micState=permission.state==="granted"?"Granted":permission.state==="denied"?"Denied":"Not granted";micDetail="Permission state: "+permission.state+". ULTRON did not request microphone access.";}}catch{micState="Unavailable";micDetail="Microphone permission status cannot be queried by this browser."}mark("deviceMicDetail","deviceMicState",micState,micDetail,"Microphone permission");
+let storageState="Unavailable",storageDetail="Local storage is not accessible in this browser context.";try{const length=localStorage.length;storageState="Available";storageDetail="Local storage is accessible. "+length+" stored key(s) are visible to this site."; }catch{storageState="Unavailable"}mark("deviceStorageDetail","deviceStorageState",storageState,storageDetail,"Local storage");
+const online=navigator.onLine;mark("deviceNetworkDetail","deviceNetworkState",online?"Online":"Offline",online?"Browser reports an active network connection. This does not verify internet reachability.":"Browser reports that the device is offline.","Network");
+const platform=navigator.userAgentData?.platform||navigator.platform||"Not exposed";document.getElementById("devicePlatform").textContent=platform;document.getElementById("deviceLanguage").textContent=navigator.language||"Not exposed";document.getElementById("deviceScreen").textContent=screen.width+" × "+screen.height+" px";document.getElementById("deviceViewport").textContent=window.innerWidth+" × "+window.innerHeight+" px";document.getElementById("deviceCores").textContent=navigator.hardwareConcurrency?String(navigator.hardwareConcurrency):"Not exposed";
+let estimate="Not available";try{if(navigator.storage?.estimate){const info=await navigator.storage.estimate();if(info.quota){const used=info.usage||0;const mb=n=> (n/1024/1024).toFixed(1)+" MB";estimate=mb(used)+" used / "+mb(info.quota)+" quota"}}}catch{}document.getElementById("deviceStorageEstimate").textContent=estimate;
+document.getElementById("deviceLastCheck").textContent=now.toLocaleTimeString();document.getElementById("deviceCheckCount").textContent=checks+" checks";document.getElementById("deviceOverallState").textContent=available+" / "+checks+" AVAILABLE"; }
+document.getElementById("openDeviceStatus")?.addEventListener("click",()=>{showScreen(deviceStatusScreen);refreshDeviceStatus()});
+document.getElementById("deviceStatusBack")?.addEventListener("click",()=>showScreen(dashboardScreen));
+document.getElementById("refreshDeviceStatus")?.addEventListener("click",refreshDeviceStatus);
+document.getElementById("clearDeviceLog")?.addEventListener("click",()=>{deviceLog.length=0;renderDeviceLog()});
+window.addEventListener("online",()=>{if(deviceStatusScreen&&!deviceStatusScreen.hidden)refreshDeviceStatus()});
+window.addEventListener("offline",()=>{if(deviceStatusScreen&&!deviceStatusScreen.hidden)refreshDeviceStatus()});
+window.addEventListener("resize",()=>{if(deviceStatusScreen&&!deviceStatusScreen.hidden){document.getElementById("deviceViewport").textContent=window.innerWidth+" × "+window.innerHeight+" px"}});
