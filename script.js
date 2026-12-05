@@ -12,6 +12,8 @@ const roboScreen = document.querySelector(".home");
 const dashboardScreen = document.getElementById("dashboardScreen");
 const smartChatScreen = document.getElementById("smartChatScreen");
 const voiceScreen = document.getElementById("voiceScreen");
+const memoryScreen = document.getElementById("memoryScreen");
+const openMemory = document.getElementById("openMemory");
 
 function closeMenuPanel() {
   menuPanel?.classList.remove("open");
@@ -27,6 +29,7 @@ function showScreen(screen) {
   if (dashboardScreen) dashboardScreen.hidden = screen !== dashboardScreen;
   if (smartChatScreen) smartChatScreen.hidden = screen !== smartChatScreen;
   if (voiceScreen) voiceScreen.hidden = screen !== voiceScreen;
+  if (memoryScreen) memoryScreen.hidden = screen !== memoryScreen;
   closeMenuPanel();
 }
 menuButton?.addEventListener("click", openMenu);
@@ -410,3 +413,48 @@ document.getElementById("voiceCopy")?.addEventListener("click", async () => {
     voicePrompt.textContent = "Transcript copied.";
   } catch { voicePrompt.textContent = "Clipboard access is unavailable in this browser."; }
 });
+
+/* Memory Core — explicit user-saved entries stored in this browser only. */
+const memoryForm = document.getElementById("memoryForm");
+const memoryTitleInput = document.getElementById("memoryTitle");
+const memoryBodyInput = document.getElementById("memoryBody");
+const memoryList = document.getElementById("memoryList");
+const memorySearch = document.getElementById("memorySearch");
+const memoryFormStatus = document.getElementById("memoryFormStatus");
+let memoryEntries = [];
+let editingMemoryId = null;
+let memoryFilter = "all";
+try { const storedMemories = JSON.parse(localStorage.getItem("ultronMemories") || "[]"); memoryEntries = Array.isArray(storedMemories) ? storedMemories : []; } catch { memoryEntries = []; }
+function saveMemoryEntries() { localStorage.setItem("ultronMemories", JSON.stringify(memoryEntries)); }
+function renderMemories() {
+  if (!memoryList) return;
+  const query = (memorySearch?.value || "").trim().toLowerCase();
+  const visible = memoryEntries.filter(entry => (memoryFilter === "all" || entry.pinned) && (entry.title.toLowerCase().includes(query) || entry.body.toLowerCase().includes(query)));
+  memoryList.replaceChildren();
+  document.getElementById("memoryCount").textContent = String(memoryEntries.length);
+  document.getElementById("pinnedCount").textContent = String(memoryEntries.filter(entry => entry.pinned).length);
+  document.getElementById("memoryLibraryCount").textContent = memoryEntries.length + " ENTRIES";
+  if (!visible.length) { const empty = document.createElement("div"); empty.className = "memory-empty"; empty.textContent = memoryEntries.length ? "No saved memories match this view." : "Your archive is empty. Save your first memory above."; memoryList.appendChild(empty); return; }
+  visible.forEach(entry => {
+    const card = document.createElement("article"); card.className = "memory-entry";
+    const top = document.createElement("div"); top.className = "memory-entry-top";
+    const title = document.createElement("h3"); title.textContent = (entry.pinned ? "⌖  " : "") + entry.title;
+    const actions = document.createElement("div"); actions.className = "memory-entry-actions";
+    const pin = document.createElement("button"); pin.type = "button"; pin.className = entry.pinned ? "pinned" : ""; pin.textContent = entry.pinned ? "Unpin" : "Pin"; pin.addEventListener("click", () => { entry.pinned = !entry.pinned; saveMemoryEntries(); renderMemories(); });
+    const edit = document.createElement("button"); edit.type = "button"; edit.textContent = "Edit"; edit.addEventListener("click", () => { editingMemoryId = entry.id; memoryTitleInput.value = entry.title; memoryBodyInput.value = entry.body; memoryFormStatus.textContent = "Editing selected memory."; document.getElementById("memorySave").textContent = "Save changes"; document.getElementById("cancelMemoryEdit").hidden = false; memoryTitleInput.focus(); window.scrollTo({top:0,behavior:"smooth"}); });
+    const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "Delete"; remove.addEventListener("click", () => { if (!window.confirm("Delete this saved memory?")) return; memoryEntries = memoryEntries.filter(item => item.id !== entry.id); saveMemoryEntries(); renderMemories(); });
+    actions.append(pin, edit, remove); top.append(title, actions);
+    const body = document.createElement("p"); body.textContent = entry.body;
+    const date = document.createElement("time"); date.textContent = "SAVED " + new Date(entry.updatedAt).toLocaleString();
+    card.append(top, body, date); memoryList.appendChild(card);
+  });
+}
+function resetMemoryEditor() { editingMemoryId = null; memoryForm.reset(); document.getElementById("memorySave").textContent = "＋ Save memory"; document.getElementById("cancelMemoryEdit").hidden = true; memoryFormStatus.textContent = "Only information you enter here is saved."; }
+memoryForm?.addEventListener("submit", event => { event.preventDefault(); const title = memoryTitleInput.value.trim(); const body = memoryBodyInput.value.trim(); if (!title || !body) return; if (editingMemoryId) { const entry = memoryEntries.find(item => item.id === editingMemoryId); if (entry) { entry.title = title; entry.body = body; entry.updatedAt = new Date().toISOString(); } } else { memoryEntries.unshift({id:"memory-" + Date.now() + "-" + Math.random().toString(36).slice(2,7),title,body,pinned:false,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()}); } saveMemoryEntries(); resetMemoryEditor(); renderMemories(); });
+document.getElementById("cancelMemoryEdit")?.addEventListener("click", resetMemoryEditor);
+memorySearch?.addEventListener("input", renderMemories);
+document.querySelectorAll(".memory-filter").forEach(button => button.addEventListener("click", () => { memoryFilter = button.dataset.filter; document.querySelectorAll(".memory-filter").forEach(item => item.classList.toggle("active", item === button)); renderMemories(); }));
+function openMemoryScreen() { showScreen(memoryScreen); renderMemories(); }
+openMemory?.addEventListener("click", openMemoryScreen);
+document.getElementById("memoryBack")?.addEventListener("click", () => showScreen(dashboardScreen));
+renderMemories();
