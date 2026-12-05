@@ -403,10 +403,24 @@ const voicePrompt = document.getElementById("voicePrompt");
 const voiceTranscript = document.getElementById("voiceTranscript");
 const voiceVisual = document.getElementById("voiceVisual");
 const voiceScreenElement = document.getElementById("voiceScreen");
+const roboGreeting = document.querySelector(".robo-title");
+const roboSubtitle = document.querySelector(".robo-subtitle");
+const defaultRoboGreeting = roboGreeting?.textContent || "Hi, I am Robo";
+const defaultRoboSubtitle = roboSubtitle?.textContent || "your personal assistant";
 const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
 let voiceRecognition = null;
 let voiceText = "";
 let voiceListening = false;
+
+function updateRoboGreeting(transcript, listening = false) {
+  if (!roboGreeting) return;
+  const spokenText = (transcript || "").trim();
+  roboGreeting.textContent = spokenText || (listening ? "Listening…" : defaultRoboGreeting);
+  if (roboSubtitle) {
+    roboSubtitle.hidden = Boolean(spokenText) || listening;
+    if (!spokenText && !listening) roboSubtitle.textContent = defaultRoboSubtitle;
+  }
+}
 function openVoiceScreen() {
   showScreen(voiceScreen);
   voiceTranscript.textContent = voiceText || "Your recognized speech will appear here.";
@@ -432,6 +446,7 @@ voiceStart?.addEventListener("click", () => {
   voiceRecognition.lang = navigator.language || "en-IN";
   voiceRecognition.onstart = () => {
     voiceListening = true;
+    updateRoboGreeting("", true);
     voiceScreenElement.classList.add("is-listening");
     voiceStart.innerHTML = "<span>■</span> Stop listening";
     voiceStatus.textContent = "LISTENING";
@@ -446,7 +461,9 @@ voiceStart?.addEventListener("click", () => {
       else interim += phrase;
     }
     voiceText = finalText.trim();
-    voiceTranscript.textContent = [voiceText, interim].filter(Boolean).join(" ");
+    const liveTranscript = [voiceText, interim].filter(Boolean).join(" ");
+    voiceTranscript.textContent = liveTranscript;
+    updateRoboGreeting(liveTranscript, voiceListening);
     if (voiceText) saveUltronActivity("Voice transcription", "voice");
   };
   voiceRecognition.onerror = event => {
@@ -455,6 +472,7 @@ voiceStart?.addEventListener("click", () => {
   };
   voiceRecognition.onend = () => {
     voiceListening = false;
+    updateRoboGreeting(voiceText);
     voiceScreenElement.classList.remove("is-listening");
     voiceStart.innerHTML = "<span>◉</span> Start listening";
     if (voiceStatus.textContent === "LISTENING") voiceStatus.textContent = "STANDBY";
@@ -466,6 +484,7 @@ voiceStart?.addEventListener("click", () => {
 document.getElementById("voiceClear")?.addEventListener("click", () => {
   voiceText = "";
   voiceTranscript.textContent = "Your recognized speech will appear here.";
+  updateRoboGreeting("");
 });
 document.getElementById("voiceCopy")?.addEventListener("click", async () => {
   if (!voiceText) { voicePrompt.textContent = "There is no transcript to copy yet."; return; }
