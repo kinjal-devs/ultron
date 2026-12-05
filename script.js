@@ -62,8 +62,14 @@ function showScreen(screen) {
       if (active) button.setAttribute("aria-current", "page");
       else button.removeAttribute("aria-current");
     });
-    const moreButton = document.getElementById("mobileMoreButton");
-    moreButton?.classList.toggle("active", !primaryDestination);
+    const navToggle = document.getElementById("mobileMoreButton");
+    const navItems = document.getElementById("mobileNavItems");
+    navToggle?.classList.toggle("active", !primaryDestination);
+    if (navToggle) navToggle.setAttribute("aria-expanded", "false");
+    if (navItems) {
+      navItems.classList.remove("open");
+      navItems.setAttribute("aria-hidden", "true");
+    }
   }
   document.body.classList.toggle("in-workspace", screen !== roboScreen);
 }
@@ -102,7 +108,27 @@ if (robo) {
 
 // Dashboard shortcuts and compact mobile navigation.
 const mobileMoreButton = document.getElementById("mobileMoreButton");
-mobileMoreButton?.addEventListener("click", openMenu);
+const mobileNavItems = document.getElementById("mobileNavItems");
+mobileMoreButton?.addEventListener("click", () => {
+  const expanded = mobileNavItems?.classList.toggle("open") || false;
+  mobileMoreButton.setAttribute("aria-expanded", String(expanded));
+  mobileNavItems?.setAttribute("aria-hidden", String(!expanded));
+});
+const mobileNavTargets = {
+  robo: null, dashboard: openDashboard, smartChat: openSmartChat, voice: openVoice,
+  memory: openMemory, history: document.getElementById("openHistory"),
+  knowledge: document.getElementById("openKnowledge"), tasks: document.getElementById("openTasks"),
+  automations: document.getElementById("openAutomations"),
+  connectedServices: document.getElementById("openConnectedServices"),
+  deviceStatus: document.getElementById("openDeviceStatus"), about: document.getElementById("openAbout")
+};
+mobileNavItems?.querySelectorAll("[data-ultron-screen]").forEach(button => {
+  button.addEventListener("click", () => {
+    const destination = button.dataset.ultronScreen;
+    if (destination === "robo") showScreen(roboScreen);
+    else mobileNavTargets[destination]?.click();
+  });
+});
 document.addEventListener("click", event => {
   const control = event.target.closest("[data-ultron-screen]");
   if (!control) return;
