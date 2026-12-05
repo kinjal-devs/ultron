@@ -719,3 +719,31 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+
+/* Piper Ryan voice test */
+.ryan-test-panel{
+  width:min(100%,var(--content));margin:18px auto 22px;padding:18px;
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+}
+.ryan-test-panel .transcript-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ryan-test-panel h2{margin:3px 0 0;font:600 18px var(--display)}
+.ryan-model-label{color:var(--accent);font:10px var(--mono);letter-spacing:.05em;white-space:nowrap}
+.ryan-test-description{margin:12px 0;color:var(--muted);font-size:12px;line-height:1.6}
+#ryanTestText{
+  display:block;width:100%;min-height:86px;resize:vertical;padding:12px;
+  border:1px solid var(--line-strong);border-radius:9px;background:var(--surface-soft);
+  color:var(--text);font:13px/1.65 var(--sans);
+}
+.ryan-test-actions{display:flex;gap:9px;margin-top:12px}
+.ryan-test-actions button{
+  min-height:42px;padding:9px 14px;border:1px solid var(--line-strong);
+  border-radius:9px;font-size:12px;font-weight:700;
+}
+.ryan-play-button{background:var(--accent);color:#17130c;border-color:var(--accent)!important}
+.ryan-stop-button{background:transparent;color:var(--text)}
+.ryan-test-status{min-height:18px;margin:10px 0 0;color:var(--muted);font:11px/1.5 var(--mono);overflow-wrap:anywhere}
+@media(max-width:520px){
+  .ryan-test-panel{padding:14px}
+  .ryan-test-actions button{flex:1}
+}
