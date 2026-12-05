@@ -14,6 +14,7 @@ const smartChatScreen = document.getElementById("smartChatScreen");
 const voiceScreen = document.getElementById("voiceScreen");
 const memoryScreen = document.getElementById("memoryScreen");
 const openMemory = document.getElementById("openMemory");
+const historyScreen = document.getElementById("historyScreen");
 
 function closeMenuPanel() {
   menuPanel?.classList.remove("open");
@@ -30,6 +31,7 @@ function showScreen(screen) {
   if (smartChatScreen) smartChatScreen.hidden = screen !== smartChatScreen;
   if (voiceScreen) voiceScreen.hidden = screen !== voiceScreen;
   if (memoryScreen) memoryScreen.hidden = screen !== memoryScreen;
+  if (historyScreen) historyScreen.hidden = screen !== historyScreen;
   closeMenuPanel();
 }
 menuButton?.addEventListener("click", openMenu);
@@ -72,9 +74,9 @@ function getUltronHistory() {
   try { return JSON.parse(localStorage.getItem("ultronHistory") || "[]"); }
   catch { return []; }
 }
-function saveUltronActivity(title, type) {
+function saveUltronActivity(title, type, details = {}) {
   const history = getUltronHistory();
-  history.unshift({ title, type, time: new Date().toLocaleString() });
+  history.unshift({ title, type, time: new Date().toLocaleString(), timestamp: new Date().toISOString(), ...details });
   localStorage.setItem("ultronHistory", JSON.stringify(history.slice(0, 30)));
   renderUltronHistory();
 }
@@ -321,7 +323,7 @@ function sendMessage() {
   renderPendingFiles();
   renderCurrentConversation();
   renderConversationList();
-  saveUltronActivity("Smart Chat: " + item.title, "chat");
+  saveUltronActivity("Smart Chat: " + item.title, "chat", { conversationId: item.id });
 }
 chatForm?.addEventListener("submit", event => { event.preventDefault(); sendMessage(); });
 chatInput?.addEventListener("keydown", event => {
@@ -458,3 +460,118 @@ function openMemoryScreen() { showScreen(memoryScreen); renderMemories(); }
 openMemory?.addEventListener("click", openMemoryScreen);
 document.getElementById("memoryBack")?.addEventListener("click", () => showScreen(dashboardScreen));
 renderMemories();
+
+/* History page — combines recorded activity with real saved chat sessions. */
+let activeHistoryFilter = "all";
+function getHistoryTimestamp(item) {
+  const value = item.timestamp || item.time || item.updatedAt || item.createdAt;
+  const parsed = value ? new Date(value) : new Date(0);
+  return Number.isNaN(parsed.getTime()) ? new Date(0) : parsed;
+}
+function historyDayLabel(date) {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const day = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const difference = Math.round((today - day) / 86400000);
+  if (difference === 0) return "TODAY";
+  if (difference === 1) return "YESTERDAY";
+  if (difference >= 2 && difference <= 6) return "THIS WEEK";
+  return date.toLocaleDateString([], {day:"numeric",month:"long",year:"numeric"}).toUpperCase();
+}
+function buildHistoryItems() {
+  const events = getUltronHistory().map((item, index) => ({...item, id:"event-" + index, source:"event", date:getHistoryTimestamp(item)}));
+  const chats = conversations.map(item => ({
+    id:"conversation-" + item.id, source:"conversation", type:"chat",
+    title:item.title || "Saved conversation",
+    description:(item.messages || []).length + " saved message" + ((item.messages || []).length === 1 ? "" : "s"),
+    conversationId:item.id, date:getHistoryTimestamp(item)
+  }));
+  return [...events, ...chats].sort((a,b) => b.date - a.date);
+}
+function renderHistoryTimeline() {
+  const target = document.getElementById("historyTimeline");
+  if (!target) return;
+  const all = buildHistoryItems();
+  const query = (document.getElementById("historySearch")?.value || "").trim().toLowerCase();
+  const filtered = all.filter(item => {
+    const category = item.type === "chat" || item.source === "conversation" ? "chat" : item.type === "voice" ? "voice" : "other";
+    return (activeHistoryFilter === "all" || activeHistoryFilter === category) &&
+      [item.title, item.description || "", item.type || ""].join(" ").toLowerCase().includes(query);
+  });
+  document.getElementById("historyTotal").textContent = String(all.length);
+  document.getElementById("historyChats").textContent = String(all.filter(item => item.type === "chat" || item.source === "conversation").length);
+  document.getElementById("historyVoices").textContent = String(all.filter(item => item.type === "voice").length);
+  target.replaceChildren();
+  if (!filtered.length) {
+    const empty = document.createElement("div");
+    empty.className = "history-empty";
+    empty.textContent = all.length ? "No activity matches this search or filter." : "No history yet. Your recorded ULTRON activity and saved chat sessions will appear here.";
+    target.appendChild(empty);
+    return;
+  }
+  const groups = new Map();
+  filtered.forEach(item => {
+    const label = historyDayLabel(item.date);
+    if (!groups.has(label)) groups.set(label, []);
+    groups.get(label).push(item);
+  });
+  const icons = {chat:"✦",voice:"◉",image:"✧",task:"✓"};
+  groups.forEach((items,label) => {
+    const group = document.createElement("section");
+    group.className = "history-day-group";
+    const heading = document.createElement("h3");
+    heading.className = "history-day-label";
+    heading.textContent = label;
+    group.appendChild(heading);
+    items.forEach(item => {
+      const event = document.createElement("article");
+      event.className = "history-event";
+      const icon = document.createElement("span");
+      icon.className = "history-event-icon";
+      icon.textContent = icons[item.type] || (item.source === "conversation" ? "✦" : "•");
+      const main = document.createElement("div");
+      main.className = "history-event-main";
+      const title = document.createElement("h3");
+      title.textContent = item.title || "ULTRON activity";
+      const description = document.createElement("p");
+      description.textContent = item.description || (item.type === "voice" ? "Voice transcription recorded" : item.type === "chat" ? "Chat activity recorded" : "Activity recorded in ULTRON");
+      const time = document.createElement("time");
+      time.textContent = item.date.getTime() ? item.date.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}) : "Time unavailable";
+      main.append(title,description,time);
+      event.append(icon,main);
+      if (item.conversationId) {
+        const open = document.createElement("button");
+        open.type = "button";
+        open.className = "history-event-open";
+        open.textContent = "Open chat";
+        open.addEventListener("click", () => {
+          activeConversationId = item.conversationId;
+          renderCurrentConversation();
+          renderConversationList();
+          showScreen(smartChatScreen);
+        });
+        event.appendChild(open);
+      }
+      group.appendChild(event);
+    });
+    target.appendChild(group);
+  });
+}
+function openHistoryScreen() {
+  showScreen(historyScreen);
+  renderHistoryTimeline();
+}
+document.getElementById("openHistory")?.addEventListener("click", openHistoryScreen);
+document.getElementById("historyBack")?.addEventListener("click", () => showScreen(dashboardScreen));
+document.getElementById("historySearch")?.addEventListener("input", renderHistoryTimeline);
+document.querySelectorAll("[data-history-filter]").forEach(button => button.addEventListener("click", () => {
+  activeHistoryFilter = button.dataset.historyFilter;
+  document.querySelectorAll("[data-history-filter]").forEach(item => item.classList.toggle("active", item === button));
+  renderHistoryTimeline();
+}));
+document.getElementById("historyClear")?.addEventListener("click", () => {
+  if (!window.confirm("Clear recorded activity? Saved Smart Chat conversations will remain available.")) return;
+  localStorage.removeItem("ultronHistory");
+  renderUltronHistory();
+  renderHistoryTimeline();
+});
