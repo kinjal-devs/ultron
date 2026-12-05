@@ -107,6 +107,7 @@ document.addEventListener("click", event => {
   const control = event.target.closest("[data-ultron-screen]");
   if (!control) return;
   const destinations = {
+    robo: roboScreen,
     dashboard: dashboardScreen,
     smartChat: smartChatScreen,
     memory: memoryScreen,
