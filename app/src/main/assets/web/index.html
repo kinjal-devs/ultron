@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1b">
+  <title>ULTRON</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button class="menu-button" id="menuButton" aria-label="Open menu">
+  <span></span><span></span><span></span>
+</button>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<aside class="menu-panel" id="menuPanel">
+  <button id="closeMenu" class="close-menu" aria-label="Close menu">×</button>
+  <h2>ULTRON</h2>
+  <p class="menu-caption">Navigation</p>
+  <button id="openDashboard" class="menu-option"><span>⌂</span> Home Dashboard</button>
+  <button id="openSmartChat" class="menu-option"><span>✦</span> Smart Chat</button>
+  <button id="openVoice" class="menu-option"><span>◉</span> Voice Interface</button>
+  <button id="openMemory" class="menu-option"><span>⬡</span> Memory</button>
+  <button id="openHistory" class="menu-option"><span>◷</span> History</button>
+  <button id="openKnowledge" class="menu-option"><span>⌘</span> Knowledge</button>
+  <button id="openTasks" class="menu-option"><span>✓</span> Tasks</button>
+  <button id="openAutomations" class="menu-option"><span>⟳</span> Automations</button>
+  <button id="openConnectedServices" class="menu-option"><span>⌘</span> Connected Services</button>
+  <button id="openDeviceStatus" class="menu-option"><span>◉</span> Device Status</button>
+  <button id="openAbout" class="menu-option"><span>ⓘ</span> About ULTRON</button>
+</aside>
+
+<main class="home">
+  <div class="ultron-orb" id="ultronOrb">
+    <span class="eye eye-left"></span>
+    <span class="eye eye-right"></span>
+  </div>
+  <div class="robo-intro">
+    <p class="robo-title">Hi, I am Robo</p>
+    <p class="robo-subtitle">your personal assistant</p>
+  </div>
+</main>
+
+<section class="dashboard-screen" id="dashboardScreen" hidden>
+  <header class="dashboard-header">
+    <div class="profile-area"></div>
+    <button class="notification-button" aria-label="Notifications">♢</button>
+  </header>
+
+  <div class="dashboard-grid">
+    <button class="dashboard-card assistant-card" id="dashboardChat">
+      <span class="card-icon">✦</span>
+      <h3>Talk to AI Assistant</h3>
+      <p>Let's try it now</p>
+      <strong>Start Talking</strong>
+    </button>
+    <div class="side-cards">
+      <button class="dashboard-card" id="dashboardVoice" type="button">
+        <span class="card-icon">◉</span>
+        <h3>Voice</h3>
+        <p>Voice to Text Assistant</p>
+        <span class="card-arrow">→</span>
+      </button>
+      <button class="dashboard-card" type="button">
+        <span class="card-icon">✧</span>
+        <h3>Image</h3>
+        <p>Image Generator</p>
+        <span class="card-arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <h3>Recent Activity</h3>
+    <button id="clearHistory" type="button">Clear History</button>
+  </div>
+  <div class="history-list" id="historyList" aria-live="polite"></div>
+</section>
+
+<section class="smart-chat-screen" id="smartChatScreen" hidden>
+  <header class="chat-header">
+    <div class="chat-header-left">
+      <button id="chatBack" class="icon-action" aria-label="Back to dashboard" title="Back">←</button>
+      <div class="chat-brand">
+        <span class="chat-brand-mark">U</span>
+        <div><strong>ULTRON</strong><small>SMART CHAT</small></div>
+      </div>
+    </div>
+    <div class="chat-header-actions">
+      <span class="connection-state"><i></i> Interface ready</span>
+      <button id="openChatHistory" class="icon-action" aria-label="Conversation history" title="Conversation history">☷</button>
+      <button id="newChat" class="icon-action" aria-label="New conversation" title="New conversation">＋</button>
+    </div>
+  </header>
+
+  <aside class="chat-history-panel" id="chatHistoryPanel" aria-label="Conversation history" aria-hidden="true">
+    <div class="history-panel-heading">
+      <div><span class="eyebrow">YOUR WORKSPACE</span><h2>Conversations</h2></div>
+      <button id="closeChatHistory" class="icon-action" aria-label="Close history">×</button>
+    </div>
+    <label class="chat-search"><span>⌕</span><input id="chatSearch" type="search" placeholder="Search conversations..." aria-label="Search conversations"></label>
+    <div class="conversation-list" id="conversationList"></div>
+    <p class="history-panel-note">Conversations are stored in this browser only.</p>
+  </aside>
+  <div class="chat-history-scrim" id="chatHistoryScrim"></div>
+
+  <div class="chat-workspace">
+    <div class="chat-system-bar">
+      <span class="system-bar-label">ULTRON / INTERFACE 01</span>
+      <span class="system-bar-line"></span>
+      <span class="system-bar-state"><i></i> LOCAL SESSION</span>
+    </div>
+    <div class="chat-heading">
+      <div>
+        <p class="eyebrow">PERSONAL INTELLIGENCE INTERFACE</p>
+        <h1 id="chatTitle">Smart Chat<span>.</span></h1>
+        <p class="chat-description">A focused space to think, explore and get things done.</p>
+      </div>
+      <div class="chat-heading-orbit" aria-hidden="true">
+        <div class="heading-orbit-ring ring-a"></div>
+        <div class="heading-orbit-ring ring-b"></div>
+        <div class="heading-orbit-core">U</div>
+      </div>
+    </div>
+
+    <div class="chat-thread" id="chatThread" aria-live="polite"></div>
+
+    <div class="chat-composer-wrap">
+      <div class="attachment-list" id="attachmentList" aria-live="polite"></div>
+      <form id="chatForm" class="chat-composer">
+        <input id="chatFiles" type="file" multiple hidden>
+        <button id="attachFile" class="composer-tool" type="button" aria-label="Attach files" title="Attach files">＋</button>
+        <textarea id="chatInput" rows="1" placeholder="Message ULTRON..." aria-label="Message ULTRON"></textarea>
+        <button class="composer-tool voice-unavailable" type="button" disabled aria-label="Voice input unavailable" title="Voice integration is planned for a later phase">◉</button>
+        <button class="send-button" type="submit" aria-label="Send message">↑</button>
+      </form>
+      <p class="composer-note">The AI engine is not connected yet. Your messages are saved locally; no generated replies are shown.</p>
+    </div>
+  </div>
+</section>
+
+<section class="voice-screen" id="voiceScreen" hidden>
+  <header class="voice-header">
+    <button id="voiceBack" class="voice-back" type="button" aria-label="Back to dashboard">←</button>
+    <div class="voice-brand"><span class="voice-brand-mark">U</span><div><strong>ULTRON</strong><small>VOICE INTERFACE</small></div></div>
+    <span class="voice-header-state"><i></i> LOCAL VOICE MODULE</span>
+  </header>
+  <main class="voice-workspace">
+    <div class="voice-topline"><span>INTELLIGENCE SYSTEM / AUDIO CHANNEL</span><span>CHANNEL 02 · SPEECH INPUT</span></div>
+    <section class="voice-intro">
+      <p class="voice-eyebrow">HANDS-FREE INTERACTION</p>
+      <h1>Voice <span>Interface</span></h1>
+      <p>Speak naturally. Your words will appear in the live transcript.</p>
+    </section>
+    <section class="voice-console">
+      <div class="voice-console-label"><span>ULTRON AUDIO CORE</span><span id="voiceStatus" aria-live="polite">STANDBY</span></div>
+      <div class="voice-visual" id="voiceVisual" aria-hidden="true">
+        <div class="voice-wave wave-a"></div><div class="voice-wave wave-b"></div><div class="voice-wave wave-c"></div>
+        <div class="voice-core"><span>U</span></div>
+        <div class="voice-scanline"></div>
+      </div>
+      <p class="voice-prompt" id="voicePrompt">Ready when you are</p>
+      <button class="voice-main-button" id="voiceStart" type="button"><span>◉</span> Start listening</button>
+      <p class="voice-permission-note" id="voiceSupportNote">Microphone access is requested only when you start listening.</p>
+    </section>
+    <section class="transcript-panel">
+      <div class="transcript-heading"><div><span class="voice-eyebrow">LIVE CAPTURE</span><h2>Transcript</h2></div><div class="transcript-actions"><button id="voiceCopy" type="button">Copy text</button><button id="voiceClear" type="button">Clear</button></div></div>
+      <div class="transcript-content" id="voiceTranscript" aria-live="polite">Your recognized speech will appear here.</div>
+    </section>
+    <p class="voice-honesty-note">Voice transcription only · ULTRON's AI response engine is not connected yet.</p>
+  </main>
+</section>
+<section class="memory-screen" id="memoryScreen" hidden>
+  <header class="memory-header">
+    <button id="memoryBack" class="memory-back" type="button" aria-label="Back to dashboard">←</button>
+    <div class="memory-brand"><span class="memory-brand-mark">U</span><div><strong>ULTRON</strong><small>MEMORY ARCHIVE</small></div></div>
+    <span class="memory-status"><i></i> LOCAL STORAGE</span>
+  </header>
+  <main class="memory-workspace">
+    <div class="memory-overline"><span>INTELLIGENCE SYSTEM / MEMORY BANK</span><span>CHANNEL 03 · RECALL</span></div>
+    <section class="memory-hero"><div class="memory-hero-copy"><p class="memory-eyebrow">PERSONAL KNOWLEDGE ARCHIVE</p><h1>Memory <span>Core</span></h1><p>A place to keep information you choose to save and find it again when you need it.</p></div><div class="memory-orb" aria-hidden="true"><div class="memory-orbit orbit-x"></div><div class="memory-orbit orbit-y"></div><div class="memory-orbit orbit-z"></div><div class="memory-orb-core">U</div></div></section>
+    <section class="memory-stats"><div><span id="memoryCount">0</span><small>STORED ENTRIES</small></div><div><span id="pinnedCount">0</span><small>PINNED ITEMS</small></div><div><span>LOCAL</span><small>STORAGE MODE</small></div></section>
+    <section class="memory-editor"><div class="memory-section-title"><div><p class="memory-eyebrow">MEMORY INPUT</p><h2>Save a memory</h2></div><span class="memory-section-code">ENTRY / 001</span></div><form id="memoryForm"><label for="memoryTitle">Title</label><input id="memoryTitle" maxlength="90" placeholder="Give this memory a title" required><label for="memoryBody">What should ULTRON remember?</label><textarea id="memoryBody" rows="3" maxlength="2000" placeholder="Write the details you want to save..." required></textarea><div class="memory-form-actions"><span id="memoryFormStatus" aria-live="polite">Only information you enter here is saved.</span><div><button id="cancelMemoryEdit" type="button" hidden>Cancel</button><button class="memory-save" id="memorySave" type="submit">＋ Save memory</button></div></div></form></section>
+    <section class="memory-library"><div class="memory-library-heading"><div><p class="memory-eyebrow">RECALL DATABASE</p><h2>Saved memories</h2></div><span id="memoryLibraryCount">0 ENTRIES</span></div><div class="memory-search-wrap"><span>⌕</span><input id="memorySearch" type="search" placeholder="Search your memory archive..." aria-label="Search saved memories"></div><div class="memory-filters"><button class="memory-filter active" data-filter="all" type="button">All memories</button><button class="memory-filter" data-filter="pinned" type="button">Pinned</button></div><div id="memoryList" class="memory-list" aria-live="polite"></div></section>
+    <p class="memory-footnote">LOCAL MEMORY ONLY · ULTRON DOES NOT AUTOMATICALLY LEARN FROM THESE ENTRIES YET.</p>
+  </main>
+</section>
+
+<section class="history-screen" id="historyScreen" hidden>
+  <header class="history-page-header">
+    <button id="historyBack" class="history-back" type="button" aria-label="Back to dashboard">←</button>
+    <div class="history-brand"><span class="history-brand-mark">U</span><div><strong>ULTRON</strong><small>ACTIVITY ARCHIVE</small></div></div>
+    <span class="history-local-state"><i></i> LOCAL RECORDS</span>
+  </header>
+  <main class="history-workspace">
+    <div class="history-overline"><span>INTELLIGENCE SYSTEM / EVENT LOG</span><span>CHANNEL 04 · TIMELINE</span></div>
+    <section class="history-hero">
+      <div><p class="history-eyebrow">YOUR ULTRON JOURNEY</p><h1>Activity <span>History</span></h1><p>A searchable timeline of your recorded sessions and activity across ULTRON.</p></div>
+      <div class="history-hero-visual" aria-hidden="true"><div class="history-visual-ring ring-one"></div><div class="history-visual-ring ring-two"></div><div class="history-visual-core">◷</div></div>
+    </section>
+    <section class="history-metrics">
+      <div><span id="historyTotal">0</span><small>ACTIVITY RECORDS</small></div>
+      <div><span id="historyChats">0</span><small>CHAT SESSIONS</small></div>
+      <div><span id="historyVoices">0</span><small>VOICE EVENTS</small></div>
+    </section>
+    <section class="history-browser">
+      <div class="history-browser-heading"><div><p class="history-eyebrow">RECALL CENTER</p><h2>Timeline</h2></div><button id="historyClear" type="button">Clear activity</button></div>
+      <label class="history-search"><span>⌕</span><input id="historySearch" type="search" placeholder="Search activities and conversations..." aria-label="Search history"></label>
+      <div class="history-filter-row">
+        <button class="history-filter active" data-history-filter="all" type="button">All</button>
+        <button class="history-filter" data-history-filter="chat" type="button">Chat</button>
+        <button class="history-filter" data-history-filter="voice" type="button">Voice</button>
+        <button class="history-filter" data-history-filter="other" type="button">Other</button>
+      </div>
+      <div id="historyTimeline" class="history-timeline" aria-live="polite"></div>
+    </section>
+    <p class="history-disclaimer">HISTORY IS STORED IN THIS BROWSER · CLEARING ACTIVITY DOES NOT DELETE SMART CHAT CONVERSATIONS.</p>
+  </main>
+</section>
+
+<section class="knowledge-screen" id="knowledgeScreen" hidden>
+  <header class="knowledge-header"><button id="knowledgeBack" class="knowledge-back" type="button" aria-label="Back to dashboard">←</button><div class="knowledge-brand"><span class="knowledge-brand-mark">U</span><div><strong>ULTRON</strong><small>KNOWLEDGE SYSTEM</small></div></div><span class="knowledge-local"><i></i> LOCAL ARCHIVE</span></header>
+  <main class="knowledge-workspace">
+    <div class="knowledge-overline"><span>INTELLIGENCE SYSTEM / KNOWLEDGE BANK</span><span>CHANNEL 05 · KNOWLEDGE</span></div>
+    <section class="knowledge-hero"><div><p class="knowledge-eyebrow">PERSONAL KNOWLEDGE WORKSPACE</p><h1>Knowledge <span>Core</span></h1><p>Collect useful notes and information in one organized place. Add your own entries and find them whenever you need them.</p></div><div class="knowledge-visual" aria-hidden="true"><div class="knowledge-ring ring-a"></div><div class="knowledge-ring ring-b"></div><div class="knowledge-ring ring-c"></div><div class="knowledge-core">U</div></div></section>
+    <section class="knowledge-stats"><div><span id="knowledgeCount">0</span><small>SAVED ENTRIES</small></div><div><span id="knowledgeCategories">0</span><small>CATEGORIES USED</small></div><div><span>LOCAL</span><small>STORAGE MODE</small></div></section>
+    <section class="knowledge-editor"><div class="knowledge-section-heading"><div><p class="knowledge-eyebrow">KNOWLEDGE INPUT</p><h2 id="knowledgeFormHeading">Add knowledge</h2></div><span>ENTRY / 005</span></div><form id="knowledgeForm"><label for="knowledgeTitle">Title</label><input id="knowledgeTitle" maxlength="100" placeholder="e.g. Project ideas" required><label for="knowledgeCategory">Category</label><select id="knowledgeCategory"><option>General</option><option>Ideas</option><option>Technology</option><option>Learning</option><option>Projects</option><option>Personal Notes</option></select><label for="knowledgeBody">Details</label><textarea id="knowledgeBody" rows="4" maxlength="5000" placeholder="Write the information you want to keep..." required></textarea><div class="knowledge-form-footer"><span id="knowledgeFormStatus" aria-live="polite">Only entries you add are saved in this browser.</span><div><button id="knowledgeCancel" type="button" hidden>Cancel</button><button class="knowledge-save" type="submit">＋ Save entry</button></div></div></form></section>
+    <section class="knowledge-library"><div class="knowledge-library-heading"><div><p class="knowledge-eyebrow">ARCHIVE DATABASE</p><h2>Saved knowledge</h2></div><span id="knowledgeLibraryCount">0 ENTRIES</span></div><label class="knowledge-search"><span>⌕</span><input id="knowledgeSearch" type="search" placeholder="Search titles, details or categories..." aria-label="Search knowledge"></label><div id="knowledgeCategoryFilters" class="knowledge-filters"><button type="button" class="active" data-knowledge-filter="All">All</button></div><div id="knowledgeList" class="knowledge-list" aria-live="polite"></div></section>
+    <p class="knowledge-note">LOCAL KNOWLEDGE ONLY · NO AUTOMATIC WEB IMPORT OR AI LEARNING IS CONNECTED YET.</p>
+  </main>
+</section>
+<section class="tasks-screen" id="tasksScreen" hidden>
+<header class="tasks-header"><button id="tasksBack" type="button" aria-label="Back to dashboard">←</button><div><strong>ULTRON</strong><small>TASK COMMAND CENTER</small></div><span>LOCAL TASK SYSTEM</span></header>
+<main class="tasks-workspace">
+<div class="tasks-overline"><span>INTELLIGENCE SYSTEM / PERSONAL WORKSPACE</span><span>MODULE 06 · TASKS</span></div>
+<section class="tasks-hero"><div><p class="tasks-eyebrow">PLAN · PRIORITIZE · COMPLETE</p><h1>Task <span>Command Center</span></h1><p>Keep track of what needs to be done, what is in progress and what you have completed.</p></div><div class="tasks-orb" aria-hidden="true"><i></i><b>✓</b></div></section>
+<section class="tasks-stats"><div><strong id="tasksTotal">0</strong><small>TOTAL TASKS</small></div><div><strong id="tasksActive">0</strong><small>ACTIVE</small></div><div><strong id="tasksDone">0</strong><small>COMPLETED</small></div><div><strong id="tasksProgress">0%</strong><small>PROGRESS</small></div></section>
+<section class="tasks-panel"><div class="tasks-panel-title"><div><p class="tasks-eyebrow">TASK INPUT</p><h2 id="taskFormTitle">Create a task</h2></div><span>NEW ENTRY</span></div>
+<form id="taskForm" class="task-form"><label for="taskName">Task title</label><input id="taskName" maxlength="120" placeholder="What needs to be done?" required><label for="taskDescription">Description</label><textarea id="taskDescription" rows="3" maxlength="2000" placeholder="Add details (optional)"></textarea><div class="task-fields"><div><label for="taskDue">Due date</label><input id="taskDue" type="date"></div><div><label for="taskPriority">Priority</label><select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></div></div><div class="task-form-actions"><span id="taskFormHint" aria-live="polite">Tasks are saved in this browser.</span><div><button id="taskCancel" type="button" hidden>Cancel</button><button type="submit" class="task-submit">＋ Save task</button></div></div></form></section>
+<section class="tasks-board"><div class="tasks-board-heading"><div><p class="tasks-eyebrow">YOUR WORK QUEUE</p><h2>Tasks</h2></div><span id="taskCountLabel">0 TASKS</span></div><label class="tasks-search"><span>⌕</span><input id="taskSearch" type="search" placeholder="Search tasks..." aria-label="Search tasks"></label><div class="task-filters" id="taskFilters"><button type="button" class="active" data-task-filter="All">All</button><button type="button" data-task-filter="Today">Today</button><button type="button" data-task-filter="Upcoming">Upcoming</button><button type="button" data-task-filter="Completed">Completed</button></div><div id="taskList" class="task-list" aria-live="polite"></div></section>
+<p class="tasks-note">TASKS ARE STORED LOCALLY IN THIS BROWSER · NO AUTOMATIC TASK EXECUTION IS ENABLED.</p>
+</main></section>
+<section class="automations-screen" id="automationsScreen" hidden>
+<header class="automation-header"><button id="automationBack" type="button" aria-label="Back to dashboard">←</button><div><strong>ULTRON</strong><small>AUTOMATION CENTER</small></div><span><i></i> LOCAL WORKSPACE</span></header>
+<main class="automation-workspace">
+<div class="automation-overline"><span>INTELLIGENCE SYSTEM / WORKFLOW CONTROL</span><span>MODULE 07 · AUTOMATIONS</span></div>
+<section class="automation-hero"><div><p class="automation-eyebrow">DESIGN YOUR WORKFLOW</p><h1>Automation <span>Center</span></h1><p>Organize repeatable workflows, define triggers and actions, and keep track of manual test runs.</p></div><div class="automation-orbit" aria-hidden="true"><div class="automation-orbit-ring"></div><b>⟳</b></div></section>
+<section class="automation-stats"><div><strong id="automationTotal">0</strong><small>ALL WORKFLOWS</small></div><div><strong id="automationEnabled">0</strong><small>ENABLED</small></div><div><strong id="automationPaused">0</strong><small>PAUSED</small></div><div><strong id="automationRuns">0</strong><small>TEST RUNS</small></div></section>
+<section class="automation-builder"><div class="automation-section-heading"><div><p class="automation-eyebrow">WORKFLOW BUILDER</p><h2 id="automationFormHeading">Create automation</h2></div><span>NEW WORKFLOW</span></div>
+<form id="automationForm" class="automation-form">
+<label for="automationName">Automation name</label><input id="automationName" maxlength="100" placeholder="e.g. Daily study reminder" required>
+<div class="automation-fields"><div><label for="automationTrigger">When should it start?</label><select id="automationTrigger"><option value="Manual">Manual trigger</option><option value="Date and time">Date and time</option><option value="On a chosen date">On a chosen date</option></select></div><div><label for="automationSchedule">Date / time (optional)</label><input id="automationSchedule" type="datetime-local"></div></div>
+<label for="automationAction">What should happen?</label><select id="automationAction"><option value="Show a reminder">Show a reminder</option><option value="Add an activity note">Add an activity note</option><option value="Open a workspace page">Open a workspace page</option></select>
+<label for="automationDetails">Action details</label><textarea id="automationDetails" rows="2" maxlength="600" placeholder="Describe the reminder or action..."></textarea>
+<div class="automation-form-footer"><span id="automationFormHint" aria-live="polite">Saved in this browser. Background execution is not connected.</span><div><button id="automationCancel" type="button" hidden>Cancel</button><button class="automation-save" type="submit">＋ Save workflow</button></div></div>
+</form></section>
+<section class="automation-library"><div class="automation-section-heading"><div><p class="automation-eyebrow">YOUR WORKFLOWS</p><h2>Automation list</h2></div><span id="automationCount">0 WORKFLOWS</span></div>
+<label class="automation-search"><span>⌕</span><input id="automationSearch" type="search" placeholder="Search automations..." aria-label="Search automations"></label>
+<div class="automation-filters" id="automationFilters"><button type="button" class="active" data-automation-filter="All">All</button><button type="button" data-automation-filter="Enabled">Enabled</button><button type="button" data-automation-filter="Paused">Paused</button></div>
+<div id="automationList" class="automation-list" aria-live="polite"></div></section>
+<section class="automation-activity"><div class="automation-section-heading"><div><p class="automation-eyebrow">RECENT EXECUTION RECORDS</p><h2>Activity log</h2></div><button id="clearAutomationLog" type="button">Clear log</button></div><div id="automationLog" class="automation-log" aria-live="polite"></div></section>
+<p class="automation-note">LOCAL WORKFLOW PLANNER · ENABLED WORKFLOWS DO NOT RUN IN THE BACKGROUND YET. TEST RUNS ARE MANUAL ONLY.</p>
+</main></section>
+<section class="connected-services-screen" id="connectedServicesScreen" hidden>
+<header class="services-header"><button id="servicesBack" type="button" aria-label="Back to dashboard">←</button><div><strong>ULTRON</strong><small>CONNECTED SERVICES</small></div><span><i></i> CONNECTION MANAGER</span></header>
+<main class="services-workspace">
+<div class="services-overline"><span>INTELLIGENCE SYSTEM / EXTERNAL ACCESS</span><span>MODULE 08 · INTEGRATIONS</span></div>
+<section class="services-hero"><div><p class="services-eyebrow">YOUR DIGITAL ECOSYSTEM</p><h1>Connected <span>Services</span></h1><p>Manage external service connections, review requested permissions and keep track of connection activity.</p></div><div class="services-network" aria-hidden="true"><i></i><i></i><i></i><b>U</b></div></section>
+<section class="services-stats"><div><strong id="serviceTotal">5</strong><small>AVAILABLE SERVICES</small></div><div><strong id="serviceConnected">0</strong><small>CONNECTED</small></div><div><strong id="servicePending">5</strong><small>SETUP REQUIRED</small></div><div><strong id="serviceEvents">0</strong><small>RECENT REQUESTS</small></div></section>
+<section class="services-library"><div class="services-section-heading"><div><p class="services-eyebrow">SERVICE DIRECTORY</p><h2>Available services</h2></div><span>CONNECTION STATUS</span></div>
+<label class="services-search"><span>⌕</span><input id="servicesSearch" type="search" placeholder="Search services..." aria-label="Search services"></label>
+<div class="services-filters" id="servicesFilters"><button type="button" class="active" data-service-filter="All">All</button><button type="button" data-service-filter="Productivity">Productivity</button><button type="button" data-service-filter="Development">Development</button><button type="button" data-service-filter="Social">Social</button></div>
+<div class="services-grid" id="servicesGrid">
+<article class="service-card" data-service-name="Google Drive" data-service-category="Productivity"><div class="service-card-top"><span class="service-icon google-drive">D</span><span class="service-status">Not connected</span></div><h3>Google Drive</h3><p>Cloud files and documents</p><div class="service-permissions"><strong>Potential permissions</strong><span>View selected files · Read file metadata</span></div><div class="service-card-actions"><button class="service-permission-button" type="button">View permissions</button><button class="service-connect-button" type="button">Connect</button></div></article>
+<article class="service-card" data-service-name="Google Calendar" data-service-category="Productivity"><div class="service-card-top"><span class="service-icon google-calendar">31</span><span class="service-status">Not connected</span></div><h3>Google Calendar</h3><p>Events and scheduling</p><div class="service-permissions"><strong>Potential permissions</strong><span>View calendars · Manage events</span></div><div class="service-card-actions"><button class="service-permission-button" type="button">View permissions</button><button class="service-connect-button" type="button">Connect</button></div></article>
+<article class="service-card" data-service-name="Gmail" data-service-category="Productivity"><div class="service-card-top"><span class="service-icon gmail">M</span><span class="service-status">Not connected</span></div><h3>Gmail</h3><p>Email and message workflows</p><div class="service-permissions"><strong>Potential permissions</strong><span>Read and send email (if authorized)</span></div><div class="service-card-actions"><button class="service-permission-button" type="button">View permissions</button><button class="service-connect-button" type="button">Connect</button></div></article>
+<article class="service-card" data-service-name="GitHub" data-service-category="Development"><div class="service-card-top"><span class="service-icon github">GH</span><span class="service-status">Not connected</span></div><h3>GitHub</h3><p>Repositories and development work</p><div class="service-permissions"><strong>Potential permissions</strong><span>Read repositories · Manage selected content</span></div><div class="service-card-actions"><button class="service-permission-button" type="button">View permissions</button><button class="service-connect-button" type="button">Connect</button></div></article>
+<article class="service-card" data-service-name="Pinterest" data-service-category="Social"><div class="service-card-top"><span class="service-icon pinterest">P</span><span class="service-status">Not connected</span></div><h3>Pinterest</h3><p>Boards and saved inspiration</p><div class="service-permissions"><strong>Potential permissions</strong><span>View boards and pins · Manage selected content</span></div><div class="service-card-actions"><button class="service-permission-button" type="button">View permissions</button><button class="service-connect-button" type="button">Connect</button></div></article>
+</div></section>
+<section class="services-activity"><div class="services-section-heading"><div><p class="services-eyebrow">CONNECTION HISTORY</p><h2>Activity log</h2></div><button id="clearServiceLog" type="button">Clear log</button></div><div id="serviceLog" class="service-log" aria-live="polite"></div></section>
+<p class="services-note">NO EXTERNAL ACCOUNTS ARE CONNECTED · OAUTH AUTHENTICATION AND SERVICE PERMISSIONS MUST BE IMPLEMENTED BEFORE CONNECTIONS CAN BE ESTABLISHED.</p>
+</main>
+<div class="service-modal" id="serviceModal" hidden role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle"><div class="service-modal-card"><button id="serviceModalClose" type="button" aria-label="Close">×</button><p class="services-eyebrow">PERMISSION DETAILS</p><h2 id="serviceModalTitle">Service permissions</h2><p id="serviceModalBody"></p><small>These are proposed permission scopes, not permissions currently granted to ULTRON.</small></div></div>
+</section>
+<section class="device-status-screen" id="deviceStatusScreen" hidden>
+<header class="device-header"><button id="deviceStatusBack" type="button" aria-label="Back to dashboard">←</button><div><strong>ULTRON</strong><small>DEVICE STATUS</small></div><button id="refreshDeviceStatus" class="device-refresh" type="button">↻ <span>Refresh checks</span></button></header>
+<main class="device-workspace">
+<div class="device-overline"><span>SYSTEM MONITOR / LOCAL DIAGNOSTICS</span><span>MODULE 09 · DEVICE</span></div>
+<section class="device-hero"><div><p class="device-eyebrow">LOCAL ENVIRONMENT</p><h1>Device <span>Status</span></h1><p>Review the browser environment and capabilities currently exposed to ULTRON. Checks run only when this page is open.</p></div><div class="device-core" aria-hidden="true"><div class="device-core-ring"></div><div class="device-core-center">U</div><span class="device-core-dot"></span></div></section>
+<section class="device-summary" aria-live="polite"><div><small>LAST CHECK</small><strong id="deviceLastCheck">Not checked</strong></div><div><small>CHECK RESULTS</small><strong id="deviceCheckCount">0 checks</strong></div><div><small>MONITOR MODE</small><strong>On demand</strong></div></section>
+<section class="device-section"><div class="device-section-heading"><div><p class="device-eyebrow">CAPABILITY MONITOR</p><h2>Browser capabilities</h2></div><span id="deviceOverallState">WAITING FOR CHECK</span></div>
+<div class="device-capability-grid">
+<article class="device-capability-card"><div class="device-capability-top"><span class="device-capability-icon">◎</span><span class="device-state-pill" id="deviceBrowserState">Checking</span></div><h3>Browser</h3><p id="deviceBrowserDetail">Detecting browser information…</p></article>
+<article class="device-capability-card"><div class="device-capability-top"><span class="device-capability-icon">◉</span><span class="device-state-pill" id="deviceMicState">Checking</span></div><h3>Microphone permission</h3><p id="deviceMicDetail">Checking permission status where supported. No microphone request will be made.</p></article>
+<article class="device-capability-card"><div class="device-capability-top"><span class="device-capability-icon">▤</span><span class="device-state-pill" id="deviceStorageState">Checking</span></div><h3>Local storage</h3><p id="deviceStorageDetail">Checking browser storage access…</p></article>
+<article class="device-capability-card"><div class="device-capability-top"><span class="device-capability-icon">⌁</span><span class="device-state-pill" id="deviceNetworkState">Checking</span></div><h3>Network</h3><p id="deviceNetworkDetail">Checking browser connectivity…</p></article>
+</div></section>
+<section class="device-section"><div class="device-section-heading"><div><p class="device-eyebrow">ENVIRONMENT DETAILS</p><h2>System information</h2></div></div><div class="device-info-grid">
+<div class="device-info-row"><span>Operating system / platform</span><strong id="devicePlatform">—</strong></div>
+<div class="device-info-row"><span>Browser language</span><strong id="deviceLanguage">—</strong></div>
+<div class="device-info-row"><span>Screen dimensions</span><strong id="deviceScreen">—</strong></div>
+<div class="device-info-row"><span>Browser window</span><strong id="deviceViewport">—</strong></div>
+<div class="device-info-row"><span>Logical CPU cores</span><strong id="deviceCores">—</strong></div>
+<div class="device-info-row"><span>Estimated storage usage</span><strong id="deviceStorageEstimate">Not available</strong></div>
+</div><p class="device-disclaimer">Some values are hidden or unavailable depending on browser privacy settings. These details describe the browser session, not a full hardware diagnostic.</p></section>
+<section class="device-section"><div class="device-section-heading"><div><p class="device-eyebrow">DIAGNOSTIC HISTORY</p><h2>Recent checks</h2></div><button id="clearDeviceLog" type="button">Clear log</button></div><div id="deviceDiagnosticLog" class="device-diagnostic-log" aria-live="polite"><div class="device-log-empty">No checks recorded yet.</div></div></section>
+<p class="device-footer-note">ULTRON DOES NOT SCAN YOUR DEVICE OR ACCESS HARDWARE WITHOUT A BROWSER-PROVIDED API AND YOUR PERMISSION.</p>
+</main></section>
+<section class="about-screen" id="aboutScreen" hidden>
+  <header class="about-header"><button id="aboutBack" type="button" aria-label="Back to dashboard">←</button><div class="about-brand"><span class="about-brand-mark">U</span><div><strong>ULTRON</strong><small>PROJECT PROFILE</small></div></div><span class="about-header-state"><i></i> SYSTEM PROFILE</span></header>
+  <main class="about-workspace">
+    <div class="about-overline"><span>ULTRON / PROJECT INFORMATION</span><span>MODULE 11 · ABOUT</span></div>
+    <section class="about-hero">
+      <div class="about-emblem" aria-hidden="true"><span>U</span><i></i></div>
+      <p class="about-eyebrow">PERSONAL ASSISTANT PROJECT</p>
+      <h1>Meet <span>ULTRON</span></h1>
+      <p class="about-lead">A personal assistant workspace designed to bring conversations, voice tools, saved knowledge and everyday workflows together.</p>
+      <div class="about-version"><span>PROJECT</span><strong>ULTRON</strong><span class="about-version-divider"></span><span>BUILD</span><strong>IN DEVELOPMENT</strong></div>
+    </section>
+    <section class="about-section">
+      <div class="about-section-heading"><div><p class="about-eyebrow">WHAT'S INSIDE</p><h2>Workspace modules</h2></div><span>01 / MODULES</span></div>
+      <div class="about-module-grid">
+        <article><b>✦</b><strong>Smart Chat</strong><p>A dedicated space for conversations. AI response engine integration is still pending.</p></article>
+        <article><b>◉</b><strong>Voice Interface</strong><p>Browser-based speech transcription with microphone permission controls.</p></article>
+        <article><b>⬡</b><strong>Memory</strong><p>Save, search, edit and pin entries stored in this browser.</p></article>
+        <article><b>◷</b><strong>History</strong><p>Review locally recorded activity and chat session references.</p></article>
+        <article><b>⌘</b><strong>Knowledge</strong><p>Organize your own notes and information in a searchable archive.</p></article>
+        <article><b>✓</b><strong>Tasks</strong><p>Create and manage tasks, priorities, due dates and progress.</p></article>
+        <article><b>⟳</b><strong>Automations</strong><p>Build and test workflow records; background execution is not connected.</p></article>
+        <article><b>⌘</b><strong>Connected Services</strong><p>Review service permissions and connection setup requirements.</p></article>
+        <article><b>◉</b><strong>Device Status</strong><p>View browser-accessible device and session information.</p></article>
+      </div>
+    </section>
+    <section class="about-section about-roadmap">
+      <div class="about-section-heading"><div><p class="about-eyebrow">DEVELOPMENT PLAN</p><h2>Project roadmap</h2></div><span>02 / ROADMAP</span></div>
+      <div class="about-roadmap-list">
+        <article><span class="about-phase">01</span><div><strong>Core interface</strong><p>Home, navigation, chat, voice, memory and settings foundation.</p></div><em class="about-phase-state">INTERFACE BUILT</em></article>
+        <article><span class="about-phase">02</span><div><strong>Workspace modules</strong><p>History, knowledge, tasks and project information pages.</p></div><em class="about-phase-state">PAGES BUILT</em></article>
+        <article><span class="about-phase">03</span><div><strong>System modules</strong><p>Automations, connected services and device status interfaces.</p></div><em class="about-phase-state">PAGES BUILT</em></article>
+        <article><span class="about-phase">04</span><div><strong>AI engine</strong><p>Connect the assistant to a secure AI service and real response handling.</p></div><em class="about-phase-state pending">PLANNED</em></article>
+        <article><span class="about-phase">05</span><div><strong>Voice and memory integration</strong><p>Connect voice interactions and contextual memory to the assistant engine.</p></div><em class="about-phase-state pending">PLANNED</em></article>
+        <article><span class="about-phase">06</span><div><strong>Android integration</strong><p>Explore native device features, permissions and mobile integration.</p></div><em class="about-phase-state pending">PLANNED</em></article>
+      </div>
+    </section>
+    <section class="about-note"><span>U</span><div><strong>Built step by step.</strong><p>ULTRON is under active development. Interface availability does not mean every planned AI, account or device integration is active.</p></div></section>
+    <footer class="about-footer">ULTRON · PERSONAL ASSISTANT PROJECT · IN DEVELOPMENT</footer>
+  </main>
+</section>
+<script src="script.js"></script>
+</body>
+</html>
