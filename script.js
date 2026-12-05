@@ -315,19 +315,10 @@ function renderCurrentConversation() {
   if (!item || !item.messages.length) {
     const empty = document.createElement("div");
     empty.className = "chat-empty";
-    const stage = document.createElement("div");
-    stage.className = "chat-core-stage";
-    stage.innerHTML = '<div class="core-orbit orbit-one"></div><div class="core-orbit orbit-two"></div><div class="core-orbit orbit-three"></div><div class="core-halo"></div><div class="core-sphere"><span>U</span></div><div class="core-scan"></div>';
-    const readout = document.createElement("div");
-    readout.className = "core-readout";
-    readout.innerHTML = '<span>CORE 01</span><span>NEURAL INTERFACE</span><span>STANDBY</span>';
-    const heading = document.createElement("h2"); heading.textContent = "ULTRON is ready.";
+    const heading = document.createElement("h2"); heading.textContent = "What’s on your mind?";
     const description = document.createElement("p");
-    description.textContent = "Start a new thought below. Your conversation will appear here as a live session timeline.";
-    const hint = document.createElement("span");
-    hint.className = "chat-empty-hint";
-    hint.textContent = "AWAITING INPUT  /  LOCAL MODE";
-    empty.append(stage, readout, heading, description, hint);
+    description.textContent = "Start a conversation below.";
+    empty.append(heading, description);
     chatThread.appendChild(empty);
     return;
   }
