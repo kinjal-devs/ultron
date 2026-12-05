@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1b">
+  <title>ULTRON</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button class="menu-button" id="menuButton" aria-label="Open menu">
+  <span></span><span></span><span></span>
+</button>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<aside class="menu-panel" id="menuPanel">
+  <button id="closeMenu" class="close-menu" aria-label="Close menu">×</button>
+  <h2>ULTRON</h2>
+  <p class="menu-caption">Navigation</p>
+  <button id="openDashboard" class="menu-option"><span>⌂</span> Home Dashboard</button>
+  <button id="openSmartChat" class="menu-option"><span>✦</span> Smart Chat</button>
+</aside>
+
+<main class="home">
+  <div class="ultron-orb" id="ultronOrb">
+    <span class="eye eye-left"></span>
+    <span class="eye eye-right"></span>
+  </div>
+  <div class="robo-intro">
+    <p class="robo-title">Hi, I am Robo</p>
+    <p class="robo-subtitle">your personal assistant</p>
+  </div>
+</main>
+
+<section class="dashboard-screen" id="dashboardScreen" hidden>
+  <header class="dashboard-header">
+    <div class="profile-area"></div>
+    <button class="notification-button" aria-label="Notifications">♢</button>
+  </header>
+
+  <div class="dashboard-grid">
+    <button class="dashboard-card assistant-card" id="dashboardChat">
+      <span class="card-icon">✦</span>
+      <h3>Talk to AI Assistant</h3>
+      <p>Let's try it now</p>
+      <strong>Start Talking</strong>
+    </button>
+    <div class="side-cards">
+      <button class="dashboard-card" type="button">
+        <span class="card-icon">◉</span>
+        <h3>Voice</h3>
+        <p>Voice to Text Assistant</p>
+        <span class="card-arrow">→</span>
+      </button>
+      <button class="dashboard-card" type="button">
+        <span class="card-icon">✧</span>
+        <h3>Image</h3>
+        <p>Image Generator</p>
+        <span class="card-arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <h3>Recent Activity</h3>
+    <button id="clearHistory" type="button">Clear History</button>
+  </div>
+  <div class="history-list" id="historyList" aria-live="polite"></div>
+</section>
+
+<section class="smart-chat-screen" id="smartChatScreen" hidden>
+  <header class="chat-header">
+    <div class="chat-brand">
+      <span class="chat-brand-mark">U</span>
+      <div><strong>ULTRON</strong><small>SMART CHAT</small></div>
+    </div>
+    <div class="chat-header-actions">
+      <span class="connection-state"><i></i> Demo mode</span>
+      <button id="newChat" class="icon-action" aria-label="New chat" title="New chat">＋</button>
+    </div>
+  </header>
+
+  <div class="chat-workspace">
+    <div class="chat-heading">
+      <p class="eyebrow">PERSONAL INTELLIGENCE INTERFACE</p>
+      <h1>Smart Chat<span>.</span></h1>
+      <p class="chat-description">A focused space to think, explore and get things done.</p>
+    </div>
+
+    <div class="chat-thread" id="chatThread" aria-live="polite">
+      <article class="message assistant-message">
+        <div class="message-avatar">U</div>
+        <div class="message-content">
+          <span class="message-author">ULTRON <small>ASSISTANT</small></span>
+          <p>Hi. I'm ready to help. What would you like to work on?</p>
+          <span class="message-time">Just now</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="chat-composer-wrap">
+      <form id="chatForm" class="chat-composer">
+        <textarea id="chatInput" rows="1" placeholder="Message ULTRON..." aria-label="Message ULTRON"></textarea>
+        <button class="send-button" type="submit" aria-label="Send message">↑</button>
+      </form>
+      <p class="composer-note">ULTRON is running in local demo mode. Replies are sample responses, not live AI.</p>
+    </div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
