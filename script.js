@@ -15,6 +15,7 @@ const voiceScreen = document.getElementById("voiceScreen");
 const memoryScreen = document.getElementById("memoryScreen");
 const openMemory = document.getElementById("openMemory");
 const historyScreen = document.getElementById("historyScreen");
+const knowledgeScreen = document.getElementById("knowledgeScreen");
 
 function closeMenuPanel() {
   menuPanel?.classList.remove("open");
@@ -32,6 +33,7 @@ function showScreen(screen) {
   if (voiceScreen) voiceScreen.hidden = screen !== voiceScreen;
   if (memoryScreen) memoryScreen.hidden = screen !== memoryScreen;
   if (historyScreen) historyScreen.hidden = screen !== historyScreen;
+  if (knowledgeScreen) knowledgeScreen.hidden = screen !== knowledgeScreen;
   closeMenuPanel();
 }
 menuButton?.addEventListener("click", openMenu);
@@ -575,3 +577,51 @@ document.getElementById("historyClear")?.addEventListener("click", () => {
   renderUltronHistory();
   renderHistoryTimeline();
 });
+
+
+/* Knowledge Core — entries explicitly added by the user, stored locally. */
+const knowledgeForm = document.getElementById("knowledgeForm");
+const knowledgeTitle = document.getElementById("knowledgeTitle");
+const knowledgeCategory = document.getElementById("knowledgeCategory");
+const knowledgeBody = document.getElementById("knowledgeBody");
+const knowledgeList = document.getElementById("knowledgeList");
+const knowledgeSearch = document.getElementById("knowledgeSearch");
+let knowledgeEntries = [];
+let knowledgeEditingId = null;
+let knowledgeActiveFilter = "All";
+try { const saved = JSON.parse(localStorage.getItem("ultronKnowledge") || "[]"); knowledgeEntries = Array.isArray(saved) ? saved : []; } catch { knowledgeEntries = []; }
+function saveKnowledge() { localStorage.setItem("ultronKnowledge", JSON.stringify(knowledgeEntries)); }
+function resetKnowledgeForm() { knowledgeEditingId = null; knowledgeForm.reset(); document.getElementById("knowledgeFormHeading").textContent = "Add knowledge"; document.querySelector(".knowledge-save").textContent = "＋ Save entry"; document.getElementById("knowledgeCancel").hidden = true; document.getElementById("knowledgeFormStatus").textContent = "Only entries you add are saved in this browser."; }
+function renderKnowledge() {
+ if (!knowledgeList) return;
+ const query = (knowledgeSearch?.value || "").trim().toLowerCase();
+ const categories = [...new Set(knowledgeEntries.map(entry => entry.category || "General"))].sort();
+ const filters = document.getElementById("knowledgeCategoryFilters");
+ filters.replaceChildren();
+ ["All", ...categories].forEach(category => { const button = document.createElement("button"); button.type = "button"; button.textContent = category; button.dataset.knowledgeFilter = category; button.classList.toggle("active", knowledgeActiveFilter === category); button.addEventListener("click", () => { knowledgeActiveFilter = category; renderKnowledge(); }); filters.appendChild(button); });
+ const visible = knowledgeEntries.filter(entry => (knowledgeActiveFilter === "All" || (entry.category || "General") === knowledgeActiveFilter) && [entry.title,entry.body,entry.category].join(" ").toLowerCase().includes(query));
+ document.getElementById("knowledgeCount").textContent = String(knowledgeEntries.length);
+ document.getElementById("knowledgeCategories").textContent = String(categories.length);
+ document.getElementById("knowledgeLibraryCount").textContent = knowledgeEntries.length + " ENTRIES";
+ knowledgeList.replaceChildren();
+ if (!visible.length) { const empty = document.createElement("div"); empty.className = "knowledge-empty"; empty.textContent = knowledgeEntries.length ? "No entries match this search or category." : "Your knowledge archive is empty. Add your first entry above."; knowledgeList.appendChild(empty); return; }
+ visible.sort((a,b) => new Date(b.updatedAt) - new Date(a.updatedAt)).forEach(entry => {
+  const card = document.createElement("article"); card.className = "knowledge-entry";
+  const top = document.createElement("div"); top.className = "knowledge-entry-top";
+  const heading = document.createElement("div"); const title = document.createElement("h3"); title.textContent = entry.title; const category = document.createElement("span"); category.className = "knowledge-category-tag"; category.textContent = entry.category || "General"; heading.append(title,category);
+  const actions = document.createElement("div"); actions.className = "knowledge-entry-actions";
+  const edit = document.createElement("button"); edit.type = "button"; edit.textContent = "Edit"; edit.addEventListener("click", () => { knowledgeEditingId = entry.id; knowledgeTitle.value = entry.title; knowledgeCategory.value = entry.category || "General"; knowledgeBody.value = entry.body; document.getElementById("knowledgeFormHeading").textContent = "Edit knowledge"; document.querySelector(".knowledge-save").textContent = "Save changes"; document.getElementById("knowledgeCancel").hidden = false; document.getElementById("knowledgeFormStatus").textContent = "Editing selected entry."; knowledgeTitle.focus(); document.querySelector(".knowledge-editor").scrollIntoView({behavior:"smooth",block:"start"}); });
+  const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "Delete"; remove.addEventListener("click", () => { if (!confirm("Delete this knowledge entry?")) return; knowledgeEntries = knowledgeEntries.filter(item => item.id !== entry.id); saveKnowledge(); renderKnowledge(); });
+  actions.append(edit,remove); top.append(heading,actions);
+  const body = document.createElement("p"); body.textContent = entry.body;
+  const date = document.createElement("time"); date.textContent = "UPDATED " + new Date(entry.updatedAt).toLocaleString();
+  card.append(top,body,date); knowledgeList.appendChild(card);
+ });
+}
+knowledgeForm?.addEventListener("submit", event => { event.preventDefault(); const title = knowledgeTitle.value.trim(); const body = knowledgeBody.value.trim(); if (!title || !body) return; const now = new Date().toISOString(); if (knowledgeEditingId) { const entry = knowledgeEntries.find(item => item.id === knowledgeEditingId); if (entry) Object.assign(entry,{title,body,category:knowledgeCategory.value,updatedAt:now}); } else knowledgeEntries.unshift({id:"knowledge-" + Date.now() + "-" + Math.random().toString(36).slice(2,7),title,body,category:knowledgeCategory.value,createdAt:now,updatedAt:now}); saveKnowledge(); resetKnowledgeForm(); renderKnowledge(); });
+document.getElementById("knowledgeCancel")?.addEventListener("click",resetKnowledgeForm);
+knowledgeSearch?.addEventListener("input",renderKnowledge);
+function openKnowledgeScreen() { showScreen(knowledgeScreen); renderKnowledge(); }
+document.getElementById("openKnowledge")?.addEventListener("click",openKnowledgeScreen);
+document.getElementById("knowledgeBack")?.addEventListener("click",() => showScreen(dashboardScreen));
+renderKnowledge();
