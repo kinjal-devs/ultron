@@ -45,6 +45,33 @@ function showScreen(screen) {
   if (deviceStatusScreen) deviceStatusScreen.hidden = screen !== deviceStatusScreen;
   if (aboutScreen) aboutScreen.hidden = screen !== aboutScreen;
   closeMenuPanel();
+
+  // Keep the shared mobile navigation in sync with the active workspace.
+  const mobileNav = document.querySelector(".mobile-nav");
+  if (mobileNav) {
+    mobileNav.hidden = screen === roboScreen;
+    const primaryDestination = new Map([
+      [dashboardScreen, "dashboard"],
+      [smartChatScreen, "smartChat"],
+      [memoryScreen, "memory"],
+      [tasksScreen, "tasks"]
+    ]).get(screen);
+    mobileNav.querySelectorAll("[data-ultron-screen]").forEach(button => {
+      const active = button.dataset.ultronScreen === primaryDestination;
+      button.classList.toggle("active", active);
+      if (active) button.setAttribute("aria-current", "page");
+      else button.removeAttribute("aria-current");
+    });
+    const navToggle = document.getElementById("mobileMoreButton");
+    const navItems = document.getElementById("mobileNavItems");
+    navToggle?.classList.toggle("active", !primaryDestination);
+    if (navToggle) navToggle.setAttribute("aria-expanded", "false");
+    if (navItems) {
+      navItems.classList.remove("open");
+      navItems.setAttribute("aria-hidden", "true");
+    }
+  }
+  document.body.classList.toggle("in-workspace", screen !== roboScreen);
 }
 menuButton?.addEventListener("click", openMenu);
 closeMenu?.addEventListener("click", closeMenuPanel);
@@ -78,6 +105,52 @@ if (robo) {
     setTimeout(() => robo.classList.remove("is-tapped"), 620);
   });
 }
+
+// Dashboard shortcuts and compact mobile navigation.
+const mobileMoreButton = document.getElementById("mobileMoreButton");
+const mobileNavItems = document.getElementById("mobileNavItems");
+mobileMoreButton?.addEventListener("click", () => {
+  const expanded = mobileNavItems?.classList.toggle("open") || false;
+  mobileMoreButton.setAttribute("aria-expanded", String(expanded));
+  mobileNavItems?.setAttribute("aria-hidden", String(!expanded));
+});
+const mobileNavTargets = {
+  robo: null, dashboard: openDashboard, smartChat: openSmartChat, voice: openVoice,
+  memory: openMemory, history: document.getElementById("openHistory"),
+  knowledge: document.getElementById("openKnowledge"), tasks: document.getElementById("openTasks"),
+  automations: document.getElementById("openAutomations"),
+  connectedServices: document.getElementById("openConnectedServices"),
+  deviceStatus: document.getElementById("openDeviceStatus"), about: document.getElementById("openAbout")
+};
+mobileNavItems?.querySelectorAll("[data-ultron-screen]").forEach(button => {
+  button.addEventListener("click", () => {
+    const destination = button.dataset.ultronScreen;
+    if (destination === "robo") showScreen(roboScreen);
+    else mobileNavTargets[destination]?.click();
+  });
+});
+document.addEventListener("click", event => {
+  const control = event.target.closest("[data-ultron-screen]");
+  if (!control) return;
+  const destinations = {
+    robo: roboScreen,
+    dashboard: dashboardScreen,
+    smartChat: smartChatScreen,
+    memory: memoryScreen,
+    history: historyScreen,
+    knowledge: knowledgeScreen,
+    tasks: tasksScreen,
+    automations: automationsScreen,
+    connectedServices: connectedServicesScreen,
+    voice: voiceScreen,
+    deviceStatus: deviceStatusScreen,
+    about: aboutScreen
+  };
+  const destination = destinations[control.dataset.ultronScreen];
+  if (!destination) return;
+  showScreen(destination);
+  if (destination === smartChatScreen) renderCurrentConversation();
+});
 
 // Dashboard activity history
 const historyList = document.getElementById("historyList");
@@ -268,19 +341,10 @@ function renderCurrentConversation() {
   if (!item || !item.messages.length) {
     const empty = document.createElement("div");
     empty.className = "chat-empty";
-    const stage = document.createElement("div");
-    stage.className = "chat-core-stage";
-    stage.innerHTML = '<div class="core-orbit orbit-one"></div><div class="core-orbit orbit-two"></div><div class="core-orbit orbit-three"></div><div class="core-halo"></div><div class="core-sphere"><span>U</span></div><div class="core-scan"></div>';
-    const readout = document.createElement("div");
-    readout.className = "core-readout";
-    readout.innerHTML = '<span>CORE 01</span><span>NEURAL INTERFACE</span><span>STANDBY</span>';
-    const heading = document.createElement("h2"); heading.textContent = "ULTRON is ready.";
+    const heading = document.createElement("h2"); heading.textContent = "What’s on your mind?";
     const description = document.createElement("p");
-    description.textContent = "Start a new thought below. Your conversation will appear here as a live session timeline.";
-    const hint = document.createElement("span");
-    hint.className = "chat-empty-hint";
-    hint.textContent = "AWAITING INPUT  /  LOCAL MODE";
-    empty.append(stage, readout, heading, description, hint);
+    description.textContent = "Start a conversation below.";
+    empty.append(heading, description);
     chatThread.appendChild(empty);
     return;
   }
@@ -356,10 +420,24 @@ const voicePrompt = document.getElementById("voicePrompt");
 const voiceTranscript = document.getElementById("voiceTranscript");
 const voiceVisual = document.getElementById("voiceVisual");
 const voiceScreenElement = document.getElementById("voiceScreen");
+const roboGreeting = document.querySelector(".robo-title");
+const roboSubtitle = document.querySelector(".robo-subtitle");
+const defaultRoboGreeting = roboGreeting?.textContent || "Hi, I am Robo";
+const defaultRoboSubtitle = roboSubtitle?.textContent || "your personal assistant";
 const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
 let voiceRecognition = null;
 let voiceText = "";
 let voiceListening = false;
+
+function updateRoboGreeting(transcript, listening = false) {
+  if (!roboGreeting) return;
+  const spokenText = (transcript || "").trim();
+  roboGreeting.textContent = spokenText || (listening ? "Listening…" : defaultRoboGreeting);
+  if (roboSubtitle) {
+    roboSubtitle.hidden = Boolean(spokenText) || listening;
+    if (!spokenText && !listening) roboSubtitle.textContent = defaultRoboSubtitle;
+  }
+}
 function openVoiceScreen() {
   showScreen(voiceScreen);
   voiceTranscript.textContent = voiceText || "Your recognized speech will appear here.";
@@ -385,6 +463,7 @@ voiceStart?.addEventListener("click", () => {
   voiceRecognition.lang = navigator.language || "en-IN";
   voiceRecognition.onstart = () => {
     voiceListening = true;
+    updateRoboGreeting("", true);
     voiceScreenElement.classList.add("is-listening");
     voiceStart.innerHTML = "<span>■</span> Stop listening";
     voiceStatus.textContent = "LISTENING";
@@ -399,7 +478,9 @@ voiceStart?.addEventListener("click", () => {
       else interim += phrase;
     }
     voiceText = finalText.trim();
-    voiceTranscript.textContent = [voiceText, interim].filter(Boolean).join(" ");
+    const liveTranscript = [voiceText, interim].filter(Boolean).join(" ");
+    voiceTranscript.textContent = liveTranscript;
+    updateRoboGreeting(liveTranscript, voiceListening);
     if (voiceText) saveUltronActivity("Voice transcription", "voice");
   };
   voiceRecognition.onerror = event => {
@@ -408,6 +489,7 @@ voiceStart?.addEventListener("click", () => {
   };
   voiceRecognition.onend = () => {
     voiceListening = false;
+    updateRoboGreeting(voiceText);
     voiceScreenElement.classList.remove("is-listening");
     voiceStart.innerHTML = "<span>◉</span> Start listening";
     if (voiceStatus.textContent === "LISTENING") voiceStatus.textContent = "STANDBY";
@@ -419,6 +501,7 @@ voiceStart?.addEventListener("click", () => {
 document.getElementById("voiceClear")?.addEventListener("click", () => {
   voiceText = "";
   voiceTranscript.textContent = "Your recognized speech will appear here.";
+  updateRoboGreeting("");
 });
 document.getElementById("voiceCopy")?.addEventListener("click", async () => {
   if (!voiceText) { voicePrompt.textContent = "There is no transcript to copy yet."; return; }

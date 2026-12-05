@@ -719,3 +719,863 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+
+/* PROFESSIONAL WORKSPACE REDESIGN — app screens only; Robo styles are intentionally untouched. */
+.dashboard-screen,.smart-chat-screen,.voice-screen,.memory-screen,.history-screen,
+.knowledge-screen,.tasks-screen,.automations-screen,.connected-services-screen,
+.device-status-screen,.about-screen{
+  --app-bg:#0b1020;
+  --app-panel:#111a2b;
+  --app-panel-raised:#172238;
+  --app-line:#26344c;
+  --app-line-strong:#354766;
+  --app-text:#edf2fb;
+  --app-muted:#a6b3c8;
+  --app-accent:#a99aff;
+  background:var(--app-bg);
+  color:var(--app-text);
+}
+.dashboard-screen{padding:38px 34px 48px}
+.dashboard-header{
+  align-items:flex-start;min-height:0;margin-bottom:34px;padding:0 0 24px;
+  border-color:var(--app-line);
+}
+.dashboard-kicker{margin:0 0 8px;color:#9cabc4;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.dashboard-title{margin:0;color:var(--app-text);font:700 clamp(27px,4vw,38px)/1.12 var(--sans);letter-spacing:-.045em}
+.dashboard-subtitle{max-width:620px;margin:10px 0 0;color:var(--app-muted);font-size:14px;line-height:1.7}
+.dashboard-grid{gap:16px;margin-bottom:36px}
+.dashboard-card{
+  min-height:190px;padding:24px;border-color:var(--app-line);border-radius:16px;
+  background:var(--app-panel);box-shadow:0 10px 30px #03081724;
+}
+.dashboard-card:hover{border-color:#52648a;background:var(--app-panel-raised)}
+.dashboard-grid .assistant-card{background:linear-gradient(145deg,#1a2540,#121a2d);border-color:#45557b}
+.dashboard-card h3{color:var(--app-text);font-size:16px}
+.dashboard-card p{color:var(--app-muted)}
+.card-icon,.history-icon{color:var(--app-accent)}
+.dashboard-card strong{color:#c2b8ff}
+.section-heading{margin-bottom:14px}
+.section-heading h3{font-size:19px;color:var(--app-text)}
+.section-heading button{border-color:var(--app-line);color:var(--app-muted)}
+.history-item{border-color:var(--app-line);border-radius:12px;background:var(--app-panel)}
+.history-info h4{color:var(--app-text)}
+.history-info p{color:var(--app-muted)}
+.history-empty{border-color:var(--app-line-strong);color:var(--app-muted)}
+.dashboard-tools{width:min(100%,var(--content));margin:34px auto 20px}
+.dashboard-tools-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:15px}
+.dashboard-tools-heading h2{margin:0;color:var(--app-text);font:650 20px var(--sans);letter-spacing:-.03em}
+.dashboard-tools-heading>span{color:#8292ad;font:10px var(--mono);letter-spacing:.1em}
+.dashboard-tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dashboard-tool{
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;
+  min-height:132px;padding:17px;border:1px solid var(--app-line);border-radius:13px;
+  background:var(--app-panel);text-align:left;transition:background .18s,border-color .18s,transform .18s;
+}
+.dashboard-tool:hover{background:var(--app-panel-raised);border-color:#53668d;transform:translateY(-2px)}
+.dashboard-tool>span{color:#8394b2;font:10px var(--mono)}
+.dashboard-tool strong{color:var(--app-text);font-size:14px;font-weight:650}
+.dashboard-tool small{color:var(--app-muted);font-size:11px;line-height:1.5}
+.dashboard-tool>b{position:absolute;right:15px;bottom:13px;color:var(--app-accent);font-size:16px}
+.mobile-nav{display:none}
+
+/* Shared polish for the remaining modules */
+.smart-chat-screen,.voice-screen,.memory-screen,.history-screen,.knowledge-screen,
+.tasks-screen,.automations-screen,.connected-services-screen,.device-status-screen,.about-screen{
+  padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px);
+}
+.chat-header,.voice-header,.memory-header,.history-page-header,.knowledge-header,
+.tasks-header,.automation-header,.services-header,.device-header,.about-header{
+  border-color:var(--app-line);
+}
+.chat-brand-mark,.voice-brand-mark,.memory-brand-mark,.history-brand-mark,
+.knowledge-brand-mark,.about-brand-mark{background:#17233b;border-color:#354766;color:#c1b5ff}
+.chat-heading h1,.voice-intro h1,.memory-hero h1,.history-hero h1,.knowledge-hero h1,
+.tasks-hero h1,.automation-hero h1,.services-hero h1,.device-hero h1,.about-hero h1{
+  color:var(--app-text);font-family:var(--sans)
+}
+.chat-heading h1 span,.voice-intro h1 span,.memory-hero h1 span,.history-hero h1 span,
+.knowledge-hero h1 span,.tasks-hero h1 span,.automation-hero h1 span,
+.services-hero h1 span,.device-hero h1 span,.about-hero h1 span{color:#b9adff}
+.chat-description,.voice-intro>p:last-child,.memory-hero-copy>p:last-child,
+.history-hero>div:first-child>p:last-child,.knowledge-hero>div:first-child>p:last-child,
+.tasks-hero>div:first-child>p:last-child,.automation-hero>div:first-child>p:last-child,
+.services-hero>div:first-child>p:last-child,.device-hero>div:first-child>p:last-child,
+.about-hero>div:first-child>p:last-child{color:var(--app-muted)}
+.chat-history-panel{background:#101a2c;border-color:var(--app-line)}
+.chat-composer,.chat-search,.memory-search-wrap,.history-search,.knowledge-search,
+.tasks-search{background:#111b2d;border-color:var(--app-line-strong)}
+.chat-composer textarea,.chat-search input,.memory-search-wrap input,.history-search input,
+.knowledge-search input,.tasks-search input{color:var(--app-text)}
+.chat-composer textarea{font-family:var(--sans)}
+.chat-composer .send-button{background:#a99aff;border-color:#a99aff;color:#111426}
+.voice-console,.transcript-panel,.memory-editor,.memory-library,.history-browser,
+.knowledge-editor,.knowledge-library,.tasks-panel,.tasks-board,.automation-builder,
+.automation-library,.automation-activity,.services-library,.services-activity,
+.device-section,.about-section{background:var(--app-panel);border-color:var(--app-line)}
+.memory-stats,.history-metrics,.knowledge-stats,.tasks-stats,.automation-stats,
+.services-stats,.device-summary,.about-version{background:var(--app-line);border-color:var(--app-line)}
+.memory-stats>div,.history-metrics>div,.knowledge-stats>div,.tasks-stats>div,
+.automation-stats>div,.services-stats>div,.device-summary>div,.about-version{background:var(--app-panel)}
+.memory-editor input,.memory-editor textarea,.knowledge-editor input,
+.knowledge-editor textarea,.knowledge-editor select,.task-form input,
+.task-form textarea,.task-form select,.automation-form input,
+.automation-form textarea,.automation-form select{background:#0d1627;border-color:var(--app-line-strong);color:var(--app-text)}
+.memory-save,.knowledge-save,.task-submit,.automation-save,.voice-main-button{
+  background:#a99aff;border-color:#a99aff;color:#111426
+}
+.memory-filter.active,.history-filter.active,.knowledge-filters button.active,
+.task-filters button.active,.automation-filters button.active,.services-filters button.active{
+  border-color:#7668c6;background:#272448;color:#d9d2ff
+}
+.memory-entry,.knowledge-entry,.task-card,.automation-card,.history-event{
+  background:#121d30;border-color:var(--app-line)
+}
+.memory-entry h3,.knowledge-entry h3,.task-card-info h3,.automation-card h3,
+.history-event-main strong{color:var(--app-text)}
+.memory-entry p,.knowledge-entry p,.task-card-info p,.automation-card p,
+.history-event-main p{color:var(--app-muted)}
+.transcript-content{background:#0d1627;border-color:var(--app-line);color:var(--app-muted)}
+.composer-note,.voice-honesty-note,.memory-footnote,.history-disclaimer,
+.knowledge-note,.tasks-note{color:#8493ac}
+
+/* Phone-first navigation and layouts */
+@media(max-width:700px){
+  body{overflow:hidden}
+  .dashboard-screen,.smart-chat-screen,.voice-screen,.memory-screen,.history-screen,
+  .knowledge-screen,.tasks-screen,.automations-screen,.connected-services-screen,
+  .device-status-screen,.about-screen{padding:18px 16px 94px}
+  .dashboard-screen{padding-top:24px;padding-bottom:104px}
+  .dashboard-header{margin-bottom:22px;padding:0 0 18px 0}
+  .dashboard-title{font-size:29px}
+  .dashboard-subtitle{font-size:13px;line-height:1.6}
+  .dashboard-grid{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px}
+  .dashboard-grid .assistant-card{grid-column:1/-1;min-height:155px}
+  .dashboard-card{min-height:140px;padding:16px;border-radius:13px}
+  .dashboard-card h3{font-size:14px}
+  .dashboard-card p{font-size:11px}
+  .section-heading{align-items:center;margin-bottom:10px}
+  .section-heading h3{font-size:17px}
+  .section-heading button{min-height:36px;padding:7px 10px;font-size:11px}
+  .history-item{padding:12px}
+  .dashboard-tools{margin:28px auto 10px}
+  .dashboard-tools-heading{align-items:flex-start}
+  .dashboard-tools-heading h2{font-size:18px}
+  .dashboard-tool-grid{grid-template-columns:1fr 1fr;gap:9px}
+  .dashboard-tool{min-height:118px;padding:13px}
+  .dashboard-tool strong{font-size:13px}
+  .dashboard-tool small{font-size:10px}
+  .mobile-nav{
+    position:fixed;z-index:150;left:10px;right:10px;bottom:10px;
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;
+    padding:7px 5px calc(7px + env(safe-area-inset-bottom));
+    border:1px solid #33415b;border-radius:17px;
+    background:#111a2bf2;backdrop-filter:blur(18px);
+    box-shadow:0 12px 36px #02061188;
+  }
+  .mobile-nav button{
+    min-width:0;min-height:52px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:3px;border:0;border-radius:10px;
+    background:transparent;color:#98a7bf;
+  }
+  .mobile-nav button span{font-size:18px;line-height:1}
+  .mobile-nav button small{font-size:9px;letter-spacing:.01em}
+  .mobile-nav button.active,.mobile-nav button:focus-visible{background:#29264a;color:#d8d0ff}
+  .dashboard-screen .menu-button{top:14px;left:auto;right:14px}
+  .chat-header,.voice-header,.memory-header,.history-page-header,.knowledge-header,
+  .tasks-header,.automation-header,.services-header,.device-header,.about-header{
+    min-height:52px;margin-bottom:20px;padding:0 0 12px 0;gap:10px
+  }
+  .chat-header{height:58px;min-height:58px;padding:7px 0;margin-bottom:0}
+  .chat-header-left{gap:8px}
+  .chat-brand-mark,.voice-brand-mark,.memory-brand-mark,.history-brand-mark,
+  .knowledge-brand-mark,.about-brand-mark{width:32px;height:32px}
+  .chat-brand strong,.voice-brand strong,.memory-brand strong,.history-brand strong,
+  .knowledge-brand strong,.about-brand strong{font-size:11px}
+  .chat-brand small,.voice-brand small,.memory-brand small,.history-brand small,
+  .knowledge-brand small,.about-brand small{font-size:8px}
+  .connection-state,.voice-header-state,.memory-status,.history-local-state,
+  .knowledge-local,.tasks-header>span,.automation-header>span,.services-header>span{font-size:8px}
+  .chat-workspace{height:calc(100dvh - 58px);padding:15px 0 calc(12px + env(safe-area-inset-bottom))}
+  .chat-system-bar{font-size:8px}
+  .chat-heading{padding:18px 0 12px}
+  .chat-heading h1{font-size:27px}
+  .chat-heading-orbit{width:48px;height:48px;flex-basis:48px}
+  .chat-description{font-size:12px;margin-top:6px}
+  .chat-thread{min-height:60px;padding:8px 0 12px}
+  .message{max-width:94%}
+  .message-content{padding:10px 12px;font-size:12px}
+  .chat-composer{gap:5px;padding:6px}
+  .chat-composer textarea{min-height:40px;font-size:13px}
+  .composer-tool,.send-button{width:36px;height:36px;flex-basis:36px}
+  .composer-note{font-size:9px;line-height:1.45}
+  .chat-history-panel{top:58px;width:min(340px,92vw);padding:17px}
+  .chat-history-scrim{inset:58px 0 0}
+  .voice-screen,.memory-screen,.history-screen,.knowledge-screen,.tasks-screen,
+  .automations-screen,.connected-services-screen,.device-status-screen,.about-screen{padding-top:18px}
+  .voice-workspace,.memory-workspace,.history-workspace,.knowledge-workspace,
+  .tasks-workspace,.automation-workspace,.services-workspace,.device-workspace,.about-workspace{margin-bottom:18px}
+  .voice-topline,.memory-overline,.history-overline,.knowledge-overline,.tasks-overline,
+  .automation-overline,.services-overline,.device-overline,.about-overline{font-size:8px;margin-bottom:14px}
+  .memory-hero,.history-hero,.knowledge-hero,.tasks-hero,.automation-hero,
+  .services-hero,.device-hero,.about-hero{padding:16px 0 18px;gap:12px}
+  .memory-orb,.history-hero-visual,.knowledge-visual,.tasks-orb,.automation-visual,
+  .services-visual,.device-visual,.about-emblem{width:64px;height:64px;flex-basis:64px}
+  .memory-orb-core,.history-visual-core,.knowledge-core,.tasks-orb b,.automation-core,
+  .services-core,.device-core,.about-emblem span{width:28px;height:28px;font-size:12px}
+  .memory-hero h1,.history-hero h1,.knowledge-hero h1,.tasks-hero h1,
+  .automation-hero h1,.services-hero h1,.device-hero h1,.about-hero h1,
+  .voice-intro h1{font-size:27px}
+  .memory-hero-copy>p:last-child,.history-hero>div:first-child>p:last-child,
+  .knowledge-hero>div:first-child>p:last-child,.tasks-hero>div:first-child>p:last-child,
+  .automation-hero>div:first-child>p:last-child,.services-hero>div:first-child>p:last-child,
+  .device-hero>div:first-child>p:last-child,.about-hero>div:first-child>p:last-child{font-size:12px}
+  .memory-stats,.history-metrics,.knowledge-stats,.tasks-stats,.automation-stats,
+  .services-stats,.device-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .memory-stats>div,.history-metrics>div,.knowledge-stats>div,.tasks-stats>div,
+  .automation-stats>div,.services-stats>div,.device-summary>div{padding:12px}
+  .memory-stats span,.history-metrics span,.knowledge-stats span,.tasks-stats strong,
+  .automation-stats strong,.services-stats strong{font-size:19px}
+  .transcript-panel,.memory-editor,.memory-library,.history-browser,.knowledge-editor,
+  .knowledge-library,.tasks-panel,.tasks-board,.automation-builder,.automation-library,
+  .automation-activity,.services-library,.services-activity,.device-section,.about-section{
+    padding:15px;margin-top:13px;border-radius:12px
+  }
+  .transcript-heading,.memory-section-title,.memory-library-heading,.history-browser-heading,
+  .knowledge-section-heading,.knowledge-library-heading,.tasks-panel-title,.tasks-board-heading,
+  .automation-section-heading,.services-section-heading,.device-section-heading,.about-section-heading{
+    align-items:flex-start;gap:10px
+  }
+  .memory-form-actions,.knowledge-form-footer,.task-form-actions,.automation-form-footer{align-items:flex-start}
+  .memory-form-actions>span,.knowledge-form-footer>span,.task-form-actions>span,.automation-form-footer>span{font-size:10px}
+  .memory-form-actions>div,.knowledge-form-footer>div,.task-form-actions>div,.automation-form-footer>div{width:100%}
+  .memory-form-actions button,.knowledge-form-footer button,.task-form-actions button,
+  .automation-form-footer button{flex:1}
+  .task-card{flex-wrap:wrap}
+  .task-actions{width:100%;padding-left:36px}
+  .automation-card{flex-direction:column}
+  .automation-card-actions{justify-content:flex-start}
+  .history-event{flex-wrap:wrap}
+  .history-event-open{margin-left:26px}
+}
+
+
+/* Shared workspace shell: navigation remains available across every module. */
+.mobile-nav[hidden]{display:none!important}
+@media(max-width:700px){
+  .mobile-nav{
+    position:fixed;z-index:150;left:10px;right:10px;bottom:10px;
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;
+    padding:7px 5px calc(7px + env(safe-area-inset-bottom));
+    border:1px solid #33415b;border-radius:17px;
+    background:#111a2bf2;backdrop-filter:blur(18px);
+    box-shadow:0 12px 36px #02061188;
+  }
+  .mobile-nav button{
+    min-width:0;min-height:52px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:3px;border:0;border-radius:10px;
+    background:transparent;color:#98a7bf;cursor:pointer;
+  }
+  .mobile-nav button span{font-size:18px;line-height:1}
+  .mobile-nav button small{font-size:9px;letter-spacing:.01em}
+  .mobile-nav button.active,.mobile-nav button:focus-visible{background:#29264a;color:#d8d0ff}
+  /* The More tab replaces the desktop drawer trigger while inside the workspace. */
+  body.in-workspace .menu-button{display:none}
+  .smart-chat-screen .chat-workspace{height:calc(100dvh - 142px);min-height:0}
+  .smart-chat-screen .chat-composer-wrap{padding-bottom:2px}
+}
+
+
+/* ULTRON VISUAL SYSTEM — cinematic blue glass / translucent workspace.
+   Scoped to the application workspace so the original Robo home is untouched. */
+body.in-workspace{
+  --bg:#071426;
+  --surface:rgba(12,31,54,.78);
+  --surface-raised:rgba(18,47,76,.82);
+  --surface-soft:rgba(9,27,49,.72);
+  --line:rgba(104,180,224,.25);
+  --line-strong:rgba(93,198,245,.48);
+  --text:#edf7ff;
+  --muted:#a8c1d5;
+  --dim:#7896af;
+  --accent:#39c9f2;
+  --accent-soft:rgba(34,154,218,.18);
+  --good:#43dfb0;
+  --warn:#f1c56b;
+  --bad:#ff8797;
+  color:var(--text);
+  background:#071426;
+}
+body.in-workspace .dashboard-screen,
+body.in-workspace .smart-chat-screen,
+body.in-workspace .voice-screen,
+body.in-workspace .memory-screen,
+body.in-workspace .history-screen,
+body.in-workspace .knowledge-screen,
+body.in-workspace .tasks-screen,
+body.in-workspace .automations-screen,
+body.in-workspace .connected-services-screen,
+body.in-workspace .device-status-screen,
+body.in-workspace .about-screen{
+  background:
+    radial-gradient(ellipse at 83% 5%,rgba(37,137,207,.22),transparent 34%),
+    radial-gradient(ellipse at 8% 72%,rgba(35,105,161,.18),transparent 38%),
+    linear-gradient(145deg,#071426 0%,#0a1b31 48%,#071426 100%);
+  color:var(--text);
+}
+body.in-workspace .menu-panel,
+body.in-workspace .chat-history-panel{
+  background:rgba(7,22,40,.94);
+  border-color:var(--line-strong);
+  backdrop-filter:blur(24px);
+}
+body.in-workspace .menu-option{color:#d8eafa}
+body.in-workspace .menu-option:hover,
+body.in-workspace .menu-option:focus-visible{background:rgba(48,139,195,.2);border-color:var(--line-strong)}
+body.in-workspace .menu-button,
+body.in-workspace .close-menu,
+body.in-workspace .notification-button,
+body.in-workspace .device-refresh,
+body.in-workspace .icon-action,
+body.in-workspace .voice-back,
+body.in-workspace .memory-back,
+body.in-workspace .history-back,
+body.in-workspace .knowledge-back,
+body.in-workspace .tasks-header>button,
+body.in-workspace .automation-header>button,
+body.in-workspace .services-header>button,
+body.in-workspace .device-header>button:first-child,
+body.in-workspace .about-header>button{
+  background:rgba(15,39,65,.78);
+  border-color:var(--line);
+  color:#e7f6ff;
+}
+body.in-workspace .dashboard-header,
+body.in-workspace .chat-header,
+body.in-workspace .voice-header,
+body.in-workspace .memory-header,
+body.in-workspace .history-page-header,
+body.in-workspace .knowledge-header,
+body.in-workspace .tasks-header,
+body.in-workspace .automation-header,
+body.in-workspace .services-header,
+body.in-workspace .device-header,
+body.in-workspace .about-header{
+  border-color:var(--line);
+}
+body.in-workspace .dashboard-kicker,
+body.in-workspace .eyebrow,
+body.in-workspace .voice-eyebrow,
+body.in-workspace .memory-eyebrow,
+body.in-workspace .history-eyebrow,
+body.in-workspace .knowledge-eyebrow,
+body.in-workspace .tasks-eyebrow,
+body.in-workspace .automation-eyebrow,
+body.in-workspace .services-eyebrow,
+body.in-workspace .device-eyebrow,
+body.in-workspace .about-eyebrow{color:#71c9ed}
+body.in-workspace .dashboard-title,
+body.in-workspace .dashboard-tools-heading h2,
+body.in-workspace .section-heading h3,
+body.in-workspace .chat-heading h1,
+body.in-workspace .voice-intro h1,
+body.in-workspace .memory-hero h1,
+body.in-workspace .history-hero h1,
+body.in-workspace .knowledge-hero h1,
+body.in-workspace .tasks-hero h1,
+body.in-workspace .automation-hero h1,
+body.in-workspace .services-hero h1,
+body.in-workspace .device-hero h1,
+body.in-workspace .about-hero h1{color:#f0f8ff}
+body.in-workspace .chat-heading h1 span,
+body.in-workspace .voice-intro h1 span,
+body.in-workspace .memory-hero h1 span,
+body.in-workspace .history-hero h1 span,
+body.in-workspace .knowledge-hero h1 span,
+body.in-workspace .tasks-hero h1 span,
+body.in-workspace .automation-hero h1 span,
+body.in-workspace .services-hero h1 span,
+body.in-workspace .device-hero h1 span,
+body.in-workspace .about-hero h1 span{color:#52d7f4}
+body.in-workspace .dashboard-card,
+body.in-workspace .dashboard-tool,
+body.in-workspace .history-item,
+body.in-workspace .chat-empty,
+body.in-workspace .message-content,
+body.in-workspace .memory-editor,
+body.in-workspace .memory-library,
+body.in-workspace .knowledge-editor,
+body.in-workspace .knowledge-library,
+body.in-workspace .task-form,
+body.in-workspace .task-library,
+body.in-workspace .automation-builder,
+body.in-workspace .automation-library,
+body.in-workspace .automation-activity,
+body.in-workspace .services-library,
+body.in-workspace .services-activity,
+body.in-workspace .device-section,
+body.in-workspace .about-section,
+body.in-workspace .about-note,
+body.in-workspace .transcript-panel,
+body.in-workspace .voice-console,
+body.in-workspace .history-browser{
+  background:linear-gradient(145deg,rgba(17,48,77,.82),rgba(8,27,49,.78));
+  border:1px solid rgba(91,177,224,.34);
+  box-shadow:0 14px 38px rgba(0,8,22,.2),inset 0 1px rgba(225,247,255,.055);
+  backdrop-filter:blur(18px);
+}
+body.in-workspace .dashboard-card:hover,
+body.in-workspace .dashboard-tool:hover{
+  background:linear-gradient(145deg,rgba(25,72,108,.9),rgba(10,34,59,.88));
+  border-color:rgba(67,204,245,.62);
+  box-shadow:0 10px 30px rgba(0,140,210,.12);
+}
+body.in-workspace .dashboard-grid .assistant-card{
+  background:linear-gradient(125deg,rgba(30,104,151,.88),rgba(22,55,91,.9));
+  border-color:rgba(91,210,246,.6);
+}
+body.in-workspace .card-icon,
+body.in-workspace .dashboard-card strong,
+body.in-workspace .dashboard-tool>b,
+body.in-workspace .history-icon{color:#58d8f3}
+body.in-workspace .dashboard-tool>span:first-child{color:#5fc8ee}
+body.in-workspace .chat-brand-mark,
+body.in-workspace .voice-brand-mark,
+body.in-workspace .memory-brand-mark,
+body.in-workspace .history-brand-mark,
+body.in-workspace .knowledge-brand-mark,
+body.in-workspace .about-brand-mark{
+  background:linear-gradient(145deg,#123f66,#142d50);
+  border-color:rgba(87,194,237,.55);
+  color:#8ceaff;
+  box-shadow:0 0 22px rgba(39,172,224,.16);
+}
+body.in-workspace .chat-heading-orbit .heading-orbit-ring,
+body.in-workspace .heading-orbit-ring{border-color:rgba(80,201,240,.48)}
+body.in-workspace .heading-orbit-core,
+body.in-workspace .memory-orb-core,
+body.in-workspace .history-visual-core,
+body.in-workspace .knowledge-core,
+body.in-workspace .voice-core,
+body.in-workspace .device-core-center{
+  background:radial-gradient(circle at 35% 25%,#45d8f5,#1269a9 70%,#0b315b);
+  color:#f1fcff;
+  box-shadow:0 0 30px rgba(42,191,240,.28);
+}
+body.in-workspace input,
+body.in-workspace textarea,
+body.in-workspace select,
+body.in-workspace .chat-composer,
+body.in-workspace .chat-search,
+body.in-workspace .memory-search-wrap,
+body.in-workspace .history-search,
+body.in-workspace .knowledge-search,
+body.in-workspace .tasks-search,
+body.in-workspace .automation-search,
+body.in-workspace .services-search{
+  background:rgba(5,21,39,.72);
+  border-color:rgba(99,174,216,.34);
+  color:#edf8ff;
+}
+body.in-workspace input:focus,
+body.in-workspace textarea:focus,
+body.in-workspace select:focus{
+  outline:1px solid rgba(70,204,244,.65);
+  border-color:#4bc9ef;
+  box-shadow:0 0 0 3px rgba(52,180,226,.12);
+}
+body.in-workspace .chat-composer{background:rgba(7,25,45,.9);border-color:rgba(84,190,231,.5)}
+body.in-workspace .composer-tool,
+body.in-workspace .send-button,
+body.in-workspace .memory-save,
+body.in-workspace .knowledge-save,
+body.in-workspace .task-save,
+body.in-workspace .automation-save,
+body.in-workspace .voice-main-button,
+body.in-workspace .service-connect-button{
+  background:linear-gradient(135deg,#24b7e7,#1678c5);
+  border-color:#46c8ed;
+  color:#f4fcff;
+  box-shadow:0 5px 18px rgba(18,151,208,.2);
+}
+body.in-workspace .send-button{background:linear-gradient(135deg,#36d2f3,#167fc8);color:#fff}
+body.in-workspace .memory-filter.active,
+body.in-workspace .history-filter.active,
+body.in-workspace .knowledge-filters button.active,
+body.in-workspace .task-filter.active,
+body.in-workspace .automation-filters button.active,
+body.in-workspace .services-filters button.active{
+  background:rgba(39,158,211,.2);
+  border-color:rgba(80,203,240,.58);
+  color:#8ceaff;
+}
+body.in-workspace .message-avatar,
+body.in-workspace .user-message .message-content{
+  background:linear-gradient(145deg,rgba(24,89,133,.78),rgba(13,47,81,.86));
+  border-color:rgba(75,188,231,.42);
+}
+body.in-workspace .message-content{background:rgba(12,36,61,.88);border-color:rgba(96,172,213,.3)}
+body.in-workspace .history-empty,
+body.in-workspace .conversation-empty,
+body.in-workspace .chat-empty,
+body.in-workspace .memory-empty,
+body.in-workspace .knowledge-empty,
+body.in-workspace .task-empty,
+body.in-workspace .automation-empty,
+body.in-workspace .service-empty,
+body.in-workspace .device-log-empty{
+  background:rgba(8,28,49,.62);
+  border-color:rgba(92,174,217,.34);
+  color:#a9c4d8;
+}
+body.in-workspace .service-card,
+body.in-workspace .device-capability-card,
+body.in-workspace .device-info-row,
+body.in-workspace .task-card,
+body.in-workspace .automation-card,
+body.in-workspace .history-event,
+body.in-workspace .knowledge-entry,
+body.in-workspace .memory-entry{
+  background:rgba(12,37,63,.78);
+  border-color:rgba(94,176,218,.3);
+  color:var(--text);
+}
+body.in-workspace .service-status,
+body.in-workspace .device-state-pill,
+body.in-workspace .automation-state{border-color:rgba(91,187,225,.36)}
+body.in-workspace .about-module-grid article,
+body.in-workspace .about-roadmap-list article{
+  background:rgba(12,37,63,.68);
+  border-color:rgba(94,176,218,.3);
+}
+body.in-workspace .about-module-grid article>b{color:#55d6f2}
+body.in-workspace .about-phase-state{color:#55d6f2}
+body.in-workspace .about-note>span{background:#124c78;color:#a7efff}
+body.in-workspace .mobile-nav{
+  border-color:rgba(103,190,231,.42);
+  background:rgba(5,20,38,.88);
+  box-shadow:0 12px 38px rgba(0,0,0,.42),0 0 24px rgba(33,156,207,.12);
+  backdrop-filter:blur(24px);
+}
+body.in-workspace .mobile-nav button{color:#9ab9d0}
+body.in-workspace .mobile-nav button.active,
+body.in-workspace .mobile-nav button:focus-visible{
+  background:linear-gradient(135deg,rgba(29,151,204,.3),rgba(69,111,194,.24));
+  color:#8deaff;
+  box-shadow:inset 0 0 0 1px rgba(76,198,237,.24);
+}
+body.in-workspace .connection-state,
+body.in-workspace .voice-header-state,
+body.in-workspace .memory-status,
+body.in-workspace .history-local-state,
+body.in-workspace .knowledge-local{color:#9fc3dc}
+body.in-workspace .connection-state i,
+body.in-workspace .voice-header-state i,
+body.in-workspace .memory-status i,
+body.in-workspace .history-local-state i,
+body.in-workspace .knowledge-local i{background:#45dfb4;box-shadow:0 0 10px rgba(69,223,180,.55)}
+body.in-workspace .chat-history-scrim,
+body.in-workspace .menu-overlay{background:rgba(1,9,20,.72)}
+body.in-workspace .service-modal-card{
+  background:linear-gradient(145deg,#123657,#091c33);
+  border:1px solid rgba(88,190,230,.46);
+  color:#eef9ff;
+  box-shadow:0 24px 70px rgba(0,0,0,.48);
+}
+body.in-workspace .service-modal-card small{color:#a8c5d9}
+body.in-workspace .history-panel-heading h2,
+body.in-workspace .dashboard-tools-heading h2,
+body.in-workspace .memory-section-title h2,
+body.in-workspace .memory-library-heading h2,
+body.in-workspace .knowledge-section-heading h2,
+body.in-workspace .knowledge-library-heading h2,
+body.in-workspace .task-section-heading h2,
+body.in-workspace .automation-section-heading h2,
+body.in-workspace .services-section-heading h2,
+body.in-workspace .device-section-heading h2,
+body.in-workspace .transcript-heading h2{color:#eef8ff}
+body.in-workspace .dashboard-subtitle,
+body.in-workspace .chat-description,
+body.in-workspace .composer-note,
+body.in-workspace .voice-prompt,
+body.in-workspace .memory-footnote,
+body.in-workspace .history-disclaimer,
+body.in-workspace .knowledge-note,
+body.in-workspace .task-note,
+body.in-workspace .automation-note,
+body.in-workspace .services-note,
+body.in-workspace .device-footer-note,
+body.in-workspace .about-footer{color:#91aec5}
+body.in-workspace .voice-wave,
+body.in-workspace .memory-orbit,
+body.in-workspace .history-visual-ring,
+body.in-workspace .knowledge-ring,
+body.in-workspace .device-core-ring{border-color:rgba(63,197,239,.5)}
+body.in-workspace .voice-visual,
+body.in-workspace .memory-orb,
+body.in-workspace .history-hero-visual,
+body.in-workspace .knowledge-visual,
+body.in-workspace .device-core{
+  filter:drop-shadow(0 0 24px rgba(26,165,218,.18));
+}
+body.in-workspace .section-heading button,
+body.in-workspace .history-browser-heading>button,
+body.in-workspace .automation-activity button,
+body.in-workspace .services-activity button,
+body.in-workspace .device-section-heading>button,
+body.in-workspace .memory-form-actions button,
+body.in-workspace .knowledge-form-footer button,
+body.in-workspace .task-form-actions button,
+body.in-workspace .automation-form-footer button,
+body.in-workspace .transcript-actions button{
+  border-color:rgba(102,177,218,.36);
+  background:rgba(11,34,58,.72);
+  color:#c3d9e9;
+}
+body.in-workspace .mobile-nav[hidden]{display:none!important}
+
+
+/* ROBO HOME BACKGROUND — match the app's cinematic blue workspace.
+   Only the screen background and ambient backdrop are changed.
+   Robo's orb, eyes, animations, typography and layout remain untouched. */
+.home{
+  background:
+    radial-gradient(ellipse at 83% 5%,rgba(37,137,207,.22),transparent 34%),
+    radial-gradient(ellipse at 8% 72%,rgba(35,105,161,.18),transparent 38%),
+    linear-gradient(145deg,#071426 0%,#0a1b31 48%,#071426 100%);
+}
+.home:before{
+  background:radial-gradient(
+    circle,
+    rgba(37,137,207,.16) 0%,
+    rgba(35,105,161,.09) 42%,
+    transparent 72%
+  );
+  opacity:1;
+}
+
+
+/* Dashboard quick actions: keep all three primary buttons in one row. */
+.dashboard-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.dashboard-grid .side-cards{display:contents}
+.dashboard-grid .assistant-card{grid-column:auto}
+@media(max-width:700px){
+  .dashboard-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:8px;
+  }
+  .dashboard-grid .dashboard-card{
+    min-width:0;
+    min-height:132px;
+    padding:11px 9px;
+    gap:7px;
+  }
+  .dashboard-grid .dashboard-card h3{font-size:12px;line-height:1.3}
+  .dashboard-grid .dashboard-card p{font-size:10px;line-height:1.4}
+  .dashboard-grid .card-icon{font-size:16px}
+  .dashboard-grid .dashboard-card strong{font-size:10px}
+}
+
+
+/* Small header Robo: reuse the original orb appearance without changing the home Robo. */
+.robo-header-avatar{
+  width:44px;height:44px;flex:0 0 44px;
+  display:flex;align-items:center;justify-content:center;
+}
+.robo-header-orb.ultron-orb{
+  width:36px;height:36px;min-width:36px;max-width:36px;
+  aspect-ratio:1;cursor:default;
+  animation:robo-header-float 5.2s ease-in-out infinite,ultron-breathe 4.4s ease-in-out infinite;
+}
+.robo-header-orb.ultron-orb:before{inset:-5%;filter:blur(5px)}
+.robo-header-orb .eye{pointer-events:none}
+@keyframes robo-header-float{
+  0%,100%{translate:0 0}
+  50%{translate:0 -2px}
+}
+
+
+/* SMART CHAT — familiar, clean conversation layout */
+body.in-workspace .smart-chat-screen{
+  padding:0;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(26,91,139,.13),transparent 48%),
+    #071426;
+}
+body.in-workspace .smart-chat-screen .chat-header{
+  height:64px;min-height:64px;margin:0;padding:8px 28px 8px 76px;
+  border-bottom:1px solid rgba(104,180,224,.18);
+  background:rgba(7,20,38,.88);
+  backdrop-filter:blur(18px);
+}
+body.in-workspace .smart-chat-screen .chat-header-actions{gap:9px}
+body.in-workspace .smart-chat-screen .connection-state{display:none}
+body.in-workspace .smart-chat-screen .chat-header .icon-action{
+  width:40px;height:40px;flex-basis:40px;border-radius:12px;
+  border-color:rgba(104,180,224,.22);background:rgba(14,39,64,.72);
+  color:#c8e7f8;
+}
+body.in-workspace .smart-chat-screen .chat-workspace{
+  width:min(100%,900px);height:calc(100dvh - 64px);
+  padding:18px 28px 20px;gap:0;
+}
+body.in-workspace .smart-chat-screen .chat-heading{
+  flex:0 0 auto;padding:8px 0 18px;
+}
+body.in-workspace .smart-chat-screen .chat-heading h1{
+  color:#eaf6ff;font:600 20px/1.3 var(--sans);letter-spacing:-.02em;
+}
+body.in-workspace .smart-chat-screen .chat-heading h1 span{color:#53c9ef}
+body.in-workspace .smart-chat-screen .chat-heading-orbit{display:none}
+body.in-workspace .smart-chat-screen .chat-thread{
+  flex:1;min-height:0;padding:24px 4px 28px;gap:22px;
+  scrollbar-width:thin;scrollbar-color:rgba(91,164,205,.35) transparent;
+}
+body.in-workspace .smart-chat-screen .chat-empty{
+  width:min(100%,620px);margin:auto;padding:24px 16px;
+  border:0;background:transparent;box-shadow:none;text-align:center;
+}
+body.in-workspace .smart-chat-screen .chat-empty .chat-core-stage,
+body.in-workspace .smart-chat-screen .chat-empty .core-readout,
+body.in-workspace .smart-chat-screen .chat-empty .chat-empty-hint{display:none}
+body.in-workspace .smart-chat-screen .chat-empty h2{
+  margin:0 0 10px;color:#edf7ff;font:600 clamp(25px,4vw,34px)/1.2 var(--sans);
+  letter-spacing:-.035em;
+}
+body.in-workspace .smart-chat-screen .chat-empty p{
+  margin:0;color:#9db8ce;font:400 14px/1.6 var(--sans);
+}
+body.in-workspace .smart-chat-screen .message{
+  max-width:min(82%,700px);gap:10px;
+}
+body.in-workspace .smart-chat-screen .message-avatar{display:none}
+body.in-workspace .smart-chat-screen .message-content{
+  padding:13px 17px;border:1px solid rgba(105,177,218,.18);
+  border-radius:18px;background:rgba(14,38,62,.72);
+  color:#eaf6ff;font:400 14px/1.65 var(--sans);
+  box-shadow:0 8px 24px rgba(0,0,0,.12);
+}
+body.in-workspace .smart-chat-screen .user-message .message-content{
+  border-color:rgba(57,201,242,.28);
+  border-radius:18px 18px 5px 18px;
+  background:linear-gradient(145deg,rgba(20,83,119,.78),rgba(14,57,88,.82));
+}
+body.in-workspace .smart-chat-screen .assistant-message .message-content{
+  border-radius:5px 18px 18px 18px;background:rgba(14,38,62,.72);
+}
+body.in-workspace .smart-chat-screen .message-content p{margin:0;white-space:pre-wrap}
+body.in-workspace .smart-chat-screen .message-time{
+  margin-top:7px;color:#87a7bd;font:10px var(--sans);
+}
+body.in-workspace .smart-chat-screen .chat-composer-wrap{
+  flex:0 0 auto;padding:12px 0 2px;border-top:1px solid rgba(104,180,224,.16);
+  background:linear-gradient(180deg,rgba(7,20,38,.7),#071426 24%);
+}
+body.in-workspace .smart-chat-screen .chat-composer{
+  align-items:flex-end;gap:9px;padding:9px 10px;
+  border:1px solid rgba(104,180,224,.28);border-radius:22px;
+  background:rgba(13,35,58,.92);
+  box-shadow:0 10px 34px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.025);
+}
+body.in-workspace .smart-chat-screen .chat-composer textarea{
+  min-height:42px;max-height:180px;padding:11px 5px;
+  color:#edf7ff;font:400 14px/1.5 var(--sans);resize:none;
+}
+body.in-workspace .smart-chat-screen .chat-composer textarea::placeholder{color:#83a0b7}
+body.in-workspace .smart-chat-screen .composer-tool,
+body.in-workspace .smart-chat-screen .send-button{
+  width:40px;height:40px;flex-basis:40px;border-radius:50%;
+  border:0;background:rgba(46,105,145,.24);color:#b9d9eb;
+}
+body.in-workspace .smart-chat-screen .send-button{
+  background:#39c9f2;color:#062033;font-size:20px;
+}
+body.in-workspace .smart-chat-screen .voice-unavailable{opacity:.45}
+body.in-workspace .smart-chat-screen .attachment-chip{
+  border-color:rgba(104,180,224,.25);border-radius:10px;
+  background:rgba(13,35,58,.75);color:#c5e0ef;
+}
+@media(max-width:700px){
+  body.in-workspace .smart-chat-screen{padding:0}
+  body.in-workspace .smart-chat-screen .chat-header{
+    height:58px;min-height:58px;padding:7px 14px 7px 64px;
+  }
+  body.in-workspace .smart-chat-screen .chat-workspace{
+    width:100%;height:calc(100dvh - 136px);padding:12px 14px 10px;
+  }
+  body.in-workspace .smart-chat-screen .chat-heading{padding:5px 0 12px}
+  body.in-workspace .smart-chat-screen .chat-heading h1{font-size:18px}
+  body.in-workspace .smart-chat-screen .chat-thread{padding:18px 1px 20px;gap:16px}
+  body.in-workspace .smart-chat-screen .message{max-width:92%}
+  body.in-workspace .smart-chat-screen .message-content{padding:11px 14px;font-size:13px}
+  body.in-workspace .smart-chat-screen .chat-composer-wrap{padding-top:9px}
+  body.in-workspace .smart-chat-screen .chat-composer{gap:6px;padding:7px}
+  body.in-workspace .smart-chat-screen .chat-composer textarea{font-size:13px}
+  body.in-workspace .smart-chat-screen .composer-tool,
+  body.in-workspace .smart-chat-screen .send-button{width:36px;height:36px;flex-basis:36px}
+}
+
+
+/* Keep page headers consistent: hide the back/brand block across workspace screens. */
+.voice-back,.voice-brand,
+.memory-back,.memory-brand,
+.history-back,.history-brand,
+.knowledge-back,.knowledge-brand,
+.tasks-header > button:first-child,.tasks-header > div:first-of-type,
+.automation-header > button:first-child,.automation-header > div:first-of-type,
+.services-header > button:first-child,.services-header > div:first-of-type,
+.device-header > button:first-child,.device-header > div:first-of-type,
+.about-header > button:first-child,.about-brand{
+  display:none !important;
+}
+
+
+/* EXPANDING GLASS DOCK — circular menu opens into an icon-only strip to the right. */
+@media(max-width:700px){
+  .mobile-nav{
+    position:fixed;z-index:250;left:12px;right:auto;bottom:calc(12px + env(safe-area-inset-bottom));
+    display:flex;align-items:center;gap:8px;width:auto;max-width:calc(100vw - 24px);
+    padding:0;border:0;background:transparent;backdrop-filter:none;box-shadow:none;
+  }
+  .mobile-nav-toggle{
+    position:relative;z-index:2;flex:0 0 52px;width:52px;height:52px;min-height:52px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    border:1px solid rgba(93,177,232,.48);border-radius:50%;
+    background:linear-gradient(145deg,rgba(19,48,77,.96),rgba(8,20,39,.97));
+    box-shadow:0 8px 28px rgba(0,0,0,.38),inset 0 1px 0 rgba(190,229,255,.12),0 0 18px rgba(42,151,222,.13);
+    color:#dff5ff;cursor:pointer;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease;
+  }
+  .mobile-nav-toggle span{display:block;width:17px;height:1.7px;border-radius:3px;background:#bcecff;transition:transform .28s ease,opacity .2s ease}
+  .mobile-nav-toggle[aria-expanded="true"] span:first-child{transform:translateY(6.7px) rotate(45deg)}
+  .mobile-nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .mobile-nav-toggle[aria-expanded="true"] span:last-child{transform:translateY(-6.7px) rotate(-45deg)}
+  .mobile-nav-toggle:focus-visible,.mobile-nav-items button:focus-visible{outline:2px solid #70d7ff;outline-offset:3px}
+  .mobile-nav-items{
+    display:flex;align-items:center;gap:3px;max-width:0;width:0;overflow-x:auto;overflow-y:hidden;
+    padding:6px 0;border:1px solid transparent;border-radius:28px;opacity:0;visibility:hidden;
+    background:rgba(8,23,43,.96);backdrop-filter:blur(22px);
+    box-shadow:0 10px 32px rgba(0,0,0,.34),inset 0 1px 0 rgba(190,229,255,.08);
+    transform:translateX(-10px);transition:max-width .36s cubic-bezier(.2,.75,.25,1),width .36s cubic-bezier(.2,.75,.25,1),padding .25s ease,opacity .2s ease,transform .36s ease,border-color .25s ease,visibility .2s;
+    scrollbar-width:none;
+  }
+  .mobile-nav-items::-webkit-scrollbar{display:none}
+  .mobile-nav-items.open{
+    width:min(440px,calc(100vw - 84px));max-width:min(440px,calc(100vw - 84px));
+    padding:6px 7px;border-color:rgba(91,160,210,.38);opacity:1;visibility:visible;transform:translateX(0);
+  }
+  .mobile-nav-items button{
+    flex:0 0 38px;width:38px;min-width:38px;height:38px;min-height:38px;
+    display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:50%;
+    background:transparent;color:#a9bfd5;cursor:pointer;transition:background .2s ease,color .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .mobile-nav-items button span{font-size:19px;line-height:1}
+  .mobile-nav-items button.active,.mobile-nav-items button:hover{
+    color:#e5f8ff;background:rgba(40,143,205,.24);border-color:rgba(99,194,242,.34);
+    box-shadow:0 0 16px rgba(43,157,221,.16);
+  }
+  body.in-workspace .menu-button{display:none}
+  .smart-chat-screen .chat-workspace{height:calc(100dvh - 100px);min-height:0}
+  .smart-chat-screen .chat-composer-wrap{padding-bottom:2px}
+}
