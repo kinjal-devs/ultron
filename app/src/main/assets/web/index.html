@@ -165,6 +165,19 @@
       <button class="voice-main-button" id="voiceStart" type="button"><span>◉</span> Start listening</button>
       <p class="voice-permission-note" id="voiceSupportNote">Microphone access is requested only when you start listening.</p>
     </section>
+    <section class="ryan-test-panel">
+      <div class="transcript-heading">
+        <div><span class="voice-eyebrow">OFFLINE SPEECH OUTPUT</span><h2>Test ULTRON's voice</h2></div>
+        <span class="ryan-model-label">RYAN · HIGH</span>
+      </div>
+      <p class="ryan-test-description">Piper voice model · en_US-ryan-high. The first test downloads the voice model; after that it can speak offline.</p>
+      <textarea id="ryanTestText" rows="3" maxlength="600" aria-label="Text for Ryan voice test">Good evening. I am ULTRON. All systems are operational... I'm listening. How may I assist you?</textarea>
+      <div class="ryan-test-actions">
+        <button class="ryan-play-button" id="ryanTestButton" type="button">▶ Test Ryan voice</button>
+        <button class="ryan-stop-button" id="ryanStopButton" type="button">Stop</button>
+      </div>
+      <p class="ryan-test-status" id="ryanTestStatus" aria-live="polite">Ready to test · First download is about 121 MB.</p>
+    </section>
     <section class="transcript-panel">
       <div class="transcript-heading"><div><span class="voice-eyebrow">LIVE CAPTURE</span><h2>Transcript</h2></div><div class="transcript-actions"><button id="voiceCopy" type="button">Copy text</button><button id="voiceClear" type="button">Clear</button></div></div>
       <div class="transcript-content" id="voiceTranscript" aria-live="polite">Your recognized speech will appear here.</div>
