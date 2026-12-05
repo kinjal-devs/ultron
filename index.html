@@ -359,12 +359,21 @@
 </section>
 
   <nav class="mobile-nav" aria-label="Primary navigation" hidden>
-    <button type="button" data-ultron-screen="robo" aria-label="Return to Robo home"><span>◈</span><small>Robo</small></button>
-    <button type="button" class="active" data-ultron-screen="dashboard" aria-current="page"><span>⌂</span><small>Home</small></button>
-    <button type="button" data-ultron-screen="smartChat"><span>✦</span><small>Chat</small></button>
-    <button type="button" data-ultron-screen="memory"><span>⬡</span><small>Memory</small></button>
-    <button type="button" data-ultron-screen="tasks"><span>✓</span><small>Tasks</small></button>
-    <button type="button" id="mobileMoreButton" aria-label="More navigation options"><span>☰</span><small>More</small></button>
+    <button type="button" class="mobile-nav-toggle" id="mobileMoreButton" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="mobile-nav-items" id="mobileNavItems" aria-hidden="true">
+      <button type="button" data-ultron-screen="robo" aria-label="Robo home" title="Robo home"><span>◈</span></button>
+      <button type="button" data-ultron-screen="dashboard" aria-label="Dashboard" title="Dashboard"><span>⌂</span></button>
+      <button type="button" data-ultron-screen="smartChat" aria-label="Smart Chat" title="Smart Chat"><span>✦</span></button>
+      <button type="button" data-ultron-screen="voice" aria-label="Voice Interface" title="Voice Interface"><span>◉</span></button>
+      <button type="button" data-ultron-screen="memory" aria-label="Memory" title="Memory"><span>⬡</span></button>
+      <button type="button" data-ultron-screen="history" aria-label="Activity History" title="Activity History"><span>◷</span></button>
+      <button type="button" data-ultron-screen="knowledge" aria-label="Knowledge" title="Knowledge"><span>⌘</span></button>
+      <button type="button" data-ultron-screen="tasks" aria-label="Tasks" title="Tasks"><span>✓</span></button>
+      <button type="button" data-ultron-screen="automations" aria-label="Automations" title="Automations"><span>⟳</span></button>
+      <button type="button" data-ultron-screen="connectedServices" aria-label="Connected Services" title="Connected Services"><span>⌁</span></button>
+      <button type="button" data-ultron-screen="deviceStatus" aria-label="Device Status" title="Device Status"><span>⌖</span></button>
+      <button type="button" data-ultron-screen="about" aria-label="About ULTRON" title="About ULTRON"><span>ⓘ</span></button>
+    </div>
   </nav>
 <script src="script.js"></script>
 </body>
