@@ -1377,3 +1377,21 @@ body.in-workspace .mobile-nav[hidden]{display:none!important}
   .dashboard-grid .card-icon{font-size:16px}
   .dashboard-grid .dashboard-card strong{font-size:10px}
 }
+
+
+/* Small header Robo: reuse the original orb appearance without changing the home Robo. */
+.robo-header-avatar{
+  width:44px;height:44px;flex:0 0 44px;
+  display:flex;align-items:center;justify-content:center;
+}
+.robo-header-orb.ultron-orb{
+  width:36px;height:36px;min-width:36px;max-width:36px;
+  aspect-ratio:1;cursor:default;
+  animation:robo-header-float 5.2s ease-in-out infinite,ultron-breathe 4.4s ease-in-out infinite;
+}
+.robo-header-orb.ultron-orb:before{inset:-5%;filter:blur(5px)}
+.robo-header-orb .eye{pointer-events:none}
+@keyframes robo-header-float{
+  0%,100%{translate:0 0}
+  50%{translate:0 -2px}
+}
