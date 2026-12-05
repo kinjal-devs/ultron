@@ -27,6 +27,7 @@
   <button id="openKnowledge" class="menu-option"><span>⌘</span> Knowledge</button>
   <button id="openTasks" class="menu-option"><span>✓</span> Tasks</button>
   <button id="openAutomations" class="menu-option"><span>⟳</span> Automations</button>
+  <button id="openConnectedServices" class="menu-option"><span>⌘</span> Connected Services</button>
 </aside>
 
 <main class="home">
@@ -260,6 +261,27 @@
 <section class="automation-activity"><div class="automation-section-heading"><div><p class="automation-eyebrow">RECENT EXECUTION RECORDS</p><h2>Activity log</h2></div><button id="clearAutomationLog" type="button">Clear log</button></div><div id="automationLog" class="automation-log" aria-live="polite"></div></section>
 <p class="automation-note">LOCAL WORKFLOW PLANNER · ENABLED WORKFLOWS DO NOT RUN IN THE BACKGROUND YET. TEST RUNS ARE MANUAL ONLY.</p>
 </main></section>
+<section class="connected-services-screen" id="connectedServicesScreen" hidden>
+<header class="services-header"><button id="servicesBack" type="button" aria-label="Back to dashboard">←</button><div><strong>ULTRON</strong><small>CONNECTED SERVICES</small></div><span><i></i> CONNECTION MANAGER</span></header>
+<main class="services-workspace">
+<div class="services-overline"><span>INTELLIGENCE SYSTEM / EXTERNAL ACCESS</span><span>MODULE 08 · INTEGRATIONS</span></div>
+<section class="services-hero"><div><p class="services-eyebrow">YOUR DIGITAL ECOSYSTEM</p><h1>Connected <span>Services</span></h1><p>Manage external service connections, review requested permissions and keep track of connection activity.</p></div><div class="services-network" aria-hidden="true"><i></i><i></i><i></i><b>U</b></div></section>
+<section class="services-stats"><div><strong id="serviceTotal">5</strong><small>AVAILABLE SERVICES</small></div><div><strong id="serviceConnected">0</strong><small>CONNECTED</small></div><div><strong id="servicePending">5</strong><small>SETUP REQUIRED</small></div><div><strong id="serviceEvents">0</strong><small>RECENT REQUESTS</small></div></section>
+<section class="services-library"><div class="services-section-heading"><div><p class="services-eyebrow">SERVICE DIRECTORY</p><h2>Available services</h2></div><span>CONNECTION STATUS</span></div>
+<label class="services-search"><span>⌕</span><input id="servicesSearch" type="search" placeholder="Search services..." aria-label="Search services"></label>
+<div class="services-filters" id="servicesFilters"><button type="button" class="active" data-service-filter="All">All</button><button type="button" data-service-filter="Productivity">Productivity</button><button type="button" data-service-filter="Development">Development</button><button type="button" data-service-filter="Social">Social</button></div>
+<div class="services-grid" id="servicesGrid">
+<article class="service-card" data-service-name="Google Drive" data-service-category="Productivity"><div class="service-card-top"><span class="service-icon google-drive">D</span><span class="service-status">Not connected</span></div><h3>Google Drive</h3><p>Cloud files and documents</p><div class="service-permissions"><strong>Potential permissions</strong><span>View selected files · Read file metadata</span></div><div class="service-card-actions"><button class="service-permission-button" type="button">View permissions</button><button class="service-connect-button" type="button">Connect</button></div></article>
+<article class="service-card" data-service-name="Google Calendar" data-service-category="Productivity"><div class="service-card-top"><span class="service-icon google-calendar">31</span><span class="service-status">Not connected</span></div><h3>Google Calendar</h3><p>Events and scheduling</p><div class="service-permissions"><strong>Potential permissions</strong><span>View calendars · Manage events</span></div><div class="service-card-actions"><button class="service-permission-button" type="button">View permissions</button><button class="service-connect-button" type="button">Connect</button></div></article>
+<article class="service-card" data-service-name="Gmail" data-service-category="Productivity"><div class="service-card-top"><span class="service-icon gmail">M</span><span class="service-status">Not connected</span></div><h3>Gmail</h3><p>Email and message workflows</p><div class="service-permissions"><strong>Potential permissions</strong><span>Read and send email (if authorized)</span></div><div class="service-card-actions"><button class="service-permission-button" type="button">View permissions</button><button class="service-connect-button" type="button">Connect</button></div></article>
+<article class="service-card" data-service-name="GitHub" data-service-category="Development"><div class="service-card-top"><span class="service-icon github">GH</span><span class="service-status">Not connected</span></div><h3>GitHub</h3><p>Repositories and development work</p><div class="service-permissions"><strong>Potential permissions</strong><span>Read repositories · Manage selected content</span></div><div class="service-card-actions"><button class="service-permission-button" type="button">View permissions</button><button class="service-connect-button" type="button">Connect</button></div></article>
+<article class="service-card" data-service-name="Pinterest" data-service-category="Social"><div class="service-card-top"><span class="service-icon pinterest">P</span><span class="service-status">Not connected</span></div><h3>Pinterest</h3><p>Boards and saved inspiration</p><div class="service-permissions"><strong>Potential permissions</strong><span>View boards and pins · Manage selected content</span></div><div class="service-card-actions"><button class="service-permission-button" type="button">View permissions</button><button class="service-connect-button" type="button">Connect</button></div></article>
+</div></section>
+<section class="services-activity"><div class="services-section-heading"><div><p class="services-eyebrow">CONNECTION HISTORY</p><h2>Activity log</h2></div><button id="clearServiceLog" type="button">Clear log</button></div><div id="serviceLog" class="service-log" aria-live="polite"></div></section>
+<p class="services-note">NO EXTERNAL ACCOUNTS ARE CONNECTED · OAUTH AUTHENTICATION AND SERVICE PERMISSIONS MUST BE IMPLEMENTED BEFORE CONNECTIONS CAN BE ESTABLISHED.</p>
+</main>
+<div class="service-modal" id="serviceModal" hidden role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle"><div class="service-modal-card"><button id="serviceModalClose" type="button" aria-label="Close">×</button><p class="services-eyebrow">PERMISSION DETAILS</p><h2 id="serviceModalTitle">Service permissions</h2><p id="serviceModalBody"></p><small>These are proposed permission scopes, not permissions currently granted to ULTRON.</small></div></div>
+</section>
 <script src="script.js"></script>
 </body>
 </html>
