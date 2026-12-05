@@ -79,6 +79,31 @@ if (robo) {
   });
 }
 
+// Dashboard shortcuts and compact mobile navigation.
+const mobileMoreButton = document.getElementById("mobileMoreButton");
+mobileMoreButton?.addEventListener("click", openMenu);
+document.addEventListener("click", event => {
+  const control = event.target.closest("[data-ultron-screen]");
+  if (!control) return;
+  const destinations = {
+    dashboard: dashboardScreen,
+    smartChat: smartChatScreen,
+    memory: memoryScreen,
+    history: historyScreen,
+    knowledge: knowledgeScreen,
+    tasks: tasksScreen,
+    automations: automationsScreen,
+    connectedServices: connectedServicesScreen,
+    voice: voiceScreen,
+    deviceStatus: deviceStatusScreen,
+    about: aboutScreen
+  };
+  const destination = destinations[control.dataset.ultronScreen];
+  if (!destination) return;
+  showScreen(destination);
+  if (destination === smartChatScreen) renderCurrentConversation();
+});
+
 // Dashboard activity history
 const historyList = document.getElementById("historyList");
 const clearHistoryButton = document.getElementById("clearHistory");
