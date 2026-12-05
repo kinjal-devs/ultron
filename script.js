@@ -6,9 +6,12 @@ const closeMenu = document.getElementById("closeMenu");
 const openDashboard = document.getElementById("openDashboard");
 const openSmartChat = document.getElementById("openSmartChat");
 const dashboardChat = document.getElementById("dashboardChat");
+const dashboardVoice = document.getElementById("dashboardVoice");
+const openVoice = document.getElementById("openVoice");
 const roboScreen = document.querySelector(".home");
 const dashboardScreen = document.getElementById("dashboardScreen");
 const smartChatScreen = document.getElementById("smartChatScreen");
+const voiceScreen = document.getElementById("voiceScreen");
 
 function closeMenuPanel() {
   menuPanel?.classList.remove("open");
@@ -23,6 +26,7 @@ function showScreen(screen) {
   if (roboScreen) roboScreen.hidden = screen !== roboScreen;
   if (dashboardScreen) dashboardScreen.hidden = screen !== dashboardScreen;
   if (smartChatScreen) smartChatScreen.hidden = screen !== smartChatScreen;
+  if (voiceScreen) voiceScreen.hidden = screen !== voiceScreen;
   closeMenuPanel();
 }
 menuButton?.addEventListener("click", openMenu);
@@ -327,3 +331,82 @@ chatInput?.addEventListener("input", () => {
 newChatButton?.addEventListener("click", createConversation);
 renderCurrentConversation();
 renderConversationList();
+
+/* Voice Interface — browser speech recognition only; no simulated AI replies. */
+const voiceStart = document.getElementById("voiceStart");
+const voiceStatus = document.getElementById("voiceStatus");
+const voicePrompt = document.getElementById("voicePrompt");
+const voiceTranscript = document.getElementById("voiceTranscript");
+const voiceVisual = document.getElementById("voiceVisual");
+const voiceScreenElement = document.getElementById("voiceScreen");
+const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+let voiceRecognition = null;
+let voiceText = "";
+let voiceListening = false;
+function openVoiceScreen() {
+  showScreen(voiceScreen);
+  voiceTranscript.textContent = voiceText || "Your recognized speech will appear here.";
+}
+openVoice?.addEventListener("click", openVoiceScreen);
+dashboardVoice?.addEventListener("click", openVoiceScreen);
+document.getElementById("voiceBack")?.addEventListener("click", () => showScreen(dashboardScreen));
+if (!SpeechRecognitionAPI) {
+  voiceStart.disabled = true;
+  voicePrompt.textContent = "Speech recognition is not supported in this browser.";
+  voiceStatus.textContent = "UNAVAILABLE";
+  document.getElementById("voiceSupportNote").textContent = "Try a supported browser such as a recent version of Chrome.";
+}
+function stopVoiceRecognition() {
+  if (voiceRecognition && voiceListening) voiceRecognition.stop();
+}
+voiceStart?.addEventListener("click", () => {
+  if (!SpeechRecognitionAPI) return;
+  if (voiceListening) { stopVoiceRecognition(); return; }
+  voiceRecognition = new SpeechRecognitionAPI();
+  voiceRecognition.continuous = true;
+  voiceRecognition.interimResults = true;
+  voiceRecognition.lang = navigator.language || "en-IN";
+  voiceRecognition.onstart = () => {
+    voiceListening = true;
+    voiceScreenElement.classList.add("is-listening");
+    voiceStart.innerHTML = "<span>■</span> Stop listening";
+    voiceStatus.textContent = "LISTENING";
+    voicePrompt.textContent = "Listening for your voice…";
+  };
+  voiceRecognition.onresult = event => {
+    let interim = "";
+    let finalText = voiceText;
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const phrase = event.results[i][0].transcript;
+      if (event.results[i].isFinal) finalText += (finalText ? " " : "") + phrase.trim();
+      else interim += phrase;
+    }
+    voiceText = finalText.trim();
+    voiceTranscript.textContent = [voiceText, interim].filter(Boolean).join(" ");
+    if (voiceText) saveUltronActivity("Voice transcription", "voice");
+  };
+  voiceRecognition.onerror = event => {
+    voicePrompt.textContent = event.error === "not-allowed" ? "Microphone permission was not granted." : "Voice capture stopped: " + event.error;
+    voiceStatus.textContent = "CAPTURE ERROR";
+  };
+  voiceRecognition.onend = () => {
+    voiceListening = false;
+    voiceScreenElement.classList.remove("is-listening");
+    voiceStart.innerHTML = "<span>◉</span> Start listening";
+    if (voiceStatus.textContent === "LISTENING") voiceStatus.textContent = "STANDBY";
+    if (voicePrompt.textContent === "Listening for your voice…") voicePrompt.textContent = "Capture paused. Start again whenever you're ready.";
+  };
+  try { voiceRecognition.start(); }
+  catch (error) { voicePrompt.textContent = "Unable to start microphone capture. Please try again."; }
+});
+document.getElementById("voiceClear")?.addEventListener("click", () => {
+  voiceText = "";
+  voiceTranscript.textContent = "Your recognized speech will appear here.";
+});
+document.getElementById("voiceCopy")?.addEventListener("click", async () => {
+  if (!voiceText) { voicePrompt.textContent = "There is no transcript to copy yet."; return; }
+  try {
+    await navigator.clipboard.writeText(voiceText);
+    voicePrompt.textContent = "Transcript copied.";
+  } catch { voicePrompt.textContent = "Clipboard access is unavailable in this browser."; }
+});
