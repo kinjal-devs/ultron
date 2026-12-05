@@ -72,40 +72,50 @@
 
 <section class="smart-chat-screen" id="smartChatScreen" hidden>
   <header class="chat-header">
-    <div class="chat-brand">
-      <span class="chat-brand-mark">U</span>
-      <div><strong>ULTRON</strong><small>SMART CHAT</small></div>
+    <div class="chat-header-left">
+      <button id="chatBack" class="icon-action" aria-label="Back to dashboard" title="Back">←</button>
+      <div class="chat-brand">
+        <span class="chat-brand-mark">U</span>
+        <div><strong>ULTRON</strong><small>SMART CHAT</small></div>
+      </div>
     </div>
     <div class="chat-header-actions">
-      <span class="connection-state"><i></i> Demo mode</span>
-      <button id="newChat" class="icon-action" aria-label="New chat" title="New chat">＋</button>
+      <span class="connection-state"><i></i> Interface ready</span>
+      <button id="openChatHistory" class="icon-action" aria-label="Conversation history" title="Conversation history">☷</button>
+      <button id="newChat" class="icon-action" aria-label="New conversation" title="New conversation">＋</button>
     </div>
   </header>
+
+  <aside class="chat-history-panel" id="chatHistoryPanel" aria-label="Conversation history" aria-hidden="true">
+    <div class="history-panel-heading">
+      <div><span class="eyebrow">YOUR WORKSPACE</span><h2>Conversations</h2></div>
+      <button id="closeChatHistory" class="icon-action" aria-label="Close history">×</button>
+    </div>
+    <label class="chat-search"><span>⌕</span><input id="chatSearch" type="search" placeholder="Search conversations..." aria-label="Search conversations"></label>
+    <div class="conversation-list" id="conversationList"></div>
+    <p class="history-panel-note">Conversations are stored in this browser only.</p>
+  </aside>
+  <div class="chat-history-scrim" id="chatHistoryScrim"></div>
 
   <div class="chat-workspace">
     <div class="chat-heading">
       <p class="eyebrow">PERSONAL INTELLIGENCE INTERFACE</p>
-      <h1>Smart Chat<span>.</span></h1>
+      <h1 id="chatTitle">Smart Chat<span>.</span></h1>
       <p class="chat-description">A focused space to think, explore and get things done.</p>
     </div>
 
-    <div class="chat-thread" id="chatThread" aria-live="polite">
-      <article class="message assistant-message">
-        <div class="message-avatar">U</div>
-        <div class="message-content">
-          <span class="message-author">ULTRON <small>ASSISTANT</small></span>
-          <p>Hi. I'm ready to help. What would you like to work on?</p>
-          <span class="message-time">Just now</span>
-        </div>
-      </article>
-    </div>
+    <div class="chat-thread" id="chatThread" aria-live="polite"></div>
 
     <div class="chat-composer-wrap">
+      <div class="attachment-list" id="attachmentList" aria-live="polite"></div>
       <form id="chatForm" class="chat-composer">
+        <input id="chatFiles" type="file" multiple hidden>
+        <button id="attachFile" class="composer-tool" type="button" aria-label="Attach files" title="Attach files">＋</button>
         <textarea id="chatInput" rows="1" placeholder="Message ULTRON..." aria-label="Message ULTRON"></textarea>
+        <button class="composer-tool voice-unavailable" type="button" disabled aria-label="Voice input unavailable" title="Voice integration is planned for a later phase">◉</button>
         <button class="send-button" type="submit" aria-label="Send message">↑</button>
       </form>
-      <p class="composer-note">ULTRON is running in local demo mode. Replies are sample responses, not live AI.</p>
+      <p class="composer-note">The AI engine is not connected yet. Your messages are saved locally; no generated replies are shown.</p>
     </div>
   </div>
 </section>
