@@ -744,3 +744,48 @@ window.addEventListener("resize",()=>{if(deviceStatusScreen&&!deviceStatusScreen
 /* ABOUT ULTRON PAGE */
 document.getElementById("openAbout")?.addEventListener("click",()=>showScreen(aboutScreen));
 document.getElementById("aboutBack")?.addEventListener("click",()=>showScreen(dashboardScreen));
+
+
+/* ULTRON response notification surface.
+   The future AI response handler can call window.showUltronAnswerNotification(title, text).
+   This is UI only; it does not generate or fabricate assistant answers. */
+const answerNotification = document.getElementById("answerNotification");
+const answerNotificationTitle = document.getElementById("answerNotificationTitle");
+const answerNotificationPreview = document.getElementById("answerNotificationPreview");
+const answerNotificationClose = document.getElementById("answerNotificationClose");
+const answerNotificationExpand = document.getElementById("answerNotificationExpand");
+const answerFullscreen = document.getElementById("answerFullscreen");
+const answerFullscreenTitle = document.getElementById("answerFullscreenTitle");
+const answerFullscreenBody = document.getElementById("answerFullscreenBody");
+const answerFullscreenClose = document.getElementById("answerFullscreenClose");
+let latestUltronAnswer = { title: "", body: "" };
+
+function openUltronAnswerFullscreen() {
+  if (!answerFullscreen) return;
+  answerFullscreenTitle.textContent = latestUltronAnswer.title || "ULTRON response";
+  answerFullscreenBody.textContent = latestUltronAnswer.body || "";
+  answerFullscreen.hidden = false;
+  answerFullscreenClose?.focus();
+}
+function closeUltronAnswerFullscreen() {
+  if (answerFullscreen) answerFullscreen.hidden = true;
+}
+function showUltronAnswerNotification(title, body) {
+  const cleanTitle = String(title || "ULTRON has an answer").trim();
+  const cleanBody = String(body || "").trim();
+  if (!cleanBody || !answerNotification) return;
+  latestUltronAnswer = { title: cleanTitle, body: cleanBody };
+  answerNotificationTitle.textContent = cleanTitle;
+  answerNotificationPreview.textContent = cleanBody;
+  answerNotification.hidden = false;
+}
+window.showUltronAnswerNotification = showUltronAnswerNotification;
+answerNotificationClose?.addEventListener("click", () => { answerNotification.hidden = true; });
+answerNotificationExpand?.addEventListener("click", openUltronAnswerFullscreen);
+answerFullscreenClose?.addEventListener("click", closeUltronAnswerFullscreen);
+answerFullscreen?.addEventListener("click", event => {
+  if (event.target === answerFullscreen) closeUltronAnswerFullscreen();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeUltronAnswerFullscreen();
+});
