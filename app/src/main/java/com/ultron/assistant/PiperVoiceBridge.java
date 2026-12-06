@@ -58,9 +58,15 @@ public final class PiperVoiceBridge {
                 sendStatus("Preparing Ryan voice. First use downloads about 121 MB.");
                 ensureVoiceFiles();
                 File espeakDir = new File(context.getFilesDir(), "espeak-ng-data");
-                if (!new File(espeakDir, "phondata").isFile()) {
+                File phondata = new File(espeakDir, "phondata");
+                File englishDictionary = new File(espeakDir, "en_dict");
+                if (!phondata.isFile() || !englishDictionary.isFile()) {
                     sendStatus("Preparing offline pronunciation data...");
+                    deleteRecursively(espeakDir);
                     copyAssetFolder(context.getAssets(), "espeak-ng-data", espeakDir);
+                    if (!phondata.isFile() || !englishDictionary.isFile()) {
+                        throw new IllegalStateException("Offline pronunciation data is incomplete after copying.");
+                    }
                 }
                 if (engine == null) {
                     sendStatus("Loading Ryan voice model...");
@@ -177,22 +183,49 @@ public final class PiperVoiceBridge {
     }
 
     private void copyAssetFolder(AssetManager assets, String assetPath, File destination) throws Exception {
-        if (!destination.exists() && !destination.mkdirs()) {
-            throw new IllegalStateException("Could not prepare pronunciation data.");
-        }
         String[] children = assets.list(assetPath);
-        if (children == null || children.length == 0) {
-            try (InputStream input = assets.open(assetPath);
-                 FileOutputStream output = new FileOutputStream(destination)) {
-                byte[] buffer = new byte[8192];
-                int count;
-                while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+        if (children != null && children.length > 0) {
+            if (destination.exists() && !destination.isDirectory()) {
+                if (!destination.delete()) {
+                    throw new IllegalStateException("Could not prepare pronunciation-data folder.");
+                }
+            }
+            if (!destination.exists() && !destination.mkdirs()) {
+                throw new IllegalStateException("Could not prepare pronunciation data.");
+            }
+            for (String child : children) {
+                copyAssetFolder(assets, assetPath + "/" + child, new File(destination, child));
             }
             return;
         }
-        for (String child : children) {
-            copyAssetFolder(assets, assetPath + "/" + child, new File(destination, child));
+
+        File parent = destination.getParentFile();
+        if (parent != null && !parent.exists() && !parent.mkdirs()) {
+            throw new IllegalStateException("Could not prepare pronunciation-data folder.");
         }
+        if (destination.isDirectory() && !deleteRecursively(destination)) {
+            throw new IllegalStateException("Could not replace a pronunciation-data file.");
+        }
+        try (InputStream input = assets.open(assetPath);
+             FileOutputStream output = new FileOutputStream(destination)) {
+            byte[] buffer = new byte[8192];
+            int count;
+            while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+            output.getFD().sync();
+        }
+    }
+
+    private boolean deleteRecursively(File file) {
+        if (!file.exists()) return true;
+        if (file.isDirectory()) {
+            File[] children = file.listFiles();
+            if (children != null) {
+                for (File child : children) {
+                    if (!deleteRecursively(child)) return false;
+                }
+            }
+        }
+        return file.delete();
     }
 
     private void sendStatus(String message) {
