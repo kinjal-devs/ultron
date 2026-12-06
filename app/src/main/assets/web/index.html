@@ -145,17 +145,14 @@
   <header class="voice-header">
     <button id="voiceBack" class="voice-back" type="button" aria-label="Back to dashboard">←</button>
     <div class="voice-brand"><span class="voice-brand-mark">U</span><div><strong>ULTRON</strong><small>VOICE INTERFACE</small></div></div>
-    <span class="voice-header-state"><i></i> LOCAL VOICE MODULE</span>
   </header>
   <main class="voice-workspace">
-    <div class="voice-topline"><span>INTELLIGENCE SYSTEM / AUDIO CHANNEL</span><span>CHANNEL 02 · SPEECH INPUT</span></div>
     <section class="voice-intro">
       <p class="voice-eyebrow">HANDS-FREE INTERACTION</p>
       <h1>Voice <span>Interface</span></h1>
-      <p>Speak naturally. Your words will appear in the live transcript.</p>
     </section>
     <section class="voice-console">
-      <div class="voice-console-label"><span>ULTRON AUDIO CORE</span><span id="voiceStatus" aria-live="polite">STANDBY</span></div>
+      <span id="voiceStatus" class="voice-console-status" aria-live="polite">STANDBY</span>
       <div class="voice-visual" id="voiceVisual" aria-hidden="true">
         <div class="voice-wave wave-a"></div><div class="voice-wave wave-b"></div><div class="voice-wave wave-c"></div>
         <div class="voice-core"><span>U</span></div>
@@ -163,26 +160,22 @@
       </div>
       <p class="voice-prompt" id="voicePrompt">Ready when you are</p>
       <button class="voice-main-button" id="voiceStart" type="button"><span>◉</span> Start listening</button>
-      <p class="voice-permission-note" id="voiceSupportNote">Microphone access is requested only when you start listening.</p>
     </section>
     <section class="ryan-test-panel">
       <div class="transcript-heading">
-        <div><span class="voice-eyebrow">OFFLINE SPEECH OUTPUT</span><h2>Test ULTRON's voice</h2></div>
-        <span class="ryan-model-label">RYAN · HIGH</span>
+        <div><h2>Test ULTRON's voice</h2></div>
       </div>
-      <p class="ryan-test-description">Piper voice model · en_US-ryan-high. The first test downloads the voice model; after that it can speak offline.</p>
       <textarea id="ryanTestText" rows="3" maxlength="600" aria-label="Text for Ryan voice test">Good evening. I am ULTRON. All systems are operational... I'm listening. How may I assist you?</textarea>
       <div class="ryan-test-actions">
         <button class="ryan-play-button" id="ryanTestButton" type="button">▶ Test Ryan voice</button>
         <button class="ryan-stop-button" id="ryanStopButton" type="button">Stop</button>
       </div>
-      <p class="ryan-test-status" id="ryanTestStatus" aria-live="polite">Ready to test · First download is about 121 MB.</p>
+      <p class="ryan-test-status" id="ryanTestStatus" aria-live="polite"></p>
     </section>
     <section class="transcript-panel">
-      <div class="transcript-heading"><div><span class="voice-eyebrow">LIVE CAPTURE</span><h2>Transcript</h2></div><div class="transcript-actions"><button id="voiceCopy" type="button">Copy text</button><button id="voiceClear" type="button">Clear</button></div></div>
+      <div class="transcript-heading"><div><h2>Transcript</h2></div><div class="transcript-actions"><button id="voiceCopy" type="button">Copy text</button><button id="voiceClear" type="button">Clear</button></div></div>
       <div class="transcript-content" id="voiceTranscript" aria-live="polite">Your recognized speech will appear here.</div>
     </section>
-    <p class="voice-honesty-note">Voice transcription only · ULTRON's AI response engine is not connected yet.</p>
   </main>
 </section>
 <section class="memory-screen" id="memoryScreen" hidden>
