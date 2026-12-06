@@ -38,8 +38,8 @@
     <span class="eye eye-right"></span>
   </div>
   <div class="robo-intro">
-    <p class="robo-title">Hi, I am Robo</p>
-    <p class="robo-subtitle">your personal assistant</p>
+    <p class="robo-title">ULTRON</p>
+    <p class="robo-subtitle">PERSONAL INTELLIGENCE SYSTEM</p>
   </div>
 </main>
 
@@ -348,6 +348,23 @@
     <footer class="about-footer">ULTRON · PERSONAL ASSISTANT PROJECT · IN DEVELOPMENT</footer>
   </main>
 </section>
+<div class="answer-notification" id="answerNotification" role="status" aria-live="polite" hidden>
+  <div class="answer-notification-top">
+    <span class="answer-notification-mark">U</span>
+    <span class="answer-notification-label">ULTRON / NEW RESPONSE</span>
+    <button class="answer-notification-close" id="answerNotificationClose" type="button" aria-label="Dismiss response">×</button>
+  </div>
+  <h3 id="answerNotificationTitle">ULTRON has an answer</h3>
+  <p id="answerNotificationPreview"></p>
+  <div class="answer-notification-actions"><button class="answer-expand-button" id="answerNotificationExpand" type="button">Open full answer ↗</button></div>
+</div>
+<div class="answer-fullscreen" id="answerFullscreen" role="dialog" aria-modal="true" aria-labelledby="answerFullscreenTitle" hidden>
+  <article class="answer-fullscreen-card">
+    <div class="answer-fullscreen-head"><span class="answer-fullscreen-eyebrow">ULTRON / RESPONSE DETAIL</span><button class="answer-fullscreen-close" id="answerFullscreenClose" type="button" aria-label="Close full answer">×</button></div>
+    <h2 class="answer-fullscreen-title" id="answerFullscreenTitle">Response</h2>
+    <div class="answer-fullscreen-body" id="answerFullscreenBody"></div>
+  </article>
+</div>
 <script src="script.js"></script>
 </body>
 </html>
