@@ -747,3 +747,37 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent)}
   .ryan-test-panel{padding:14px}
   .ryan-test-actions button{flex:1}
 }
+
+
+/* Minimal, borderless voice interface */
+.voice-screen .voice-topline,
+.voice-screen .voice-permission-note,
+.voice-screen .voice-honesty-note,
+.voice-screen .ryan-test-description,
+.voice-screen .ryan-model-label { display:none !important; }
+.voice-screen .voice-intro { margin:0 0 14px; }
+.voice-screen .voice-eyebrow { display:none; }
+.voice-screen .voice-console,
+.voice-screen .ryan-test-panel,
+.voice-screen .transcript-panel {
+  border:0; border-radius:0; background:transparent; box-shadow:none;
+}
+.voice-screen .voice-console { min-height:0; padding:18px 0 22px; }
+.voice-screen .voice-console-status {
+  align-self:flex-end; color:var(--accent); font:10px var(--mono); letter-spacing:.08em;
+}
+.voice-screen .ryan-test-panel { margin:8px auto 26px; padding:0; }
+.voice-screen .transcript-panel { margin-top:22px; padding:0; }
+.voice-screen #ryanTestText {
+  border:0; border-bottom:1px solid var(--line-strong); border-radius:0;
+  background:transparent; padding:12px 0; outline-offset:4px;
+}
+.voice-screen .transcript-content {
+  min-height:56px; padding:10px 0; border:0; border-radius:0;
+  border-top:1px solid var(--line); background:transparent;
+}
+.voice-screen .ryan-test-status {
+  min-height:0; margin:10px 0 0; font:11px/1.5 var(--mono); overflow-wrap:anywhere;
+}
+.voice-screen .transcript-heading { margin-bottom:10px; }
+@media(max-width:520px){ .voice-screen .ryan-test-panel { padding:0; } }
