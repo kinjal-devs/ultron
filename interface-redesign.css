@@ -357,3 +357,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .about-footer {
   display: none !important;
 }
+
+
+/* Smart Chat: remove the redundant ULTRON wordmark and U badge from the top bar.
+   Keep Back, conversation history, and New Chat controls functional. */
+.smart-chat-screen .chat-header .chat-brand{
+  display:none !important;
+}
+.smart-chat-screen .chat-header .chat-header-left{
+  min-width:0;
+}
