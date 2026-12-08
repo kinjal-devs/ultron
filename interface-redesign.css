@@ -367,3 +367,58 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .smart-chat-screen .chat-header .chat-header-left{
   min-width:0;
 }
+
+
+/* TOP EDGE CLEANUP: no controls or branding in the page header.
+   Keep the original navigation elements in the DOM so their behavior can be
+   restored later, but remove them visually for this design pass. */
+.dashboard-header,
+.smart-chat-screen > .chat-header,
+.voice-screen > .voice-header,
+.memory-screen > .memory-header,
+.history-screen > .history-page-header,
+.knowledge-screen > .knowledge-header,
+.tasks-screen > .tasks-header,
+.automations-screen > .automation-header,
+.connected-services-screen > .services-header,
+.device-status-screen > .device-header,
+.about-screen > .about-header {
+  display: none !important;
+}
+
+/* Start page content close to the phone's safe top edge, not several
+   finger-widths below it. */
+.chat-workspace {
+  height: 100dvh !important;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
+}
+.chat-heading {
+  padding-top: 0 !important;
+  padding-bottom: 12px !important;
+}
+.voice-workspace,
+.memory-workspace,
+.history-workspace,
+.knowledge-workspace,
+.tasks-workspace,
+.automation-workspace,
+.services-workspace,
+.device-workspace,
+.about-workspace {
+  margin-top: 0 !important;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
+}
+@media (max-width: 760px) {
+  .chat-workspace { padding-top: calc(env(safe-area-inset-top, 0px) + 8px) !important; }
+  .voice-workspace,
+  .memory-workspace,
+  .history-workspace,
+  .knowledge-workspace,
+  .tasks-workspace,
+  .automation-workspace,
+  .services-workspace,
+  .device-workspace,
+  .about-workspace {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
+  }
+}
